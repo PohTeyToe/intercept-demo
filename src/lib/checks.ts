@@ -8,10 +8,10 @@ export const MIN_WORDS = 90
 export const MAX_WORDS = 220
 
 export const CHECKS: { id: CheckId; name: string; short: string; why: string }[] = [
-  { id: 'schema', name: 'Schema', short: 'Schema', why: 'Three headings in order, 90 to 220 words, a chapter named in the last section, no links. A gate before the six checks, not a seventh check.' },
-  { id: 'facts', name: '1. Facts match', short: 'Facts', why: 'Company name as confirmed. Each number matches the sheet field its clause names (founded, revenue, employees, and their years). Every country and every name mid-sentence is on the sheet or in the vendor file. No plans or announcements about the company.' },
-  { id: 'claims', name: '2. Claims from the library', short: 'Claims', why: 'A sentence about the vendor or a customer is an approved claim, word for word, with its id. No puffery words.' },
-  { id: 'specific', name: '3. Specific to them', short: 'Specific', why: 'Uses at least two confirmed facts unique to this company.' },
+  { id: 'schema', name: 'Schema', short: 'Schema', why: 'Three headings, 90 to 220 words, a final chapter reference and no links.' },
+  { id: 'facts', name: '1. Facts match', short: 'Facts', why: 'Checks named fields, countries, partner names and plans against the sheet.' },
+  { id: 'claims', name: '2. Claims from the library', short: 'Claims', why: 'Use approved wording and its citation.' },
+  { id: 'specific', name: '3. Specific to them', short: 'Specific', why: 'Uses at least two facts from this company’s sheet.' },
   { id: 'meeting', name: '4. No meeting push', short: 'No meeting', why: 'No ask or offer for a call, meeting, demo, consultation or contact.' },
   { id: 'peers', name: '5. Peer-sized examples', short: 'Peers', why: 'Any example customer is in the reader’s size band. No band, no examples.' },
   { id: 'stage', name: '6. Right stage', short: 'Stage', why: 'Chapters, claims and words allowed for the buying stage the reader confirmed.' },
@@ -45,6 +45,9 @@ const CURRENCY_WORDS = /\b(Swiss francs?|Danish kron(?:e|er)|Swedish kronor|Swed
 
 const PUFFERY = /\b(proven|guarantee[sd]?|best-in-class|industry-leading|world-class|market-leading|(?:a|an|the)\s+(?:global\s+|world\s+)?leading|leading (?:player|company|provider|brand|platform|vendor|supplier|manufacturer|firm)s?|market leader|industry leader|unmatched|unrivall?ed|cutting-edge|state-of-the-art|revolutionary)\b/gi
 const MEETING = [
+  /\bopen to (?:a |an )?(?:(?:short|brief|quick) )?(?:conversation|discussion|meeting|call|chat)\b/gi,
+  /\b(?:reserve|make|set aside) time\b[^.?!\n]{0,45}?\bto (?:discuss|talk|meet|chat)\b/gi,
+  /\b(?:is|would) (?:a |an )?(?:conversation|discussion|meeting|call|chat)\b[^.?!\n]{0,45}?\b(?:possible|work)\?/gi,
   /\b(can|could|shall|should|would|will|may)\s+(we|i|you)\b[^.?!\n]{0,35}?\b(meet|talk|chat|connect|call|meeting)\b/gi,
   /\b(meet (us|me|tomorrow|today|next|on|at)|let['’]?s (have a |set a )?(meeting|call|talk|chat|connect|meet)|available (for|to) (a )?(call|meet|meeting))\b/gi,
   /\b(book|schedule|set up|arrange|request|hop on|jump on|grab|join (me|us) for)\b[^.\n]{0,40}?\b(call|meeting|demo|chat|session|consultation|walkthrough|time to (meet|talk|chat))\b/gi,
@@ -57,7 +60,6 @@ const MEETING = [
   /\b(meetings?|calls?)\s+with\s+(us|our|the team|northwind|me)\b/gi,
 ]
 
-const NEGATION = /\b(no|not|never|without|none|neither|nor)\b|n['’]t\b/i
 /** A currency written as a word after the amount ("77.8 billion Swiss francs"). */
 const CURRENCY_AFTER = /^\s*(euros?|(?:US |American |Canadian |Australian )?dollars?|Swiss francs?|francs?|Danish kron(?:e|er)|Swedish kron(?:a|or)|Norwegian kron(?:e|er)|kron(?:a|e|er|or)|pounds?(?: sterling)?|sterling|Japanese yen|yen|yuan|renminbi|won|rupees?)\b/i
 function currencyOfWord(w: string): string {
@@ -74,8 +76,7 @@ function currencyOfWord(w: string): string {
 }
 /** "kroner" alone fits any krone or krona; otherwise the names must agree. */
 const sameCurrency = (a: string, b: string) => a === b || (a.startsWith('kron') && /kron/i.test(b))
-function yearContext(clause: string, raw: string): boolean {
-  const at = clause.indexOf(raw)
+function yearContext(clause: string, {raw, at}: NumTok): boolean {
   const before = clause.slice(0, at)
   const after = clause.slice(at + raw.length)
   if (/^\s*[\p{L}]/u.test(after) && !/^\s*(?:and|to|through|when|it|its|the|a|an)\b/i.test(after)) return false
@@ -84,16 +85,18 @@ function yearContext(clause: string, raw: string): boolean {
 
 const CURRENCY_OF: Record<string, string> = {
   '€': 'euro', EUR: 'euro', 'US$': 'United States dollar', $: 'United States dollar', USD: 'United States dollar',
-  '£': 'pound sterling', DKK: 'Danish krone', CHF: 'Swiss franc', SEK: 'Swedish krona', NOK: 'Norwegian krone',
+  '¥': 'yen', JPY: 'yen', GBP: 'pound sterling', CAD: 'Canadian dollars', AUD: 'Australian dollars',
+  CNY: 'yuan', INR: 'rupees', '₹': 'rupees', '£': 'pound sterling', DKK: 'Danish krone', CHF: 'Swiss franc', SEK: 'Swedish krona', NOK: 'Norwegian krone',
 }
 const SCALE: Record<string, number> = { trillion: 1e12, billion: 1e9, bn: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3 }
 
-const NUM = /(?<![\w.-])(US\$|\$|€|£|DKK|CHF|SEK|NOK|EUR|USD)?\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(%|percent|per cent|trillion|billion|million|thousand|bn|mn|m|k)\b|%)?/gi
+const NUM = /(?<![\w.-])(?:(US\$|\$|€|£|DKK|CHF|SEK|NOK|EUR|USD|GBP|JPY|CAD|AUD|CNY|INR|¥|₹)\s?)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(%|percent|per cent|trillion|billion|million|thousand|bn|mn|m|k)\b|%)?/gi
 
 interface NumTok {
   raw: string
   value: number
-  digits: number
+  at: number
+  written: string
   currency?: string
   scale: number
   percent: boolean
@@ -102,16 +105,37 @@ interface NumTok {
 function numbers(text: string): NumTok[] {
   const out: NumTok[] = []
   for (const m of text.matchAll(NUM)) {
-    const digits = Number(m[2].replace(/,/g, ''))
+    const written = m[2].replace(/,/g, '')
     const unit = (m[3] ?? (m[0].trim().endsWith('%') ? '%' : '')).toLowerCase()
     const percent = unit === '%' || unit === 'percent' || unit === 'per cent'
     const scale = SCALE[unit] ?? 1
-    out.push({ raw: m[0].trim(), value: digits * scale, digits, currency: m[1] ? CURRENCY_OF[m[1].toUpperCase()] ?? CURRENCY_OF[m[1]] : undefined, scale, percent })
+    const raw = m[0].trim()
+    out.push({ raw, written, at: m.index + m[0].length - raw.length, value: Number(written) * scale,
+      currency: m[1] ? CURRENCY_OF[m[1].toUpperCase()] : undefined, scale, percent })
   }
   return out
 }
 
-const near = (a: number, b: number, tol = 0.01) => Math.abs(a - b) <= tol * Math.abs(b)
+// Compare decimal digits at the precision the writer actually used. For example,
+// 89.5 billion rounds at 100 million, while 89.50 rounds at 10 million.
+// The source amounts are non-negative safe integers, including all headcounts.
+function matchesAmount(n: NumTok, source: number, before: string): boolean {
+  if (!Number.isSafeInteger(source) || n.percent || !Number.isFinite(n.value) || n.value <= 0) return false
+  // An explicit bound is a separate assertion, never an approximate equality.
+  if (/\b(?:over|above|more than)\s*$/i.test(before)) return source > n.value
+  if (/\b(?:under|below|less than|fewer than)\s*$/i.test(before)) return source < n.value
+  const [whole, fraction = ''] = n.written.split('.')
+  const places = Math.log10(n.scale) - fraction.length
+  const digits = (whole + fraction).replace(/^0+/, '')
+  if (places < 0) return digits === String(source) + '0'.repeat(-places)
+  if (places === 0 && /\b(?:about|roughly|approximately|around)\s*$/i.test(before)) {
+    // "about 104,000" states thousands. An unqualified "104,000" is exact.
+    const step = 10 ** (whole.match(/0+$/)?.[0].length ?? 0)
+    return Math.round(source / step) * step === n.value
+  }
+  return String(Math.round(source / 10 ** places)) === digits
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const wordRe = (w: string, flags = 'i') => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(w)}(?![\\p{L}\\p{N}])`, flags + 'u')
 
@@ -120,7 +144,7 @@ const wordRe = (w: string, flags = 'i') => new RegExp(`(?<![\\p{L}\\p{N}])${esca
 export function sentences(draft: string): string[] {
   const parts = draft
     .split('\n')
-    .filter((l) => !l.trim().startsWith('#'))
+    .filter((l) => !HEADINGS.includes(l.trim()))
     .join('\n')
     .split(/(?<=[.!?])\s+|\n+/)
     .map((s) => s.trim())
@@ -142,7 +166,9 @@ const stripCites = (s: string) => s.replace(/[[(]\s*N-\d{2}(?:\s*[,;/&]\s*N-\d{2
 const stripChapters = (s: string) => s.replace(/\bchapters?\s+\d(?:\s*(?:,|and|or|to|through|&|-|–)\s*\d)*/gi, ' ')
 // A question like "Can we meet?" asks for contact without making a vendor claim.
 const isVendorSentence = (s: string) => {
-  const withoutAsk = s.replace(/^(?:can|could|shall|should|would|will|may) we (?=(?:meet|talk|chat|call|connect|book|schedule|arrange|set up)\b)/i, '')
+  const withoutAsk = s
+    .replace(/^(?:please )?(?:contact|call|email|message|phone) our team\b/i, '')
+    .replace(/^(?:can|could|shall|should|would|will|may) we (?=(?:meet|talk|chat|call|connect|book|schedule|arrange|set up)\b)/i, '')
   return /\bNorthwind\b|\b(we|our|ours)\b|N-\d{2}/i.test(withoutAsk)
 }
 const citesIn = (s: string) => [...s.matchAll(CITE)].map((m) => m[0])
@@ -165,8 +191,7 @@ const FIELD_WORDS: [Field, RegExp][] = [
   ['employees', /\b(employ\w*|staff\w*|people|workforce|headcount|workers|personnel)\b/gi],
 ]
 /** The field the clause names closest to this number; "reported" counts only when nothing else is named. */
-function fieldOf(clause: string, raw: string): Field | null {
-  const at = clause.indexOf(raw)
+function fieldOf(clause: string, {raw, at}: NumTok): Field | null {
   let best: { f: Field; d: number } | null = null
   for (const [f, re] of FIELD_WORDS) {
     for (const m of clause.matchAll(re)) {
@@ -194,18 +219,19 @@ function vocabulary(c: Case): Set<string> {
   const s = c.sheet
   return new Set([...BASE_VOCAB, ...wordsOf([s.name, s.legalName, s.country, s.industry, s.description, c.reader.priority].join(' '))])
 }
-/** Capitalised words that are not the first word of a sentence, list item or quoted phrase. */
-function namesIn(sent: string): string[] {
-  const toks = stripCites(sent).replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').split(/\s+/).filter(Boolean)
-  const out: string[] = []
-  toks.forEach((tok, i) => {
-    if (i === 0 || /[;("“]$/.test(toks[i - 1]) || /^["“(]/.test(tok)) return
-    for (const part of tok.split(/[-–/]/)) {
-      const w = part.match(/\p{L}[\p{L}\p{N}]*/u)?.[0]
-      if (w && w.length > 1 && /^\p{Lu}/u.test(w)) out.push(w)
-    }
-  })
-  return out
+// Capitalization alone is ambiguous. Look for the object of a named business relationship.
+function namesIn(sent: string) {
+  const relationship = /\b(?:works? with|partners? with|partnered with|owned by|acquired by|makes? [^.!?]{1,50} with)\s*:?\s+(\p{L}[\p{L}\p{N}]*)/giu
+  return [...sent.matchAll(relationship)].map(m => m[1]).filter(name => /^\p{Lu}/u.test(name))
+}
+
+// Bind a denial directly to a sheet value. An unrelated "not" in the
+// sentence says nothing about the company's location or line of work.
+function denialOf(terms: string[]) {
+  if (!terms.length) return null
+  const predicate = String.raw`\b(?:is not|isn['’]t|not|does not (?:work|operate)|has no (?:operations|presence))\s+`
+  const link = String.raw`(?:(?:based|located|headquartered|active)\s+)?(?:(?:in|from|part of)\s+)?(?:(?:the|a|an)\s+)?`
+  return new RegExp(predicate + link + '(?:' + terms.map(escapeRe).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
 }
 
 function customersIn(s: string) {
@@ -224,7 +250,7 @@ function chaptersIn(draft: string): number[] {
 function wordCount(draft: string) {
   const body = draft
     .split('\n')
-    .filter((l) => !l.trim().startsWith('#'))
+    .filter((l) => !HEADINGS.includes(l.trim()))
     .join(' ')
   return stripCites(body).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
 }
@@ -252,13 +278,18 @@ function schemaCheck(draft: string): CheckResult {
   return { id: 'schema', pass: !problems.length, detail: problems.length ? problems.join('; ') : `${words} words, three sections, chapter named`, spans }
 }
 
-/** Rule changes the visitor can make on the page. Empty rules give the recorded result. */
+/** Rule changes the visitor can make on the page. */
 export interface Rules {
   /** Claim ids legal has pulled from the library. A draft that cites one fails check 2. */
   pulled?: readonly string[]
 }
 
-export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResult[] {
+export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
+  const evidence = new Map<string, Set<string>>()
+  function record(sentence: string, field: string, value: string) {
+    if (!evidence.has(sentence)) evidence.set(sentence, new Set())
+    evidence.get(sentence)!.add(field + ' · ' + value)
+  }
   const pulled = new Set(rules.pulled ?? [])
   const s = c.sheet
   const stage: Stage = c.reader.stage
@@ -280,7 +311,7 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
   const used = new Set<string>()
 
   // 1. Facts match, and the number half of 2. Claims from the library.
-  if (!body.includes(s.name)) fail('facts', `company name "${s.name}" not written as confirmed`)
+  if (!wordRe(s.name, '').test(body)) fail('facts', `company name "${s.name}" not written as confirmed`)
   for (const name of c.confusables) if (wordRe(name).test(body)) fail('facts', `names a different company: ${name}`, name)
   const countryText = body.replace(CURRENCY_WORDS, ' ')
   for (const [country, adjectives] of Object.entries(COUNTRIES)) {
@@ -289,61 +320,79 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
     if (country === s.country) used.add('country')
     else fail('facts', `country not on the sheet: ${hit[0]}`, hit[0])
   }
-  // A sentence that denies a confirmed fact ("has no operations in Germany") is not a use of it, it contradicts it.
-  const sheetTerms = [s.country, ...(s.country ? (COUNTRIES[s.country] ?? []) : []), s.industry?.replace(/\s+industry$/i, '')].filter((x): x is string => !!x)
+  const countries = s.country ? [s.country, ...(COUNTRIES[s.country] ?? [])] : []
+  const industry = s.industry?.replace(/\s+industry$/i, '')
+  const denial = denialOf(industry ? [...countries, industry] : countries)
+  const sheetTerms = [
+    ['company', wordRe(s.name, '')],
+    ...countries.map(term => ['country', wordRe(term)] as const),
+    ...(industry ? [['industry', wordRe(s.industry!)], ['industry', wordRe(industry)]] as const : []),
+    ['priority', wordRe(c.reader.priority)],
+    ['stage', wordRe(c.reader.stage)],
+  ] as const
   for (const sent of sents) {
-    if (NEGATION.test(sent) && sheetTerms.some((t) => wordRe(t).test(sent))) fail('facts', 'a sentence that denies a confirmed fact', sent)
+    const text = sent.replace(CURRENCY_WORDS, ' ')
+    if (denial?.test(text)) fail('facts', 'a sentence that denies a confirmed fact', sent)
+    const found = new Set<string>()
+    for (const [field, pattern] of sheetTerms) {
+      const match = text.match(pattern)
+      if (match && !found.has(field)) {
+        record(sent, field, match[0])
+        found.add(field)
+      }
+    }
   }
-  // The size band label ("1,000 to 9,999 employees") is on the sheet the model sees.
-  const bandNums = numbers(vendor.bands.find((b) => b.id === c.band)?.label ?? '').map((n) => n.value)
-  const bandLabel = vendor.bands.find((b) => b.id === c.band)?.label
+  const range = vendor.bands.find(b => b.id === c.band)?.label.replace(/\s+employees$/, '')
   for (const sent of sents) {
-    const cites = citesIn(sent)
-    const claimNums = cites.flatMap((id) => numbers(CLAIMS.get(id)?.text ?? '').map((n) => n.value))
-    const vendorSent = isVendorSentence(sent)
-    // Only the band's own range, written as on the sheet, exempts its numbers.
-    const bandSent = bandLabel != null && sent.includes(bandLabel.replace(/\s+employees$/, ''))
-    // A number is checked against the field its own clause names, so "founded in 2023"
-    // must be the founded year and "revenue of 13,301" needs revenue on the sheet.
-    for (const clause of stripChapters(stripCites(sent)).split(CLAUSE)) {
+    // Only an exact library sentence can supply a number via its citation.
+    if (approvedWording(sent)) continue
+    const cleaned = stripChapters(stripCites(sent))
+    const text = range ? cleaned.replace(range, ' ') : cleaned
+    for (const clause of text.split(CLAUSE)) {
       for (const n of numbers(clause)) {
-        if (claimNums.some((v) => v === n.digits || v === n.value)) continue
-        if (bandSent && bandNums.includes(n.value)) continue
-        const field = fieldOf(clause, n.raw)
-        const plain = n.scale === 1 && !n.currency && !n.percent
-        const empOk = s.employees && !n.currency && !n.percent && (n.scale === 1 || n.scale === 1e3) && near(n.value, s.employees.value)
-        const revOk = s.revenue && !n.percent && n.scale >= 1e6 && near(n.value, s.revenue.value)
-        const after = clause.slice(clause.indexOf(n.raw) + n.raw.length)
-        const word = after.match(CURRENCY_AFTER)?.[1]
-        const currency = n.currency ?? (word ? currencyOfWord(word) : undefined)
-        const revCurrency = () => {
-          if (currency && !sameCurrency(currency, s.revenue!.currency)) fail('facts', `revenue currency should be ${s.revenue!.currency}`, n.raw)
-          else used.add('revenue')
+        const field = fieldOf(clause, n)
+        const before = clause.slice(0, n.at)
+        const after = clause.slice(n.at + n.raw.length)
+        const suffix = after.match(/^\s*(USD|EUR|DKK|CHF|SEK|NOK|GBP|JPY|CAD|AUD|CNY|INR)\b/i)?.[1]
+        const currencyWord = after.match(CURRENCY_AFTER)?.[1]
+        const currencies = [n.currency, suffix && CURRENCY_OF[suffix.toUpperCase()], currencyWord && currencyOfWord(currencyWord)]
+          .filter((currency): currency is string => !!currency)
+        const plain = n.scale === 1 && !currencies.length && !n.percent && !n.written.includes('.')
+        const isYear = (y?: number) => plain && y != null && n.value === y && yearContext(clause, n)
+        const empOk = s.employees && !currencies.length && matchesAmount(n, s.employees.value, before)
+        const revOk = s.revenue && matchesAmount(n, s.revenue.value, before)
+        const matched = (key: Field) => {
+          used.add(key)
+          record(sent, key, n.raw)
         }
-        // A year counts as a sheet year only where it reads as a year ("in 2023", "(2023)"), not as a count ("2023 employees").
-        const isYear = (y?: number) => plain && y != null && n.value === y && yearContext(clause, n.raw)
+        const revenue = () => {
+          if (currencies.some(currency => !sameCurrency(currency, s.revenue!.currency)))
+            fail('facts', `revenue currency should be ${s.revenue!.currency}`, n.raw)
+          else matched('revenue')
+        }
         if (field === 'founded') {
-          if (plain && n.value === s.founded) used.add('founded')
+          if (plain && n.value === s.founded) matched('founded')
           else fail('facts', s.founded ? `${n.raw} is not the founded year (${s.founded})` : `${n.raw}: no founded year on the facts sheet`, n.raw)
         } else if (field === 'revenue') {
           if (!s.revenue) fail('facts', `${n.raw}: no revenue on the facts sheet`, n.raw)
-          else if (revOk) revCurrency()
-          else if (!isYear(s.revenue.year)) fail('facts', `${n.raw} does not match the revenue on the sheet`, n.raw)
+          else if (isYear(s.revenue.year)) record(sent, 'revenue year', n.raw)
+          else if (revOk) revenue()
+          else fail('facts', `${n.raw} does not match the revenue on the sheet`, n.raw)
         } else if (field === 'employees') {
           if (!s.employees) fail('facts', `${n.raw}: no employee count on the facts sheet`, n.raw)
-          else if (empOk) used.add('employees')
-          else if (!isYear(s.employees.year)) fail('facts', `${n.raw} does not match the employee count on the sheet`, n.raw)
-        } else if (isYear(s.founded)) used.add('founded')
+          else if (isYear(s.employees.year)) record(sent, 'employee year', n.raw)
+          else if (empOk) matched('employees')
+          else fail('facts', `${n.raw} does not match the employee count on the sheet`, n.raw)
+        } else if (isYear(s.founded)) matched('founded')
         else if (isYear(s.revenue?.year) || isYear(s.employees?.year)) continue
-        else if (empOk) used.add('employees')
-        else if (revOk) revCurrency()
-        else if (vendorSent) fail('claims', `number not in a cited claim: ${n.raw}`, n.raw)
+        else if (empOk) matched('employees')
+        else if (revOk) revenue()
+        else if (isVendorSentence(sent)) fail('claims', `number not in a cited claim: ${n.raw}`, n.raw)
         else fail('facts', `number not on the facts sheet: ${n.raw}`, n.raw)
       }
     }
   }
-  // Names mid-sentence (Xiaomi, Blackstone) must come from the sheet or the vendor file.
-  // A name as the first word of a sentence is not checked: it can't be told from an ordinary word.
+  // Check partners against the sheet and vendor vocabulary.
   const known = vocabulary(c)
   for (const sent of sents) {
     for (const name of namesIn(sent)) {
@@ -436,7 +485,11 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
       spans: [...new Set(r.spans)],
     })
   }
-  return out
+  return { checks: out, evidence, sentences: sents }
+}
+
+export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResult[] {
+  return inspectDraft(c, draft, rules).checks
 }
 
 export const allPass = (r: CheckResult[]) =>

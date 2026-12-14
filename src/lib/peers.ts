@@ -20,7 +20,7 @@ export function compareAttempts(c: Case, run: Run) {
   )
   const retained = vendor.customers.find((p) => story(first.draft, p.name) && story(retry.draft, p.name))
   if (!removed || !retained || removed.band === c.band || retained.band !== c.band) return null
-  const reader = { name: c.sheet.name, employees: c.sheet.employees.value, band: c.band }
+  const reader = { name: c.sheet.name, employees: c.sheet.employees.value, year: c.sheet.employees.year, band: c.band }
   return { reader, removed, retained, difference: reader.employees - removed.employees }
 }
 

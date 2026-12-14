@@ -73,7 +73,7 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
             <LibraryBig /> All drafts
           </p>
           <h2>Pull a claim</h2>
-          <p>Take a line out of the mock guide. Which drafts need a rewrite?</p>
+          <p>Which drafts need a rewrite?</p>
         </div>
         <button className="outline" onClick={reset}>
           <RotateCcw size={16} /> Reset rules
@@ -101,9 +101,9 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
           <strong key={held.length}>{held.length}</strong>
           <span>of {books.length} saved drafts held back</span>
           <p className="small">
-            Both Claude models · {cases.length} cases
+            {cases.length} cases per Claude model
             <br />
-            {publicCount} real companies · {cases.length - publicCount} built to break it
+            {publicCount} real public companies · {cases.length - publicCount} built to break it
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
         ))}
       </div>
       <p className="small">
-        Open a book to edit its recorded draft. Stage changes apply to the selected company. Your typing stays in the editor.
+        Open a book to edit. Stage changes affect both models. Typing affects one draft.
       </p>
     </section>
   )

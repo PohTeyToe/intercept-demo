@@ -13,7 +13,7 @@ import {
   ScanLine,
 } from 'lucide-react'
 import { cases, caseLabel, fetchedAt, MODELS, vendor } from '../data.ts'
-import { CHECKS, allPass, runChecks } from '../lib/checks.ts'
+import { allPass, runChecks } from '../lib/checks.ts'
 import { sheetRows } from '../lib/format.ts'
 import { BACKING, ledger } from '../lib/ledger.ts'
 import { fallback } from '../lib/fallback.ts'
@@ -32,14 +32,14 @@ type Props = {
   onPull: (id: string) => void
 }
 
-function Evidence({ lines }: { lines: ReturnType<typeof ledger> }) {
+function Evidence({ lines }: { lines: ReturnType<typeof ledger>['lines'] }) {
   const [index, setIndex] = useState(0)
   const pos = Math.min(index, lines.length - 1)
   const line = lines[pos]
   return (
     <div className="evidence">
-      <h3>What backs each sentence?</h3>
-      <p className="small">Tap a line. A matching term can’t prove the whole sentence.</p>
+      <h3>Sentence check</h3>
+      <p className="small">Select a sentence to see what matched.</p>
       <div className="strip">
         {lines.map((l, i) => (
           <button
@@ -58,6 +58,9 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger> }) {
             {pos + 1} · {BACKING[line.backing]}
           </b>
           <p>{line.sentence}</p>
+          {line.unverified && line.values.length > 0 && (
+            <p className="small">Matched values only<br />{line.values.join(' / ')}</p>
+          )}
         </div>
       )}
     </div>
@@ -67,8 +70,7 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger> }) {
 function Rules({ checks }: { checks: CheckResult[] }) {
   return (
     <div className="rules">
-      <h3>What did the checks catch?</h3>
-      <p className="small">My {CHECKS.length - 1} rules plus a format check. Open one to see how it works.</p>
+      <h3>Check results</h3>
       {checks.map((ch) => (
         <details key={ch.id} className={ch.pass ? '' : 'caught'}>
           <summary>
@@ -98,10 +100,8 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
   const attempt = run.attempts[index]
   const text = edits[index] ?? attempt.draft
   const c = stage ? { ...base, reader: { ...base.reader, stage } } : base
-  const checks = runChecks(c, text, { pulled })
+  const { checks, lines, unverified } = ledger(c, text, { pulled })
   const issues = checks.filter((r) => !r.pass)
-  const lines = ledger(c, text, checks)
-  const unverified = lines.filter((l) => l.backing === 'prose').length
   const invented = lines.find((l) => l.sentence.includes('left its main business last year'))
   const copy = fallback(c, pulled)
   const safeCopy = allPass(runChecks(c, copy, { pulled }))
@@ -127,7 +127,7 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
             <FilePenLine /> Live editor
           </p>
           <h2>Break it</h2>
-          <p>Type a meeting request. Watch what gets flagged.</p>
+          <p>Try typing “Can we meet?”</p>
         </div>
         <button className="outline" onClick={() => setView('facts')}>
           <ListFilter size={18} /> Reader facts
@@ -161,7 +161,7 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
           </select>
         </label>
         <label>
-          Buying stage
+          Mock buying stage
           <select
             value={c.reader.stage}
             onChange={(e) => onStage(e.target.value === base.reader.stage ? null : (e.target.value as Stage))}
@@ -200,13 +200,13 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
         <div className="writer">
           <div className="byline">
             <b>
-              <BookOpen size={18} /> {vendor.vendor.asset}
+              <BookOpen size={18} /> Mock guide
             </b>
             <button className="link" onClick={() => edit(attempt.draft)}>
               <RotateCcw size={15} /> Reset text
             </button>
           </div>
-          <p className="small">Mock {vendor.vendor.name} guide, customers and reader answers.</p>
+          <p className="small">No model runs here. You are editing a recording and only the checks run.</p>
           <textarea
             ref={box}
             aria-label="Write your own version"
@@ -215,20 +215,19 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
             onChange={(e) => edit(e.target.value)}
             placeholder="Write your own version or reset the text to start again."
           />
-          <div className={'feedback ' + (issues.length ? 'bad' : '')} role="status">
-            {issues.length ? <CircleAlert /> : <CircleCheck />}
+          <div className={'feedback ' + (issues.length ? 'bad' : unverified ? 'review' : '')} role="status">
+            {issues.length || unverified ? <CircleAlert /> : <CircleCheck />}
             <div>
               <b>{issues.length ? 'Held back' : 'No rule triggered'}</b>
-              {issues.length ? (
-                issues.map((r) => (
-                  <p key={r.id}>
-                    {checkInfo(r.id).short} · {r.detail}
-                  </p>
-                ))
-              ) : (
-                <p>{unverified} sentences marked as unverified prose. Check them by hand.</p>
+              {issues.map((r) => (
+                <p key={r.id}>
+                  {checkInfo(r.id).short} · {r.detail}
+                </p>
+              ))}
+              {lines.length > 0 && (
+                <p>{unverified} {unverified === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.</p>
               )}
-              {invented && <p className="missed">The rules missed the invented past event. It still needs a source.</p>}
+              {invented && <p className="missed">The checks missed the invented past event.</p>}
             </div>
           </div>
           <div className="edits">
@@ -294,7 +293,7 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
       {view === 'copy' && (
         <Dialog title="Approved copy" close={() => setView(null)}>
           <p className="explain">
-            The recorded workflow retries twice before using a mock template. This preview skips retries. No model runs here.
+            This preview skips both retries and checks a mock template.
           </p>
           {safeCopy ? <Draft text={copy} /> : <p>Held back. The template failed a check.</p>}
         </Dialog>

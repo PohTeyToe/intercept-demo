@@ -1,11 +1,11 @@
 {
   "writtenAt": "2026-12-12",
-  "writtenBefore": "the first model run (see the git log: this file is committed before any file in data/runs/)",
+  "writtenBefore": "the first run",
   "by": "Abdallah Safi",
   "bars": [
     {
       "id": "zero-failed",
-      "text": "0 drafts that fail a check reach a reader.",
+      "text": "0 rejected drafts selected for a simulated reader.",
       "target": 0,
       "unit": "drafts"
     },

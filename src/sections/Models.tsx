@@ -17,7 +17,7 @@ const qwenFailNow = earlierQwen.r1.filter(
         r.shown,
       ),
     ),
-).length
+).map(r => cases.find(c => c.id === r.caseId)!.sheet.name)
 const qwenName = meta.model.replace('qwen', 'Qwen ').replace(':', ' ').replace('b-instruct', 'B Instruct')
 const unit = 1000
 const rows = [
@@ -64,27 +64,22 @@ export function Models() {
       <div className="decision" key={String(local)} aria-live="polite">
         {local ? (
           <>
-            <h3>No pick yet for the client’s own cloud.</h3>
+            <h3>No tested model fits the client’s cloud yet.</h3>
             <p>
               Qwen fell back on {qwen.fallback} of {qwen.n} cases ({pct(qwen.fallback, qwen.n)}), above the{' '}
               {bar('fallback').target * 100}% limit.
               {!qwen.citing && (
-                <> It left the vendor out. None of its {qwen.n - qwen.fallback} passing drafts cited a vendor claim.</>
+                <> None of its {qwen.n - qwen.fallback} passing drafts cited a vendor claim.</>
               )}
             </p>
             <p>
-              Next I’d test a newer open-weight model and Claude through Amazon Bedrock or Google Cloud Vertex AI in the client’s
-              account.
+              Next I’d test a newer open-weight model and Claude via Bedrock or Vertex AI in the client’s account.
             </p>
           </>
         ) : winner ? (
-          <>
-            <h3>I’d ship {winner.name}.</h3>
-            <p>
-              It met every bar{half ? ' at under half ' + other.name.split(' ')[1] + '’s cost' : ''}. For{' '}
-              {unit.toLocaleString('en-US')} snapshots, that’s {winner.cost} against {other.cost} at estimated list prices.
-            </p>
-          </>
+          <h3>
+            {winner.name.split(' ')[1]} passed this suite{half && ' at under half ' + other.name.split(' ')[1] + '’s estimated cost'}.
+          </h3>
         ) : (
           <h3>No hosted model has cleared every bar with complete cost data.</h3>
         )}
@@ -120,7 +115,7 @@ export function Models() {
               </span>
               <b key={volume}>{estimate(s, volume)}</b>
               <small>
-                {key === 'qwen' ? 'Earlier run' : 'List estimate'}
+                {key === 'qwen' ? 'Earlier run' : 'List price estimate'}
                 {volume === unit ? '' : ' · ' + cost} per {unit.toLocaleString('en-US')}
               </small>
               <span className="meter" aria-hidden>
@@ -134,34 +129,36 @@ export function Models() {
               <small>
                 {s.afterRetry} on retry · {s.fallback} fallbacks · {secs(s.medianSec)} median
               </small>
+              {key === 'qwen' && (
+                <small className="grading">
+                  Original grades. Today’s checks would reject {qwenFailNow.length} of {s.n - s.fallback} accepted drafts
+                  {qwenFailNow.length > 0 && ' (' + qwenFailNow.join(', ') + ')' }.
+                </small>
+              )}
             </button>
           )
         })}
       </div>
       <p className="small">
-        Recorded runs, original checks. {noFailed && 'No failed draft reached a reader.'}{' '}
+        {noFailed && 'Under the original rules, no rejected draft was selected for a simulated reader.'}{' '}
         {stable && (
           <>
-            Both Claude models repeated the same outcomes on {repeatCount} of {repeatCount} reruns.
+            Both Claude models repeated their results on {repeatCount} of {repeatCount} reruns.
           </>
         )}
       </p>
       <details>
-        <summary>Acceptance bars and the earlier Qwen run</summary>
-        <p>Written {acceptance.writtenAt}, before the first run</p>
+        <summary>Acceptance bars and run details</summary>
+        <p>Written {acceptance.writtenAt}, before {acceptance.writtenBefore}.</p>
         <ul>
           {acceptance.bars.map((b) => (
             <li key={b.id}>{b.text}</li>
           ))}
         </ul>
-        <p>Claude Code CLI estimates and elapsed times on my desktop include retries. These are local timings.</p>
+        <p>Claude Code CLI cost estimates and local times include retries.</p>
         <p>
           {qwenName} was a baseline that fit my GPU. I ran it at {meta.quantization.slice(1, 2)}-bit precision.{' '}
           {meta.hardware.split('. The box')[0]}.
-        </p>
-        <p>
-          These scores use the original checks. Today’s checks would reject {qwenFailNow} of those drafts. The shelf only rechecks
-          Claude.
         </p>
         <External href={REPO + '/tree/master/data'}>Saved runs</External>
       </details>
@@ -204,8 +201,7 @@ export function Models() {
           ))}
           {detail.key === 'qwen' && (
             <p>
-              Open-weight Qwen ran locally with Ollama. No API charges. Current checks flag {qwenFailNow} originally accepted
-              drafts.
+              I ran open-weight Qwen locally with Ollama. The estimate scales elapsed time on my machine.
             </p>
           )}
         </Dialog>

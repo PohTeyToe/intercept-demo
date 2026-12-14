@@ -207,7 +207,7 @@ function Scene({ name, size, reader = false }: { name: string; size: string; rea
   )
 }
 
-type Caption = { name: string; employees: number; band: string }
+type Caption = { name: string; employees: number; year?: number; band: string }
 
 export function Book({ reader, peer, match }: { reader: Caption; peer: Caption; match: boolean }) {
   return (
@@ -218,7 +218,7 @@ export function Book({ reader, peer, match }: { reader: Caption; peer: Caption; 
       {[reader, peer].map((co, i) => (
         <div className={'caption side' + i} key={co.name}>
           <b>{co.name}</b>
-          <span>{co.employees.toLocaleString('en-US')} employees</span>
+          <span>{co.employees.toLocaleString('en-US')} employees{co.year && ' · ' + co.year}</span>
         </div>
       ))}
       <div key={peer.name + '-ink'} className={'ink ' + (match ? 'yes' : 'no')}>

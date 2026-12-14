@@ -46,6 +46,7 @@ export function Proof() {
             {custom ? 'This peer has' : index ? 'The closer peer had' : 'Nestlé’s “peer” had'}
             <br /> <em>{peerHeadline(reader.employees, peer.employees, !custom && index === 1)}</em>
           </h1>
+          <p className="fiction">The vendor and both peers are made up.</p>
         </div>
         <External className="case-link" href={AMD}>
           <img src={TABLET} alt="AMD's personalized e-book on a tablet" />
@@ -113,6 +114,7 @@ export function Proof() {
           <span>Try another peer</span> <ChevronDown size={18} />
           <select
             aria-label="Try another peer"
+            aria-describedby="size-only"
             value={custom?.name ?? ''}
             onChange={(e) =>
               select(
@@ -133,6 +135,7 @@ export function Proof() {
           Break it <ArrowDown size={18} />
         </a>
       </div>
+      <p id="size-only" className="small">Your browser compares sizes. The recording stays the same.</p>
       {detail && (
         <Dialog title={custom ? 'Test a mock peer' : MODELS[0].label + ' · Draft ' + attempt.n} close={() => setDetail(false)}>
           <div className="explain">
@@ -144,17 +147,13 @@ export function Proof() {
                   : 'Try ' + attempt.n + ' fails Peer-sized examples. Sending it back.'}
             </b>
             <p>{match ? peer.name + ' and ' + reader.name + ' are both in the ' + reader.band + ' size band.' : result.detail}</p>
-            <p>
-              The original gap was {reader.employees.toLocaleString('en-US')} minus {removed.employees.toLocaleString('en-US')},
-              or {difference.toLocaleString('en-US')} employees.
-            </p>
-            <p>
-              The recorded draft named {removed.name} and {retained.name}. Only {retained.name} stayed in the retry.
-            </p>
-            <p className="small">
-              Nestlé headcount in {nestle.sheet.employees!.year} · Mock vendor, customers and guide · {vendor.vendor.name}. The
-              size rule is mine.
-            </p>
+            {!custom && (
+              <p>
+                {reader.employees.toLocaleString('en-US')} minus {removed.employees.toLocaleString('en-US')} is a gap of{' '}
+                {difference.toLocaleString('en-US')} employees. Both peers appeared in the first draft.
+              </p>
+            )}
+            <p className="small">Mock vendor and customers · {vendor.vendor.name}</p>
             <div className="links">
               <External href={'https://www.wikidata.org/wiki/' + nestle.sheet.qid}>Wikidata</External>
               <External href={REPO + '/blob/master/data/vendor.json'}>Peer data</External>

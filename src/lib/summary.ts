@@ -104,10 +104,10 @@ export function reruns(r1: Run[], r2: Run[]): RerunRow[] {
   })
 }
 
-/** Linear estimate from measured per-snapshot cost or GPU time, before rounding. */
+/** Linear estimate from measured per-snapshot cost or elapsed time, before rounding. */
 export function estimate(s: ModelStats, volume: number) {
   if (!s.n || !Number.isFinite(volume) || volume < 0) return 'Unavailable'
   return s.meanCostUsd == null
-    ? ((s.meanSec * volume) / 3600).toFixed(1) + ' GPU-hours'
+    ? ((s.meanSec * volume) / 3600).toFixed(1) + ' local hours'
     : '$' + Math.round(s.meanCostUsd * volume).toLocaleString('en-US')
 }

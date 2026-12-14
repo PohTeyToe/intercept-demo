@@ -8,6 +8,14 @@
   justify-content: space-between;
   gap: 14px;
 }
+.fiction {
+  margin-top: 10px;
+  font-size: 16px;
+}
+#size-only {
+  margin-top: 10px;
+  text-align: center;
+}
 .signal {
   background: var(--accent);
   width: 9px;
@@ -46,7 +54,7 @@
   aspect-ratio: 2.5;
   container-type: inline-size;
   width: min(100%, 1020px);
-  margin: 12px auto 12px;
+  margin: 0 auto 10px;
 }
 .book:before {
   content: '';
@@ -209,7 +217,7 @@
   margin-left: 6px;
 }
 .replay {
-  margin-top: 22px;
+  margin-top: 16px;
 }
 .replay .segment button {
   position: relative;
@@ -270,6 +278,14 @@
     padding-top: 26px;
     padding-bottom: 20px;
   }
+  .fiction {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  #size-only {
+    text-wrap: balance;
+    margin-top: 8px;
+  }
   .lede h1 {
     min-height: 3.12em;
   }
@@ -297,7 +313,7 @@
   }
   .book {
     width: 108%;
-    margin: 36px -4% 20px;
+    margin: 26px -4% 14px;
     aspect-ratio: 1.65;
   }
   .paper {

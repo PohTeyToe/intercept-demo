@@ -1,40 +1,29 @@
-import vendor from '../../data/vendor.json' with { type: 'json' }
-import type { Case, CheckResult } from './types.ts'
-import { COUNTRIES, approvedWording, runChecks, sentences } from './checks.ts'
-import { fmtCount, fmtMoney } from './format.ts'
+import type { Case } from './types.ts'
+import { approvedWording, inspectDraft, type Rules } from './checks.ts'
 
-// A mention tells us where to look, never that a whole sentence is true.
 export const BACKING = {
   claim: 'Matches approved wording',
-  sheet: 'Mentions a fact or reader answer',
-  guide: 'Names a guide chapter',
+  restricted: 'Approved wording flagged by a rule',
   prose: 'Unverified prose',
-  rejected: 'Flagged by a rule',
+  rejected: 'Flagged · unverified prose',
 }
-export type Backing = keyof typeof BACKING
 
-const has = (s: string, w: string) =>
-  new RegExp('(?<![\\p{L}\\p{N}])' + w.replace(/[.*+?^{}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'iu').test(s)
-
-export function ledger(c: Case, draft: string, checks: CheckResult[] = runChecks(c, draft)) {
-  const s = c.sheet
-  const values = [
-    s.country,
-    ...(s.country ? (COUNTRIES[s.country] ?? []) : []),
-    s.industry?.replace(/\s+industry$/i, ''),
-    s.founded && String(s.founded),
-    s.employees && fmtCount(s.employees),
-    s.revenue && fmtMoney(s.revenue),
-    c.reader.priority,
-  ].filter((x): x is string => !!x)
-  const flags = checks.filter((r) => !r.pass).flatMap((r) => r.spans)
-  function backing(line: string): Backing {
-    if (flags.some((span) => line.includes(span))) return 'rejected'
-    if (approvedWording(line)) return 'claim'
-    if (/N-\d+/i.test(line)) return 'prose'
-    if (values.some((v) => has(line, v))) return 'sheet'
-    if (vendor.chapters.some((ch) => has(line, 'Chapter ' + ch.n))) return 'guide'
-    return 'prose'
-  }
-  return sentences(draft).map((sentence) => ({ sentence, backing: backing(sentence) }))
+export function ledger(c: Case, draft: string, rules: Rules = {}) {
+  const { checks, evidence, sentences } = inspectDraft(c, draft, rules)
+  const failures = checks.filter(check => !check.pass)
+  const lines = sentences.map(sentence => {
+    // Only the full text of an active claim can account for an entire sentence.
+    // A matching field, reader answer or chapter never clears the surrounding prose.
+    const claim = approvedWording(sentence, rules.pulled)
+    const flagged = failures.some(check =>
+      (!claim || check.id === 'peers' || check.id === 'stage' || check.id === 'claims') &&
+      check.spans.some(span => sentence.includes(span) && (!claim || span === claim.id || span === sentence || span === claim.customer))
+    )
+    const backing: keyof typeof BACKING = claim
+      ? flagged ? 'restricted' : 'claim'
+      : flagged ? 'rejected' : 'prose'
+    const values = claim ? [claim.id] : [...(evidence.get(sentence) ?? [])]
+    return { sentence, backing, values, unverified: !claim }
+  })
+  return { checks, lines, unverified: lines.filter(line => line.unverified).length }
 }
