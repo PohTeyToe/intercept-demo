@@ -1,0 +1,108 @@
+{
+  "caseId": "getty-images",
+  "model": "claude-sonnet-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nGetty Images is an American visual media company in publishing, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are evaluating approaches, and you want to size compute for a first workload.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target are the inputs that drive how much GPU capacity you need.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCheck your data quality at the same time as your capacity, so that compute is not sized around data you cannot yet use.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nGetty Images is an American visual media company in publishing, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are evaluating approaches, and you want to size compute for a first workload.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target are the inputs that drive how much GPU capacity you need.\n\n{{N-06}}\n\nCheck your data quality at the same time as your capacity, so that compute is not sized around data you cannot yet use.\n\n{{N-05}}\n\n{{N-18}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "140 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7134,
+      "costUsd": 0.0095641
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nGetty Images is an American visual media company in publishing, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are evaluating approaches, and you want to size compute for a first workload.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target are the inputs that drive how much GPU capacity you need.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCheck your data quality at the same time as your capacity, so that compute is not sized around data you cannot yet use.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "140 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7134,
+  "totalCostUsd": 0.0095641,
+  "finishedAt": "2026-12-12T14:56:53.304Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "philips",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nPhilips is a Dutch multinational in the electronics industry, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, learning what AI readiness involves. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nFor a company of this size and age, governance starts with knowing where data comes from, who can access it and how good it is. Settle those questions before deciding how AI use cases are reviewed.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nThen work out who approves each use case and how its risk is recorded across your business units.\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\n\nPhilips is a Dutch multinational in the electronics industry, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, learning what AI readiness involves. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nFor a company of this size and age, governance starts with knowing where data comes from, who can access it and how good it is. Settle those questions before deciding how AI use cases are reviewed.\n\n{{N-05}}\n\n{{N-02}}\n\nThen work out who approves each use case and how its risk is recorded across your business units.\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "139 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7181,
+      "costUsd": 0.0131491
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nPhilips is a Dutch multinational in the electronics industry, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, learning what AI readiness involves. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nFor a company of this size and age, governance starts with knowing where data comes from, who can access it and how good it is. Settle those questions before deciding how AI use cases are reviewed.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nThen work out who approves each use case and how its risk is recorded across your business units.\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "139 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7181,
+  "totalCostUsd": 0.0131491,
+  "finishedAt": "2026-12-12T14:56:23.308Z"
+}

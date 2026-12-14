@@ -1,0 +1,108 @@
+{
+  "caseId": "patrizia",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nPatrizia is an investment manager in the real estate industry across Europe, based in Germany and founded in 1984. With 987 employees (2023) and revenue of €292 million (2023), you are a mid-size organisation. You want to train internal teams, and you are still learning what AI readiness involves, with no project set.\n\n## What to focus on\nStart with the people who will work with AI day to day, and decide what each team needs to know.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nTraining works best when the underlying data can be trusted, so look at how reliable your property and investment data is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nHere is an example from a company in your size band.\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nPatrizia is an investment manager in the real estate industry across Europe, based in Germany and founded in 1984. With 987 employees (2023) and revenue of €292 million (2023), you are a mid-size organisation. You want to train internal teams, and you are still learning what AI readiness involves, with no project set.\n\n## What to focus on\nStart with the people who will work with AI day to day, and decide what each team needs to know.\n\n{{N-09}}\n\nTraining works best when the underlying data can be trusted, so look at how reliable your property and investment data is.\n\n{{N-05}}\n\nHere is an example from a company in your size band.\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "160 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7949,
+      "costUsd": 0.0134451
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nPatrizia is an investment manager in the real estate industry across Europe, based in Germany and founded in 1984. With 987 employees (2023) and revenue of €292 million (2023), you are a mid-size organisation. You want to train internal teams, and you are still learning what AI readiness involves, with no project set.\n\n## What to focus on\nStart with the people who will work with AI day to day, and decide what each team needs to know.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nTraining works best when the underlying data can be trusted, so look at how reliable your property and investment data is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nHere is an example from a company in your size band.\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "160 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7949,
+  "totalCostUsd": 0.0134451,
+  "finishedAt": "2026-12-12T14:55:49.960Z"
+}

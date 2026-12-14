@@ -1,0 +1,108 @@
+{
+  "caseId": "logitech",
+  "model": "claude-sonnet-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLogitech is a Swiss provider of peripherals in the computer hardware industry, founded in 1981. With 7,300 employees (2024) and revenue of US$4.55 billion (2025), you are at the stage of learning what AI readiness involves, with no project yet.\n\n## What to focus on\nYou asked about governance and risk for AI use cases. For a company of your size and international footprint, it helps to settle who owns data and who approves each use case before any project is chosen. Data quality is often the first thing that gets in the way.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nSkills and ownership matter as much as policy.\n\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nLogitech is a Swiss provider of peripherals in the computer hardware industry, founded in 1981. With 7,300 employees (2024) and revenue of US$4.55 billion (2025), you are at the stage of learning what AI readiness involves, with no project yet.\n\n## What to focus on\nYou asked about governance and risk for AI use cases. For a company of your size and international footprint, it helps to settle who owns data and who approves each use case before any project is chosen. Data quality is often the first thing that gets in the way.\n\n{{N-05}}\n\nSkills and ownership matter as much as policy.\n\n{{N-19}}\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "135 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7763,
+      "costUsd": 0.010157300000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLogitech is a Swiss provider of peripherals in the computer hardware industry, founded in 1981. With 7,300 employees (2024) and revenue of US$4.55 billion (2025), you are at the stage of learning what AI readiness involves, with no project yet.\n\n## What to focus on\nYou asked about governance and risk for AI use cases. For a company of your size and international footprint, it helps to settle who owns data and who approves each use case before any project is chosen. Data quality is often the first thing that gets in the way.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nSkills and ownership matter as much as policy.\n\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "135 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7763,
+  "totalCostUsd": 0.010157300000000001,
+  "finishedAt": "2026-12-12T14:56:53.924Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "leica",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nLeica Camera is a German optics company in the photo industry, founded in 1869, with 2,300 employees and revenue of €596 million in 2025. You are at the deciding stage, building the case and scope for a first AI project, and your main concern is getting data ready for AI.\n\n## What to focus on\n\nBefore you size compute or commit to a use case, check that the data your first project depends on is clean, accessible and traceable. For each source, look at lineage, access rights and quality.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nDecide where training data will live and who owns each source before you fix the project scope. A narrow first project with well-understood data is easier to scope than a broad one that relies on many systems.\n\n## Where to start in the guide\n\nStart with Chapter 1, Data foundations. It covers how to assess lineage, access and quality across the sources your first project needs. Then read Chapter 6, Pilot scoping checklist, to turn that data assessment into a clearly scoped first project with defined success measures.",
+      "raw": "## Where you stand\n\nLeica Camera is a German optics company in the photo industry, founded in 1869, with 2,300 employees and revenue of €596 million in 2025. You are at the deciding stage, building the case and scope for a first AI project, and your main concern is getting data ready for AI.\n\n## What to focus on\n\nBefore you size compute or commit to a use case, check that the data your first project depends on is clean, accessible and traceable. For each source, look at lineage, access rights and quality.\n\n{{N-05}}\n\n{{N-02}}\n\n{{N-03}}\n\nDecide where training data will live and who owns each source before you fix the project scope. A narrow first project with well-understood data is easier to scope than a broad one that relies on many systems.\n\n## Where to start in the guide\n\nStart with Chapter 1, Data foundations. It covers how to assess lineage, access and quality across the sources your first project needs. Then read Chapter 6, Pilot scoping checklist, to turn that data assessment into a clearly scoped first project with defined success measures.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "209 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10071,
+      "costUsd": 0.026412299999999996
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nLeica Camera is a German optics company in the photo industry, founded in 1869, with 2,300 employees and revenue of €596 million in 2025. You are at the deciding stage, building the case and scope for a first AI project, and your main concern is getting data ready for AI.\n\n## What to focus on\n\nBefore you size compute or commit to a use case, check that the data your first project depends on is clean, accessible and traceable. For each source, look at lineage, access rights and quality.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nDecide where training data will live and who owns each source before you fix the project scope. A narrow first project with well-understood data is easier to scope than a broad one that relies on many systems.\n\n## Where to start in the guide\n\nStart with Chapter 1, Data foundations. It covers how to assess lineage, access and quality across the sources your first project needs. Then read Chapter 6, Pilot scoping checklist, to turn that data assessment into a clearly scoped first project with defined success measures.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "209 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10071,
+  "totalCostUsd": 0.026412299999999996,
+  "finishedAt": "2026-12-12T14:56:08.972Z"
+}

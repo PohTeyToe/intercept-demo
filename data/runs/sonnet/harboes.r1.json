@@ -1,0 +1,108 @@
+{
+  "caseId": "harboes",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHarboes Bryggeri is a Danish brewery in the beverage industry, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches to getting your data ready for AI.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## What to focus on\nBegin with the data itself: where it lives, who can access it, and how reliable it is. For a company of your size, a short list of well-chosen checks will tell you more than a broad programme.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. Then move to Chapter 5, Building the business case, to set your options side by side.",
+      "raw": "## Where you stand\nHarboes Bryggeri is a Danish brewery in the beverage industry, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches to getting your data ready for AI.\n\n{{N-05}}\n\n## What to focus on\nBegin with the data itself: where it lives, who can access it, and how reliable it is. For a company of your size, a short list of well-chosen checks will tell you more than a broad programme.\n\n{{N-02}}\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. Then move to Chapter 5, Building the business case, to set your options side by side.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "138 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6794,
+      "costUsd": 0.013417100000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHarboes Bryggeri is a Danish brewery in the beverage industry, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches to getting your data ready for AI.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## What to focus on\nBegin with the data itself: where it lives, who can access it, and how reliable it is. For a company of your size, a short list of well-chosen checks will tell you more than a broad programme.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. Then move to Chapter 5, Building the business case, to set your options side by side.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "138 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6794,
+  "totalCostUsd": 0.013417100000000001,
+  "finishedAt": "2026-12-12T14:55:55.610Z"
+}

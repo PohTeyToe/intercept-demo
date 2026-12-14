@@ -1,0 +1,108 @@
+{
+  "caseId": "orsted",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nØrsted is an integrated energy company based in Fredericia, Denmark, founded in 2006. It has 8,000 employees (2022) and revenue of DKK 132 billion (2022). You are at the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nPin down the model size, request volume and latency target for your first workload. These three inputs drive how much capacity you need.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCheck your data readiness alongside capacity, because the two are linked.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+      "raw": "## Where you stand\nØrsted is an integrated energy company based in Fredericia, Denmark, founded in 2006. It has 8,000 employees (2022) and revenue of DKK 132 billion (2022). You are at the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nPin down the model size, request volume and latency target for your first workload. These three inputs drive how much capacity you need.\n\n{{N-06}}\n\n{{N-18}}\n\nCheck your data readiness alongside capacity, because the two are linked.\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "143 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6466,
+      "costUsd": 0.0123286
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nØrsted is an integrated energy company based in Fredericia, Denmark, founded in 2006. It has 8,000 employees (2022) and revenue of DKK 132 billion (2022). You are at the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nPin down the model size, request volume and latency target for your first workload. These three inputs drive how much capacity you need.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCheck your data readiness alongside capacity, because the two are linked.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "143 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6466,
+  "totalCostUsd": 0.0123286,
+  "finishedAt": "2026-12-12T14:56:09.097Z"
+}

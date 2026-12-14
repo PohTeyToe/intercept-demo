@@ -1,0 +1,108 @@
+{
+  "caseId": "asml",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nASML is a semiconductor industry company in the Netherlands, founded in 1984, with 43,520 employees (2026). It supplies photolithography systems. You are now building the case and scope for a first AI project, and your priority is getting data ready for AI.\n\n## What to focus on\n\nStart with the data your first use case will depend on: where it comes from, who can reach it, and whether its quality holds up.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nWith 43,520 employees, governance belongs in the project scope from the start, not after the first model is built.\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\nOnce the data work is clear, set out the first project with defined steps and success measures.\n\nNorthwind's pilot checklist has 20 items, from data access to success metrics [N-12].\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations, to check lineage, access and quality before you fix scope. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a defined first project.",
+      "raw": "## Where you stand\n\nASML is a semiconductor industry company in the Netherlands, founded in 1984, with 43,520 employees (2026). It supplies photolithography systems. You are now building the case and scope for a first AI project, and your priority is getting data ready for AI.\n\n## What to focus on\n\nStart with the data your first use case will depend on: where it comes from, who can reach it, and whether its quality holds up.\n\n{{N-05}}\n\n{{N-02}}\n\n{{N-03}}\n\nWith 43,520 employees, governance belongs in the project scope from the start, not after the first model is built.\n\n{{N-21}}\n\nOnce the data work is clear, set out the first project with defined steps and success measures.\n\n{{N-12}}\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations, to check lineage, access and quality before you fix scope. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a defined first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "204 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8359,
+      "costUsd": 0.02453
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nASML is a semiconductor industry company in the Netherlands, founded in 1984, with 43,520 employees (2026). It supplies photolithography systems. You are now building the case and scope for a first AI project, and your priority is getting data ready for AI.\n\n## What to focus on\n\nStart with the data your first use case will depend on: where it comes from, who can reach it, and whether its quality holds up.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nWith 43,520 employees, governance belongs in the project scope from the start, not after the first model is built.\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\nOnce the data work is clear, set out the first project with defined steps and success measures.\n\nNorthwind's pilot checklist has 20 items, from data access to success metrics [N-12].\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations, to check lineage, access and quality before you fix scope. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a defined first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "204 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8359,
+  "totalCostUsd": 0.02453,
+  "finishedAt": "2026-12-12T14:56:36.490Z"
+}

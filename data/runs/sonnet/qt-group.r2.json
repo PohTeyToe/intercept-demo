@@ -1,0 +1,108 @@
+{
+  "caseId": "qt-group",
+  "model": "claude-sonnet-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it lives, who can access it, and how good it is. For a software company of your size, clear answers here make later choices easier.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nAnother company in your size band took a similar first step.\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it lives, who can access it, and how good it is. For a software company of your size, clear answers here make later choices easier.\n\n{{N-05}}\n\n{{N-02}}\n\nAnother company in your size band took a similar first step.\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "137 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 5895,
+      "costUsd": 0.0081625
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it lives, who can access it, and how good it is. For a software company of your size, clear answers here make later choices easier.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nAnother company in your size band took a similar first step.\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "137 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 5895,
+  "totalCostUsd": 0.0081625,
+  "finishedAt": "2026-12-12T14:56:52.231Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "vestas",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nVestas is a Denmark-based manufacturer of wind turbines in the wind power industry, founded in 1945. It has 29,000 employees (2022) and revenue of €14.5 billion (2022). You are at the exploring stage and want to size compute for a first workload.\n\n## What to focus on\nSizing starts with a few inputs about the workload itself. Check the data behind it before you settle on a capacity figure.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nVestas is a Denmark-based manufacturer of wind turbines in the wind power industry, founded in 1945. It has 29,000 employees (2022) and revenue of €14.5 billion (2022). You are at the exploring stage and want to size compute for a first workload.\n\n## What to focus on\nSizing starts with a few inputs about the workload itself. Check the data behind it before you settle on a capacity figure.\n\n{{N-06}}\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "109 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6419,
+      "costUsd": 0.0119666
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nVestas is a Denmark-based manufacturer of wind turbines in the wind power industry, founded in 1945. It has 29,000 employees (2022) and revenue of €14.5 billion (2022). You are at the exploring stage and want to size compute for a first workload.\n\n## What to focus on\nSizing starts with a few inputs about the workload itself. Check the data behind it before you settle on a capacity figure.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "109 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6419,
+  "totalCostUsd": 0.0119666,
+  "finishedAt": "2026-12-12T14:56:16.731Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "akamai",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAkamai is a United States internet industry company, founded in 1998, with 8,368 employees (2020) and revenue of US$3.2 billion (2020). You are comparing approaches for a first workload, and your immediate question is how much compute that workload needs.\n\n## What to focus on\nSizing starts with the workload itself: the model size, the expected request volume and the latency the use case can tolerate. Data readiness often shapes the timeline as much as capacity does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 5, Building the business case.",
+      "raw": "## Where you stand\nAkamai is a United States internet industry company, founded in 1998, with 8,368 employees (2020) and revenue of US$3.2 billion (2020). You are comparing approaches for a first workload, and your immediate question is how much compute that workload needs.\n\n## What to focus on\nSizing starts with the workload itself: the model size, the expected request volume and the latency the use case can tolerate. Data readiness often shapes the timeline as much as capacity does.\n\n{{N-05}}\n\n{{N-13}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 5, Building the business case.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7713,
+      "costUsd": 0.0119716
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAkamai is a United States internet industry company, founded in 1998, with 8,368 employees (2020) and revenue of US$3.2 billion (2020). You are comparing approaches for a first workload, and your immediate question is how much compute that workload needs.\n\n## What to focus on\nSizing starts with the workload itself: the model size, the expected request volume and the latency the use case can tolerate. Data readiness often shapes the timeline as much as capacity does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then move to Chapter 5, Building the business case.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "119 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7713,
+  "totalCostUsd": 0.0119716,
+  "finishedAt": "2026-12-12T14:56:40.449Z"
+}

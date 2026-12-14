@@ -1,0 +1,108 @@
+{
+  "caseId": "basf",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBASF is a company in the chemical industry, based in Germany and founded in 1865. It has 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches for a known project, and your main goal is getting data ready for AI.\n\n## What to focus on\nAt this size, data often sits across many teams and systems. Readiness work should start with lineage, access and quality, before compute sizing.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\nFor your first use case, agree early on which datasets it depends on, who owns each one, and what quality bar each must meet. Settle governance questions alongside the data work, not after it. Unclear ownership can stall a project after the technical work is done.\n\nCustomers who finished Northwind's readiness review reached a first production use case in a median of 14 weeks [N-08].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. It sets out the lineage, access and quality checks to run before anything else. Then read Chapter 2, Governance and risk. It covers the ownership and risk questions that decide which data your project can use.",
+      "raw": "## Where you stand\nBASF is a company in the chemical industry, based in Germany and founded in 1865. It has 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches for a known project, and your main goal is getting data ready for AI.\n\n## What to focus on\nAt this size, data often sits across many teams and systems. Readiness work should start with lineage, access and quality, before compute sizing.\n\n{{N-05}}\n\n{{N-02}}\n\n{{N-23}}\n\nFor your first use case, agree early on which datasets it depends on, who owns each one, and what quality bar each must meet. Settle governance questions alongside the data work, not after it. Unclear ownership can stall a project after the technical work is done.\n\n{{N-08}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. It sets out the lineage, access and quality checks to run before anything else. Then read Chapter 2, Governance and risk. It covers the ownership and risk questions that decide which data your project can use.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "214 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9748,
+      "costUsd": 0.026029
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nBASF is a company in the chemical industry, based in Germany and founded in 1865. It has 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches for a known project, and your main goal is getting data ready for AI.\n\n## What to focus on\nAt this size, data often sits across many teams and systems. Readiness work should start with lineage, access and quality, before compute sizing.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\nFor your first use case, agree early on which datasets it depends on, who owns each one, and what quality bar each must meet. Settle governance questions alongside the data work, not after it. Unclear ownership can stall a project after the technical work is done.\n\nCustomers who finished Northwind's readiness review reached a first production use case in a median of 14 weeks [N-08].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first. It sets out the lineage, access and quality checks to run before anything else. Then read Chapter 2, Governance and risk. It covers the ownership and risk questions that decide which data your project can use.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "214 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9748,
+  "totalCostUsd": 0.026029,
+  "finishedAt": "2026-12-12T14:56:56.282Z"
+}

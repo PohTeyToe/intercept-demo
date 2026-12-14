@@ -1,0 +1,108 @@
+{
+  "caseId": "infineon",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nInfineon is a German company in the semiconductor industry, founded in 1999, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your main goal is training internal teams.\n\n## What to focus on\nAt the scale of 50,280 employees, training works best when it is tied to a clear operating model, with decisions about who owns data, models and day-to-day AI work. Courses on their own tend not to stick.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nData quality also shapes what your trained teams can do first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nMoving a first use case into production is a useful test of whether the training is working.\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first, since it covers how to organise and train internal teams. Then read Chapter 5, Building the business case, to set out what the training and project need to deliver.",
+      "raw": "## Where you stand\nInfineon is a German company in the semiconductor industry, founded in 1999, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your main goal is training internal teams.\n\n## What to focus on\nAt the scale of 50,280 employees, training works best when it is tied to a clear operating model, with decisions about who owns data, models and day-to-day AI work. Courses on their own tend not to stick.\n\n{{N-09}}\n\nData quality also shapes what your trained teams can do first.\n\n{{N-05}}\n\nMoving a first use case into production is a useful test of whether the training is working.\n\n{{N-20}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first, since it covers how to organise and train internal teams. Then read Chapter 5, Building the business case, to set out what the training and project need to deliver.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "181 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8300,
+      "costUsd": 0.0134146
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nInfineon is a German company in the semiconductor industry, founded in 1999, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your main goal is training internal teams.\n\n## What to focus on\nAt the scale of 50,280 employees, training works best when it is tied to a clear operating model, with decisions about who owns data, models and day-to-day AI work. Courses on their own tend not to stick.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nData quality also shapes what your trained teams can do first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nMoving a first use case into production is a useful test of whether the training is working.\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first, since it covers how to organise and train internal teams. Then read Chapter 5, Building the business case, to set out what the training and project need to deliver.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "181 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8300,
+  "totalCostUsd": 0.0134146,
+  "finishedAt": "2026-12-12T14:56:18.789Z"
+}

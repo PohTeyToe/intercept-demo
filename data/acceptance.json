@@ -1,0 +1,37 @@
+{
+  "writtenAt": "2026-12-12",
+  "writtenBefore": "the first model run (see the git log: this file is committed before any file in data/runs/)",
+  "by": "Abdallah Safi",
+  "bars": [
+    {
+      "id": "zero-failed",
+      "text": "0 drafts that fail a check reach a reader.",
+      "target": 0,
+      "unit": "drafts"
+    },
+    {
+      "id": "fallback",
+      "text": "Fallback rate at or under 10% across the 38 cases.",
+      "target": 0.1,
+      "unit": "share of cases"
+    },
+    {
+      "id": "median-time",
+      "text": "Median time per snapshot at or under 60 seconds, retries included.",
+      "target": 60,
+      "unit": "seconds, local wall time"
+    }
+  ],
+  "deployment": [
+    {
+      "id": "hosted",
+      "label": "Hosted API is allowed",
+      "text": "The client's legal team allows buyer facts to go to a model provider's API under that provider's data terms."
+    },
+    {
+      "id": "own-cloud",
+      "label": "Data stays in the client's cloud",
+      "text": "Buyer facts may not leave the client's own cloud account or machines. Only a model the client can host qualifies."
+    }
+  ]
+}

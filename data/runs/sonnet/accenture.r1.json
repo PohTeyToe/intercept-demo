@@ -1,0 +1,108 @@
+{
+  "caseId": "accenture",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAccenture is a management consulting company based in Ireland, founded in 2001, with 779,000 employees (2025). Revenue was US$69.7 billion (2025). At that scale, training internal teams means reaching a very large workforce in a consistent way.\n\n## What to focus on\nDecide which roles need hands-on AI skills first, and how teams will share one operating model. Then check what those teams will build on.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist.",
+      "raw": "## Where you stand\nAccenture is a management consulting company based in Ireland, founded in 2001, with 779,000 employees (2025). Revenue was US$69.7 billion (2025). At that scale, training internal teams means reaching a very large workforce in a consistent way.\n\n## What to focus on\nDecide which roles need hands-on AI skills first, and how teams will share one operating model. Then check what those teams will build on.\n\n{{N-09}}\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "104 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6220,
+      "costUsd": 0.011433099999999998
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAccenture is a management consulting company based in Ireland, founded in 2001, with 779,000 employees (2025). Revenue was US$69.7 billion (2025). At that scale, training internal teams means reaching a very large workforce in a consistent way.\n\n## What to focus on\nDecide which roles need hands-on AI skills first, and how teams will share one operating model. Then check what those teams will build on.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "104 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6220,
+  "totalCostUsd": 0.011433099999999998,
+  "finishedAt": "2026-12-12T14:56:23.110Z"
+}

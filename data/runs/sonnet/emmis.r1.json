@@ -1,0 +1,108 @@
+{
+  "caseId": "emmis",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nEmmis Communications is a United States broadcasting company, founded in 1980, with 350 employees (2019) and revenue of US$114 million (2019). You are exploring what AI readiness involves, and you want to size compute for a first workload.\n\n## What to focus on\nStart by defining the workload, then work out what it needs. Check the state of your data before you commit to a capacity figure.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nEmmis Communications is a United States broadcasting company, founded in 1980, with 350 employees (2019) and revenue of US$114 million (2019). You are exploring what AI readiness involves, and you want to size compute for a first workload.\n\n## What to focus on\nStart by defining the workload, then work out what it needs. Check the state of your data before you commit to a capacity figure.\n\n{{N-06}}\n\n{{N-05}}\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "122 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6618,
+      "costUsd": 0.012555100000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nEmmis Communications is a United States broadcasting company, founded in 1980, with 350 employees (2019) and revenue of US$114 million (2019). You are exploring what AI readiness involves, and you want to size compute for a first workload.\n\n## What to focus on\nStart by defining the workload, then work out what it needs. Check the state of your data before you commit to a capacity figure.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "122 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6618,
+  "totalCostUsd": 0.012555100000000001,
+  "finishedAt": "2026-12-12T14:55:56.387Z"
+}

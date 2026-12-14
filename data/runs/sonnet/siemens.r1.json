@@ -1,0 +1,108 @@
+{
+  "caseId": "siemens",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nSiemens is a German multinational conglomerate in electrical engineering, founded in 1847, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are evaluating approaches and want to size compute for a first workload.\n\n## What to focus on\nFor an organisation of your scale, a first workload is easiest to size when its inputs are fixed early. Check that the data behind it is ready before you commit to capacity.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, then read Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nSiemens is a German multinational conglomerate in electrical engineering, founded in 1847, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are evaluating approaches and want to size compute for a first workload.\n\n## What to focus on\nFor an organisation of your scale, a first workload is easiest to size when its inputs are fixed early. Check that the data behind it is ready before you commit to capacity.\n\n{{N-06}}\n\n{{N-05}}\n\n{{N-22}}\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, then read Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "122 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7117,
+      "costUsd": 0.022501000000000004
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nSiemens is a German multinational conglomerate in electrical engineering, founded in 1847, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are evaluating approaches and want to size compute for a first workload.\n\n## What to focus on\nFor an organisation of your scale, a first workload is easiest to size when its inputs are fixed early. Check that the data behind it is ready before you commit to capacity.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, then read Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "122 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7117,
+  "totalCostUsd": 0.022501000000000004,
+  "finishedAt": "2026-12-12T14:55:36.546Z"
+}

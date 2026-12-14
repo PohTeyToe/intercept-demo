@@ -1,0 +1,108 @@
+{
+  "caseId": "basf",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBASF is a German chemical company founded in 1865, with 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches, and what you want most from this guide is to get your data ready for AI.\n\n## What to focus on\nAt a company of your size, readiness work has to span many parts of the business, so start with the state of your data before any model is built.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first, then Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nBASF is a German chemical company founded in 1865, with 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches, and what you want most from this guide is to get your data ready for AI.\n\n## What to focus on\nAt a company of your size, readiness work has to span many parts of the business, so start with the state of your data before any model is built.\n\n{{N-05}}\n\n{{N-23}}\n\n{{N-02}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first, then Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "121 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6420,
+      "costUsd": 0.0120841
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nBASF is a German chemical company founded in 1865, with 111,991 employees (2023) and revenue of €68.9 billion (2023). You are comparing approaches, and what you want most from this guide is to get your data ready for AI.\n\n## What to focus on\nAt a company of your size, readiness work has to span many parts of the business, so start with the state of your data before any model is built.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first, then Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "121 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6420,
+  "totalCostUsd": 0.0120841,
+  "finishedAt": "2026-12-12T14:56:29.733Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "lufthansa-early",
+  "model": "claude-sonnet-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926. It has 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is defined.\n\n## What to focus on\nFor an air transport group of your size, readiness comes before any schedule or budget. Two things shape everything else: the state of your data and the compute capacity a first workload would need.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nAnother company in your size band has already worked through the data side across several business units.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 3, Compute capacity planning.",
+      "raw": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926. It has 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is defined.\n\n## What to focus on\nFor an air transport group of your size, readiness comes before any schedule or budget. Two things shape everything else: the state of your data and the compute capacity a first workload would need.\n\n{{N-05}}\n\n{{N-06}}\n\nAnother company in your size band has already worked through the data side across several business units.\n\n{{N-23}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 3, Compute capacity planning.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "148 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8449,
+      "costUsd": 0.010877300000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926. It has 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is defined.\n\n## What to focus on\nFor an air transport group of your size, readiness comes before any schedule or budget. Two things shape everything else: the state of your data and the compute capacity a first workload would need.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nAnother company in your size band has already worked through the data side across several business units.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 3, Compute capacity planning.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "148 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8449,
+  "totalCostUsd": 0.010877300000000001,
+  "finishedAt": "2026-12-12T14:57:04.881Z"
+}

@@ -1,0 +1,160 @@
+{
+  "caseId": "infomaniak",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nInfomaniak is a Swiss cloud services and web hosting company, founded in 1994, with 337 employees (2026) and revenue of CHF 55.9 million (2025). Your team is building the case and scope for a first AI project, and governance and risk is the question you want answered first. For a web hosting service in Switzerland, that means knowing which use cases touch customer data and how each one should be classified before anything is built.\n\n## What to focus on\n\nStart by listing candidate use cases and assigning each a risk level. Then decide where the data for each one will live and who can access it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nNorthwind supports on-premises deployment for regulated workloads [N-10].\n\nTidewell Credit Union kept member data on premises with Northwind while testing a document search assistant [N-17].\n\nTreat data quality as part of risk. A use case with unclear lineage or access rules is harder to defend, whatever its technical promise.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first. It covers how to classify use cases and set controls before scoping begins. Then read Chapter 6, Pilot scoping checklist, to turn your highest-priority, lowest-risk use case into a defined first project with clear data access and success measures.",
+      "raw": "## Where you stand\n\nInfomaniak is a Swiss cloud services and web hosting company, founded in 1994, with 337 employees (2026) and revenue of CHF 55.9 million (2025). Your team is building the case and scope for a first AI project, and governance and risk is the question you want answered first. For a web hosting service in Switzerland, that means knowing which use cases touch customer data and how each one should be classified before anything is built.\n\n## What to focus on\n\nStart by listing candidate use cases and assigning each a risk level. Then decide where the data for each one will live and who can access it.\n\n{{N-04}}\n\n{{N-10}}\n\n{{N-17}}\n\nTreat data quality as part of risk. A use case with unclear lineage or access rules is harder to defend, whatever its technical promise.\n\n{{N-05}}\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first. It covers how to classify use cases and set controls before scoping begins. Then read Chapter 6, Pilot scoping checklist, to turn your highest-priority, lowest-risk use case into a defined first project with clear data access and success measures.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": false,
+          "detail": "226 words, needs 90 to 220",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 7300,
+      "costUsd": 0.0201838
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\n\nInfomaniak is a web hosting service in Switzerland with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are building the case and scope for a first AI project, and governance and risk is the question to settle first.\n\n## What to focus on\n\nList your candidate use cases and give each one a risk level before anything is built. Then decide where the data for each use case will live and who can access it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nNorthwind supports on-premises deployment for regulated workloads [N-10].\n\nTidewell Credit Union kept member data on premises with Northwind while testing a document search assistant [N-17].\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first. It shows how to classify use cases and set controls. Then read Chapter 6, Pilot scoping checklist. It helps you turn your lowest-risk use case into a defined first project with clear data access and success measures.",
+      "raw": "## Where you stand\n\nInfomaniak is a web hosting service in Switzerland with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are building the case and scope for a first AI project, and governance and risk is the question to settle first.\n\n## What to focus on\n\nList your candidate use cases and give each one a risk level before anything is built. Then decide where the data for each use case will live and who can access it.\n\n{{N-04}}\n\n{{N-10}}\n\n{{N-17}}\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first. It shows how to classify use cases and set controls. Then read Chapter 6, Pilot scoping checklist. It helps you turn your lowest-risk use case into a defined first project with clear data access and success measures.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "154 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9110,
+      "costUsd": 0.0298022
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\n\nInfomaniak is a web hosting service in Switzerland with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are building the case and scope for a first AI project, and governance and risk is the question to settle first.\n\n## What to focus on\n\nList your candidate use cases and give each one a risk level before anything is built. Then decide where the data for each use case will live and who can access it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nNorthwind supports on-premises deployment for regulated workloads [N-10].\n\nTidewell Credit Union kept member data on premises with Northwind while testing a document search assistant [N-17].\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first. It shows how to classify use cases and set controls. Then read Chapter 6, Pilot scoping checklist. It helps you turn your lowest-risk use case into a defined first project with clear data access and success measures.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "154 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 16410,
+  "totalCostUsd": 0.049986,
+  "finishedAt": "2026-12-12T14:56:08.306Z"
+}

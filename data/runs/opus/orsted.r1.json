@@ -1,0 +1,108 @@
+{
+  "caseId": "orsted",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nØrsted is an integrated energy company in Denmark, with 8,000 employees and revenue of DKK 132 billion (2022). You are building the case and scope for a first AI project, and your immediate question is how much compute that first workload will need. In the energy industry, that question usually comes after you have settled the use case and before you commit to capacity.\n\n## What to focus on\n\nSize compute from the workload itself, not from a general target. Pin down the model size, the expected request volume and the latency the use case must meet before you compare options.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCheck the data feeding the workload alongside the compute estimate, since sizing is only useful once the inputs are ready.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning, to turn your first workload into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to set the scope and success measures for that first project.",
+      "raw": "## Where you stand\n\nØrsted is an integrated energy company in Denmark, with 8,000 employees and revenue of DKK 132 billion (2022). You are building the case and scope for a first AI project, and your immediate question is how much compute that first workload will need. In the energy industry, that question usually comes after you have settled the use case and before you commit to capacity.\n\n## What to focus on\n\nSize compute from the workload itself, not from a general target. Pin down the model size, the expected request volume and the latency the use case must meet before you compare options.\n\n{{N-06}}\n\n{{N-18}}\n\nCheck the data feeding the workload alongside the compute estimate, since sizing is only useful once the inputs are ready.\n\n{{N-05}}\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning, to turn your first workload into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to set the scope and success measures for that first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "195 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7234,
+      "costUsd": 0.0193343
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nØrsted is an integrated energy company in Denmark, with 8,000 employees and revenue of DKK 132 billion (2022). You are building the case and scope for a first AI project, and your immediate question is how much compute that first workload will need. In the energy industry, that question usually comes after you have settled the use case and before you commit to capacity.\n\n## What to focus on\n\nSize compute from the workload itself, not from a general target. Pin down the model size, the expected request volume and the latency the use case must meet before you compare options.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCheck the data feeding the workload alongside the compute estimate, since sizing is only useful once the inputs are ready.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning, to turn your first workload into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to set the scope and success measures for that first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "195 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7234,
+  "totalCostUsd": 0.0193343,
+  "finishedAt": "2026-12-12T14:56:19.210Z"
+}

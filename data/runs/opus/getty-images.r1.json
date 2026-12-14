@@ -1,0 +1,108 @@
+{
+  "caseId": "getty-images",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nGetty Images is a publishing company in the United States, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are comparing approaches and vendors for a known project, and your first question is how to size compute for a first workload. That puts you in the M size band, alongside other companies of similar scale that have worked through the same question.\n\n## What to focus on\n\nSizing comes down to a few clear inputs, not guesswork.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCompute is rarely the only constraint. Check whether the data feeding the workload is ready before you size around it.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nFor a visual media business, that means knowing where your source data lives, who can access it, and how clean it is. These questions shape what the workload actually needs.\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning first. It walks through sizing a first workload and comparing owned and managed capacity. Then read Chapter 1, Data foundations, so the data behind that workload is ready before you commit capacity to it.",
+      "raw": "## Where you stand\n\nGetty Images is a publishing company in the United States, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are comparing approaches and vendors for a known project, and your first question is how to size compute for a first workload. That puts you in the M size band, alongside other companies of similar scale that have worked through the same question.\n\n## What to focus on\n\nSizing comes down to a few clear inputs, not guesswork.\n\n{{N-06}}\n\n{{N-18}}\n\nCompute is rarely the only constraint. Check whether the data feeding the workload is ready before you size around it.\n\n{{N-05}}\n\nFor a visual media business, that means knowing where your source data lives, who can access it, and how clean it is. These questions shape what the workload actually needs.\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning first. It walks through sizing a first workload and comparing owned and managed capacity. Then read Chapter 1, Data foundations, so the data behind that workload is ready before you commit capacity to it.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "212 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6949,
+      "costUsd": 0.0182885
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nGetty Images is a publishing company in the United States, founded in 1995, with 1,700 employees (2024) and revenue of US$981 million (2025). You are comparing approaches and vendors for a known project, and your first question is how to size compute for a first workload. That puts you in the M size band, alongside other companies of similar scale that have worked through the same question.\n\n## What to focus on\n\nSizing comes down to a few clear inputs, not guesswork.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\nCompute is rarely the only constraint. Check whether the data feeding the workload is ready before you size around it.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nFor a visual media business, that means knowing where your source data lives, who can access it, and how clean it is. These questions shape what the workload actually needs.\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning first. It walks through sizing a first workload and comparing owned and managed capacity. Then read Chapter 1, Data foundations, so the data behind that workload is ready before you commit capacity to it.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "212 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6949,
+  "totalCostUsd": 0.0182885,
+  "finishedAt": "2026-12-12T14:56:08.857Z"
+}

@@ -1,0 +1,78 @@
+{
+  "mock": true,
+  "note": "Made-up vendor, guide, claims and customers, written for this demo. Not a real company.",
+  "vendor": {
+    "name": "Northwind Compute",
+    "what": "Managed AI compute and data readiness services for mid-size and large companies.",
+    "asset": "The AI Readiness Guide",
+    "reader": "An IT or data leader who downloaded the guide and confirmed their company's facts.",
+    "snapshot": "A short company snapshot at the top of the guide: where the reader's company stands, what to focus on, and which chapter to read first."
+  },
+  "chapters": [
+    { "n": 1, "title": "Data foundations", "stages": ["exploring", "evaluating", "deciding"] },
+    { "n": 2, "title": "Governance and risk", "stages": ["exploring", "evaluating", "deciding"] },
+    { "n": 3, "title": "Compute capacity planning", "stages": ["exploring", "evaluating", "deciding"] },
+    { "n": 4, "title": "Skills and operating model", "stages": ["exploring", "evaluating", "deciding"] },
+    { "n": 5, "title": "Building the business case", "stages": ["evaluating", "deciding"] },
+    { "n": 6, "title": "Pilot scoping checklist", "stages": ["deciding"] }
+  ],
+  "stages": {
+    "exploring": {
+      "label": "Exploring",
+      "means": "Learning what AI readiness involves. No project yet.",
+      "banned": ["price", "prices", "pricing", "priced", "cost per", "ROI", "return on investment", "contract", "procurement", "pilot", "trial", "proposal", "quote", "discount"]
+    },
+    "evaluating": {
+      "label": "Evaluating",
+      "means": "Comparing approaches and vendors for a known project.",
+      "banned": ["price", "prices", "pricing", "priced", "contract", "procurement", "proposal", "quote", "discount"]
+    },
+    "deciding": {
+      "label": "Deciding",
+      "means": "Building the case and scope for a first project.",
+      "banned": []
+    }
+  },
+  "claims": [
+    { "id": "N-01", "text": "Northwind runs managed GPU capacity in 6 regions across North America and Europe.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-02", "text": "Northwind's data readiness review covers 12 checks across lineage, access and quality.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-03", "text": "Northwind customers keep training data in their own cloud account; Northwind does not retain it.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-04", "text": "Northwind's governance templates map each use case to the EU AI Act risk tiers.", "stages": ["evaluating", "deciding"], "product": true },
+    { "id": "N-05", "text": "In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker.", "stages": ["exploring", "evaluating", "deciding"], "product": false },
+    { "id": "N-06", "text": "Northwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-07", "text": "Northwind offers a fixed-fee readiness assessment, priced per business unit.", "stages": ["deciding"], "product": true },
+    { "id": "N-08", "text": "Customers who finished Northwind's readiness review reached a first production use case in a median of 14 weeks.", "stages": ["evaluating", "deciding"], "product": true },
+    { "id": "N-09", "text": "Northwind's skills program trains internal teams in 4 half-day sessions.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-10", "text": "Northwind supports on-premises deployment for regulated workloads.", "stages": ["evaluating", "deciding"], "product": true },
+    { "id": "N-11", "text": "Northwind's business case template compares 3-year cost of owned versus managed compute.", "stages": ["evaluating", "deciding"], "product": true },
+    { "id": "N-12", "text": "Northwind's pilot checklist has 20 items, from data access to success metrics.", "stages": ["deciding"], "product": true },
+    { "id": "N-13", "text": "Across Northwind's customers, the most common first use case is document search and summarisation.", "stages": ["exploring", "evaluating", "deciding"], "product": false },
+    { "id": "N-14", "text": "Northwind publishes monthly uptime for managed capacity; the 2026 average was 99.95%.", "stages": ["evaluating", "deciding"], "product": true },
+    { "id": "N-15", "text": "Northwind is audited for SOC 2 Type II every year.", "stages": ["exploring", "evaluating", "deciding"], "product": true },
+    { "id": "N-16", "text": "Larkspur Freight used Northwind's readiness review to clean shipment data before building a routing model.", "stages": ["exploring", "evaluating", "deciding"], "product": true, "customer": "Larkspur Freight" },
+    { "id": "N-17", "text": "Tidewell Credit Union kept member data on premises with Northwind while testing a document search assistant.", "stages": ["evaluating", "deciding"], "product": true, "customer": "Tidewell Credit Union" },
+    { "id": "N-18", "text": "Brightmoor Foods used Northwind's capacity planner to size its first forecasting workload.", "stages": ["exploring", "evaluating", "deciding"], "product": true, "customer": "Brightmoor Foods" },
+    { "id": "N-19", "text": "Calder Instruments trained 40 engineers through Northwind's skills program.", "stages": ["exploring", "evaluating", "deciding"], "product": true, "customer": "Calder Instruments" },
+    { "id": "N-20", "text": "Harrowgate Logistics moved its first AI use case from pilot to production with Northwind.", "stages": ["evaluating", "deciding"], "product": true, "customer": "Harrowgate Logistics" },
+    { "id": "N-21", "text": "Pinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates.", "stages": ["evaluating", "deciding"], "product": true, "customer": "Pinecrest Health" },
+    { "id": "N-22", "text": "Meridian Motors runs AI workloads across 3 Northwind regions.", "stages": ["exploring", "evaluating", "deciding"], "product": true, "customer": "Meridian Motors" },
+    { "id": "N-23", "text": "Oakridge Energy Group used Northwind's data readiness review across 5 business units.", "stages": ["exploring", "evaluating", "deciding"], "product": true, "customer": "Oakridge Energy Group" }
+  ],
+  "customers": [
+    { "name": "Larkspur Freight", "employees": 480, "band": "S" },
+    { "name": "Tidewell Credit Union", "employees": 650, "band": "S" },
+    { "name": "Brightmoor Foods", "employees": 3200, "band": "M" },
+    { "name": "Calder Instruments", "employees": 7500, "band": "M" },
+    { "name": "Harrowgate Logistics", "employees": 24000, "band": "L" },
+    { "name": "Pinecrest Health", "employees": 61000, "band": "L" },
+    { "name": "Meridian Motors", "employees": 140000, "band": "XL" },
+    { "name": "Oakridge Energy Group", "employees": 210000, "band": "XL" }
+  ],
+  "bands": [
+    { "id": "XS", "label": "Under 200 employees", "min": 0, "max": 199 },
+    { "id": "S", "label": "200 to 999 employees", "min": 200, "max": 999 },
+    { "id": "M", "label": "1,000 to 9,999 employees", "min": 1000, "max": 9999 },
+    { "id": "L", "label": "10,000 to 99,999 employees", "min": 10000, "max": 99999 },
+    { "id": "XL", "label": "100,000 employees and up", "min": 100000, "max": 100000000 }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "toyota",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nToyota is a Japanese multinational automotive manufacturer, founded in 1937, with 359,542 employees (2020) and revenue of US$411 billion (2024). You are at the exploring stage, learning what AI readiness involves, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large in the automotive industry, training has to reach many teams. A shared operating model matters as much as the individual skills.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nData quality also deserves early attention, because it shapes what trained teams can build.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnother company of your size band has already worked through a data readiness review.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nToyota is a Japanese multinational automotive manufacturer, founded in 1937, with 359,542 employees (2020) and revenue of US$411 billion (2024). You are at the exploring stage, learning what AI readiness involves, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large in the automotive industry, training has to reach many teams. A shared operating model matters as much as the individual skills.\n\n{{N-09}}\n\nData quality also deserves early attention, because it shapes what trained teams can build.\n\n{{N-05}}\n\nAnother company of your size band has already worked through a data readiness review.\n\n{{N-23}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "144 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6633,
+      "costUsd": 0.0223115
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nToyota is a Japanese multinational automotive manufacturer, founded in 1937, with 359,542 employees (2020) and revenue of US$411 billion (2024). You are at the exploring stage, learning what AI readiness involves, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large in the automotive industry, training has to reach many teams. A shared operating model matters as much as the individual skills.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nData quality also deserves early attention, because it shapes what trained teams can build.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnother company of your size band has already worked through a data readiness review.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "144 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6633,
+  "totalCostUsd": 0.0223115,
+  "finishedAt": "2026-12-12T14:55:36.112Z"
+}

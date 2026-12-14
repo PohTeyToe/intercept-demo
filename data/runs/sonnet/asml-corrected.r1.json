@@ -1,0 +1,108 @@
+{
+  "caseId": "asml-corrected",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nASML is a Dutch supplier of photolithography systems in the semiconductor industry, founded in 1984. With 43,520 employees (2026) and revenue of €32.7 billion (2025), you sit in the large size band. You are deciding on the scope of a first AI project.\n\n## What to focus on\nYou want to get data ready for AI, so start with data quality, lineage and access across your Netherlands operations and your systems.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 6, Pilot scoping checklist, to turn your data findings into a scoped first project.",
+      "raw": "## Where you stand\nASML is a Dutch supplier of photolithography systems in the semiconductor industry, founded in 1984. With 43,520 employees (2026) and revenue of €32.7 billion (2025), you sit in the large size band. You are deciding on the scope of a first AI project.\n\n## What to focus on\nYou want to get data ready for AI, so start with data quality, lineage and access across your Netherlands operations and your systems.\n\n{{N-05}}\n\n{{N-02}}\n\n{{N-20}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 6, Pilot scoping checklist, to turn your data findings into a scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "131 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 5769,
+      "costUsd": 0.0118891
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nASML is a Dutch supplier of photolithography systems in the semiconductor industry, founded in 1984. With 43,520 employees (2026) and revenue of €32.7 billion (2025), you sit in the large size band. You are deciding on the scope of a first AI project.\n\n## What to focus on\nYou want to get data ready for AI, so start with data quality, lineage and access across your Netherlands operations and your systems.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 6, Pilot scoping checklist, to turn your data findings into a scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "131 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 5769,
+  "totalCostUsd": 0.0118891,
+  "finishedAt": "2026-12-12T14:56:32.787Z"
+}

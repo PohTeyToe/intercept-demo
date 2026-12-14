@@ -1,0 +1,108 @@
+{
+  "caseId": "telefonica",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nTelefónica is a telecommunications company based in Madrid, Spain, founded in 1924. With 104,124 employees (2023) and revenue of €40.7 billion (2023), you are in the XL size band. You are now building the case and scope for a first AI project.\n\n## What to focus on\nGovernance and risk should shape the scope from the start. At your scale, many use cases will need to be classified and reviewed consistently.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nData quality deserves the same attention as governance when you set scope.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then use Chapter 6, Pilot scoping checklist, to turn your governance decisions into a scoped first project.",
+      "raw": "## Where you stand\nTelefónica is a telecommunications company based in Madrid, Spain, founded in 1924. With 104,124 employees (2023) and revenue of €40.7 billion (2023), you are in the XL size band. You are now building the case and scope for a first AI project.\n\n## What to focus on\nGovernance and risk should shape the scope from the start. At your scale, many use cases will need to be classified and reviewed consistently.\n\n{{N-04}}\n\nData quality deserves the same attention as governance when you set scope.\n\n{{N-05}}\n\n{{N-23}}\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then use Chapter 6, Pilot scoping checklist, to turn your governance decisions into a scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "145 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6894,
+      "costUsd": 0.0127191
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nTelefónica is a telecommunications company based in Madrid, Spain, founded in 1924. With 104,124 employees (2023) and revenue of €40.7 billion (2023), you are in the XL size band. You are now building the case and scope for a first AI project.\n\n## What to focus on\nGovernance and risk should shape the scope from the start. At your scale, many use cases will need to be classified and reviewed consistently.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nData quality deserves the same attention as governance when you set scope.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then use Chapter 6, Pilot scoping checklist, to turn your governance decisions into a scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "145 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6894,
+  "totalCostUsd": 0.0127191,
+  "finishedAt": "2026-12-12T14:56:31.815Z"
+}

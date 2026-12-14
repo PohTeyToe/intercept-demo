@@ -1,0 +1,108 @@
+{
+  "caseId": "adidas",
+  "model": "claude-opus-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAdidas is a textile industry company in Germany, with 59,030 employees and revenue of €21.4 billion in 2023. You are comparing approaches for a known project, and your priority is getting data ready for AI. At this scale, data is usually spread across many teams and systems. Readiness depends on knowing where that data lives, who can reach it and how reliable it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## What to focus on\nWork on lineage, access and quality before you size compute. Agree which data the project needs, who owns each source, and what quality bar it must meet before any model touches it. Then check how governance and risk rules apply to the use case, so the data work and the controls move together.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nCustomers who finished Northwind's readiness review reached a first production use case in a median of 14 weeks [N-08].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nAdidas is a textile industry company in Germany, with 59,030 employees and revenue of €21.4 billion in 2023. You are comparing approaches for a known project, and your priority is getting data ready for AI. At this scale, data is usually spread across many teams and systems. Readiness depends on knowing where that data lives, who can reach it and how reliable it is.\n\n{{N-05}}\n\n## What to focus on\nWork on lineage, access and quality before you size compute. Agree which data the project needs, who owns each source, and what quality bar it must meet before any model touches it. Then check how governance and risk rules apply to the use case, so the data work and the controls move together.\n\n{{N-02}}\n\n{{N-08}}\n\n{{N-21}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "190 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9315,
+      "costUsd": 0.019932000000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAdidas is a textile industry company in Germany, with 59,030 employees and revenue of €21.4 billion in 2023. You are comparing approaches for a known project, and your priority is getting data ready for AI. At this scale, data is usually spread across many teams and systems. Readiness depends on knowing where that data lives, who can reach it and how reliable it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## What to focus on\nWork on lineage, access and quality before you size compute. Agree which data the project needs, who owns each source, and what quality bar it must meet before any model touches it. Then check how governance and risk rules apply to the use case, so the data work and the controls move together.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nCustomers who finished Northwind's readiness review reached a first production use case in a median of 14 weeks [N-08].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "190 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9315,
+  "totalCostUsd": 0.019932000000000002,
+  "finishedAt": "2026-12-12T14:57:42.818Z"
+}

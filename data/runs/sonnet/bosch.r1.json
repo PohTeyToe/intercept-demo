@@ -1,0 +1,108 @@
+{
+  "caseId": "bosch",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBosch is a German manufacturing company in the semiconductor industry, founded in 1886, with 413,000 employees (2025). You are exploring what AI readiness involves, and your priority is getting data ready for AI.\n\n## What to focus on\nAt the scale of 413,000 employees and €91 billion in revenue (2025), data is likely spread across many teams and systems. Lineage, access and quality are the first things to look at.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations. Then read Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nBosch is a German manufacturing company in the semiconductor industry, founded in 1886, with 413,000 employees (2025). You are exploring what AI readiness involves, and your priority is getting data ready for AI.\n\n## What to focus on\nAt the scale of 413,000 employees and €91 billion in revenue (2025), data is likely spread across many teams and systems. Lineage, access and quality are the first things to look at.\n\n{{N-05}}\n\n{{N-02}}\n\n{{N-23}}\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations. Then read Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7204,
+      "costUsd": 0.0131016
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nBosch is a German manufacturing company in the semiconductor industry, founded in 1886, with 413,000 employees (2025). You are exploring what AI readiness involves, and your priority is getting data ready for AI.\n\n## What to focus on\nAt the scale of 413,000 employees and €91 billion in revenue (2025), data is likely spread across many teams and systems. Lineage, access and quality are the first things to look at.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations. Then read Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "119 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7204,
+  "totalCostUsd": 0.0131016,
+  "finishedAt": "2026-12-12T14:56:24.726Z"
+}

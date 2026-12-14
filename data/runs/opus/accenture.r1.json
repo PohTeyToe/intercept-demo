@@ -1,0 +1,108 @@
+{
+  "caseId": "accenture",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAccenture is a multinational management consulting, technology services and outsourcing company in Ireland, working in the management consulting industry. It was founded in 2001 and has 779,000 employees (2025), with revenue of US$69.7 billion (2025). That places you in the XL size band. You are building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large, training works best when it is tied to one first project. A broad program for everyone tends to spread thin. Decide which teams will build, run and use that first project. Agree who owns the operating model once it goes live. Make sure training covers how teams reach and check the data they depend on.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan who needs which skills and how the work is owned. Then read Chapter 6, Pilot scoping checklist, to turn that plan into a defined first project with clear success measures.",
+      "raw": "## Where you stand\nAccenture is a multinational management consulting, technology services and outsourcing company in Ireland, working in the management consulting industry. It was founded in 2001 and has 779,000 employees (2025), with revenue of US$69.7 billion (2025). That places you in the XL size band. You are building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large, training works best when it is tied to one first project. A broad program for everyone tends to spread thin. Decide which teams will build, run and use that first project. Agree who owns the operating model once it goes live. Make sure training covers how teams reach and check the data they depend on.\n\n{{N-09}}\n\n{{N-05}}\n\n{{N-23}}\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan who needs which skills and how the work is owned. Then read Chapter 6, Pilot scoping checklist, to turn that plan into a defined first project with clear success measures.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "200 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9134,
+      "costUsd": 0.0238676
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAccenture is a multinational management consulting, technology services and outsourcing company in Ireland, working in the management consulting industry. It was founded in 2001 and has 779,000 employees (2025), with revenue of US$69.7 billion (2025). That places you in the XL size band. You are building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nWith a workforce this large, training works best when it is tied to one first project. A broad program for everyone tends to spread thin. Decide which teams will build, run and use that first project. Agree who owns the operating model once it goes live. Make sure training covers how teams reach and check the data they depend on.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan who needs which skills and how the work is owned. Then read Chapter 6, Pilot scoping checklist, to turn that plan into a defined first project with clear success measures.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "200 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9134,
+  "totalCostUsd": 0.0238676,
+  "finishedAt": "2026-12-12T14:56:45.627Z"
+}

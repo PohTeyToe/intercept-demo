@@ -1,0 +1,108 @@
+{
+  "caseId": "infineon",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nInfineon is a German high-tech company in the semiconductor industry, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your stated priority is training internal teams. At this size, skills gaps tend to appear across many functions at once. How people are trained will shape the project as much as which tools are chosen.\n\n## What to focus on\nDecide who needs training, how deep it should go, and who owns AI work once the project is running. Keep data quality in view alongside skills.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nPlan governance at the same time, because teams in Germany will need to know how each use case is classified before they build it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which matches your goal of training internal teams. Then read Chapter 2, Governance and risk, to set the rules those teams will work within.",
+      "raw": "## Where you stand\nInfineon is a German high-tech company in the semiconductor industry, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your stated priority is training internal teams. At this size, skills gaps tend to appear across many functions at once. How people are trained will shape the project as much as which tools are chosen.\n\n## What to focus on\nDecide who needs training, how deep it should go, and who owns AI work once the project is running. Keep data quality in view alongside skills.\n\n{{N-05}}\n\n{{N-09}}\n\nPlan governance at the same time, because teams in Germany will need to know how each use case is classified before they build it.\n\n{{N-04}}\n\n{{N-21}}\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which matches your goal of training internal teams. Then read Chapter 2, Governance and risk, to set the rules those teams will work within.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "201 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10527,
+      "costUsd": 0.0289947
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nInfineon is a German high-tech company in the semiconductor industry, with 50,280 employees (2021) and revenue of €11.1 billion (2021). You are comparing approaches for a known project, and your stated priority is training internal teams. At this size, skills gaps tend to appear across many functions at once. How people are trained will shape the project as much as which tools are chosen.\n\n## What to focus on\nDecide who needs training, how deep it should go, and who owns AI work once the project is running. Keep data quality in view alongside skills.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nPlan governance at the same time, because teams in Germany will need to know how each use case is classified before they build it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which matches your goal of training internal teams. Then read Chapter 2, Governance and risk, to set the rules those teams will work within.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "201 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10527,
+  "totalCostUsd": 0.0289947,
+  "finishedAt": "2026-12-12T14:56:37.257Z"
+}

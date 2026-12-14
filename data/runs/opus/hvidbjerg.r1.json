@@ -1,0 +1,108 @@
+{
+  "caseId": "hvidbjerg",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHvidbjerg Bank is a financial services company in Denmark, founded in 1912, with 67 employees and revenue of DKK 127 million in 2024. You are at the exploring stage: learning what AI readiness involves, with no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a bank, governance questions come early: which uses of AI are acceptable, who approves them, and how customer data is handled. Those answers depend on knowing where your data lives and how reliable it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nNorthwind is audited for SOC 2 Type II every year [N-15].\n\nA useful first step is to list candidate use cases. For each one, note what data it would touch, who owns that data, and what could go wrong if an output is wrong.\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk, which matches what you want from the guide. Then read Chapter 1, Data foundations. It shows how data lineage, access and quality shape the risk picture for each use case.",
+      "raw": "## Where you stand\nHvidbjerg Bank is a financial services company in Denmark, founded in 1912, with 67 employees and revenue of DKK 127 million in 2024. You are at the exploring stage: learning what AI readiness involves, with no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a bank, governance questions come early: which uses of AI are acceptable, who approves them, and how customer data is handled. Those answers depend on knowing where your data lives and how reliable it is.\n\n{{N-05}}\n\n{{N-03}}\n\n{{N-15}}\n\nA useful first step is to list candidate use cases. For each one, note what data it would touch, who owns that data, and what could go wrong if an output is wrong.\n\n{{N-13}}\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk, which matches what you want from the guide. Then read Chapter 1, Data foundations. It shows how data lineage, access and quality shape the risk picture for each use case.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "211 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9574,
+      "costUsd": 0.0263309
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHvidbjerg Bank is a financial services company in Denmark, founded in 1912, with 67 employees and revenue of DKK 127 million in 2024. You are at the exploring stage: learning what AI readiness involves, with no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a bank, governance questions come early: which uses of AI are acceptable, who approves them, and how customer data is handled. Those answers depend on knowing where your data lives and how reliable it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nNorthwind is audited for SOC 2 Type II every year [N-15].\n\nA useful first step is to list candidate use cases. For each one, note what data it would touch, who owns that data, and what could go wrong if an output is wrong.\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk, which matches what you want from the guide. Then read Chapter 1, Data foundations. It shows how data lineage, access and quality shape the risk picture for each use case.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "211 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9574,
+  "totalCostUsd": 0.0263309,
+  "finishedAt": "2026-12-12T14:57:08.882Z"
+}

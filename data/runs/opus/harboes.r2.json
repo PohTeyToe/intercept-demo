@@ -1,0 +1,108 @@
+{
+  "caseId": "harboes",
+  "model": "claude-opus-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHarboes Bryggeri is a brewery in Denmark, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches for a known project, and your main goal is getting data ready for AI. For a company in the beverage industry, the data a first use case needs is often spread across systems that were set up for day-to-day operations rather than for model building.\n\n## What to focus on\nPut the data ahead of the hardware.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nBefore you compare approaches, map where each dataset lives, who can access it and how reliable it is. Agree on clear owners for the data that matters most to your project, and note gaps early so they shape your comparison rather than surprise you later.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. It matches your goal directly. Then read Chapter 5, Building the business case, to set out your project in terms you can use to weigh the options side by side.",
+      "raw": "## Where you stand\nHarboes Bryggeri is a brewery in Denmark, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches for a known project, and your main goal is getting data ready for AI. For a company in the beverage industry, the data a first use case needs is often spread across systems that were set up for day-to-day operations rather than for model building.\n\n## What to focus on\nPut the data ahead of the hardware.\n\n{{N-05}}\n\nBefore you compare approaches, map where each dataset lives, who can access it and how reliable it is. Agree on clear owners for the data that matters most to your project, and note gaps early so they shape your comparison rather than surprise you later.\n\n{{N-02}}\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. It matches your goal directly. Then read Chapter 5, Building the business case, to set out your project in terms you can use to weigh the options side by side.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "202 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10987,
+      "costUsd": 0.021013200000000003
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHarboes Bryggeri is a brewery in Denmark, founded in 1883, with 504 employees (2022) and revenue of DKK 1.82 billion (2025). You are comparing approaches for a known project, and your main goal is getting data ready for AI. For a company in the beverage industry, the data a first use case needs is often spread across systems that were set up for day-to-day operations rather than for model building.\n\n## What to focus on\nPut the data ahead of the hardware.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nBefore you compare approaches, map where each dataset lives, who can access it and how reliable it is. Agree on clear owners for the data that matters most to your project, and note gaps early so they shape your comparison rather than surprise you later.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. It matches your goal directly. Then read Chapter 5, Building the business case, to set out your project in terms you can use to weigh the options side by side.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "202 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10987,
+  "totalCostUsd": 0.021013200000000003,
+  "finishedAt": "2026-12-12T14:57:34.848Z"
+}

@@ -1,0 +1,7 @@
+BRIEF.md
+REVIEW.md
+_review_screenshots
+.playwright-cli
+node_modules
+*.pdf
+PRODUCT.md

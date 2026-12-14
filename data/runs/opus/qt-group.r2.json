@@ -1,0 +1,108 @@
+{
+  "caseId": "qt-group",
+  "model": "claude-opus-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQt Group is a software industry company in Finland, founded in 1994, with 878 employees (2025). You are exploring what AI readiness involves, with no project defined yet. Your main interest is getting data ready for AI. That is a sensible place to begin, because the condition of your data shapes almost every later choice about models, tools and capacity.\n\n## What to focus on\nStart by mapping where your data lives, who can access it and how reliable it is. These questions are easier to answer before a specific use case puts pressure on them.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nA structured check across lineage, access and quality can show where the gaps are and which ones matter most.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\nAt this stage, aim for a clear picture of your current data rather than a plan for a particular project.\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, because it matches your goal directly. Then read Chapter 2, Governance and risk, which covers the access rules and accountability that decide whether your data can be used safely.",
+      "raw": "## Where you stand\nQt Group is a software industry company in Finland, founded in 1994, with 878 employees (2025). You are exploring what AI readiness involves, with no project defined yet. Your main interest is getting data ready for AI. That is a sensible place to begin, because the condition of your data shapes almost every later choice about models, tools and capacity.\n\n## What to focus on\nStart by mapping where your data lives, who can access it and how reliable it is. These questions are easier to answer before a specific use case puts pressure on them.\n\n{{N-05}}\n\nA structured check across lineage, access and quality can show where the gaps are and which ones matter most.\n\n{{N-02}}\n\n{{N-16}}\n\nAt this stage, aim for a clear picture of your current data rather than a plan for a particular project.\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, because it matches your goal directly. Then read Chapter 2, Governance and risk, which covers the access rules and accountability that decide whether your data can be used safely.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "209 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10683,
+      "costUsd": 0.021228699999999996
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQt Group is a software industry company in Finland, founded in 1994, with 878 employees (2025). You are exploring what AI readiness involves, with no project defined yet. Your main interest is getting data ready for AI. That is a sensible place to begin, because the condition of your data shapes almost every later choice about models, tools and capacity.\n\n## What to focus on\nStart by mapping where your data lives, who can access it and how reliable it is. These questions are easier to answer before a specific use case puts pressure on them.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nA structured check across lineage, access and quality can show where the gaps are and which ones matter most.\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\nAt this stage, aim for a clear picture of your current data rather than a plan for a particular project.\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, because it matches your goal directly. Then read Chapter 2, Governance and risk, which covers the access rules and accountability that decide whether your data can be used safely.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "209 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10683,
+  "totalCostUsd": 0.021228699999999996,
+  "finishedAt": "2026-12-12T14:57:34.524Z"
+}

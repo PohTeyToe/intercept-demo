@@ -1,0 +1,108 @@
+{
+  "caseId": "infomaniak",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nInfomaniak is a Swiss cloud services and web hosting company, founded in 1994, with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are deciding on a first AI project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAs a web hosting service in Switzerland, settle the rules for each use case before you fix its scope. List the candidate use cases, assign each a risk level and name an owner for it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nCheck data quality early, because it often decides how fast a project can move.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then read Chapter 6, Pilot scoping checklist, to turn those decisions into a scope.",
+      "raw": "## Where you stand\nInfomaniak is a Swiss cloud services and web hosting company, founded in 1994, with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are deciding on a first AI project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAs a web hosting service in Switzerland, settle the rules for each use case before you fix its scope. List the candidate use cases, assign each a risk level and name an owner for it.\n\n{{N-04}}\n\n{{N-05}}\n\nCheck data quality early, because it often decides how fast a project can move.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then read Chapter 6, Pilot scoping checklist, to turn those decisions into a scope.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "145 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6776,
+      "costUsd": 0.012566100000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nInfomaniak is a Swiss cloud services and web hosting company, founded in 1994, with 337 employees (2026) and revenue of CHF 55.9 million (2025). You are deciding on a first AI project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAs a web hosting service in Switzerland, settle the rules for each use case before you fix its scope. List the candidate use cases, assign each a risk level and name an owner for it.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nCheck data quality early, because it often decides how fast a project can move.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first. Then read Chapter 6, Pilot scoping checklist, to turn those decisions into a scope.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "145 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6776,
+  "totalCostUsd": 0.012566100000000002,
+  "finishedAt": "2026-12-12T14:55:55.623Z"
+}

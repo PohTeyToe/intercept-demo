@@ -1,0 +1,108 @@
+{
+  "caseId": "nestle",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nNestlé is a Swiss food industry company founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are at the deciding stage, building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nAt this size, training works best when you choose which teams need skills first and who owns the operating model around them. Then tie that training to the scope of your first project.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nAnother company in your size band has already run a readiness review across several business units.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist, to fit the training into your first project's scope.",
+      "raw": "## Where you stand\nNestlé is a Swiss food industry company founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are at the deciding stage, building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nAt this size, training works best when you choose which teams need skills first and who owns the operating model around them. Then tie that training to the scope of your first project.\n\n{{N-09}}\n\nAnother company in your size band has already run a readiness review across several business units.\n\n{{N-23}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist, to fit the training into your first project's scope.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "139 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6730,
+      "costUsd": 0.012373599999999998
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nNestlé is a Swiss food industry company founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are at the deciding stage, building the case and scope for a first project, and your priority is training internal teams.\n\n## What to focus on\nAt this size, training works best when you choose which teams need skills first and who owns the operating model around them. Then tie that training to the scope of your first project.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nAnother company in your size band has already run a readiness review across several business units.\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then move to Chapter 6, Pilot scoping checklist, to fit the training into your first project's scope.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "139 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6730,
+  "totalCostUsd": 0.012373599999999998,
+  "finishedAt": "2026-12-12T14:56:45.991Z"
+}

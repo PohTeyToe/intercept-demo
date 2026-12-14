@@ -1,0 +1,108 @@
+{
+  "caseId": "quantum",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQuantum Corporation is a United States computer storage media company, founded in 1980, with 800 employees (2020) and revenue of US$403 million (2019). You are at the deciding stage, scoping a first workload and working out how much compute it needs.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target set most of the capacity you will need. Then check that the data feeding it is ready, since compute is rarely the first thing to go wrong.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first to size your first workload. Then read Chapter 6, Pilot scoping checklist, to turn that sizing into a defined scope.",
+      "raw": "## Where you stand\nQuantum Corporation is a United States computer storage media company, founded in 1980, with 800 employees (2020) and revenue of US$403 million (2019). You are at the deciding stage, scoping a first workload and working out how much compute it needs.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target set most of the capacity you will need. Then check that the data feeding it is ready, since compute is rarely the first thing to go wrong.\n\n{{N-06}}\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first to size your first workload. Then read Chapter 6, Pilot scoping checklist, to turn that sizing into a defined scope.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "140 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6826,
+      "costUsd": 0.0117291
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQuantum Corporation is a United States computer storage media company, founded in 1980, with 800 employees (2020) and revenue of US$403 million (2019). You are at the deciding stage, scoping a first workload and working out how much compute it needs.\n\n## What to focus on\nStart with the workload itself. Model size, request volume and latency target set most of the capacity you will need. Then check that the data feeding it is ready, since compute is rarely the first thing to go wrong.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first to size your first workload. Then read Chapter 6, Pilot scoping checklist, to turn that sizing into a defined scope.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "140 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6826,
+  "totalCostUsd": 0.0117291,
+  "finishedAt": "2026-12-12T14:55:48.843Z"
+}

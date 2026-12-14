@@ -1,0 +1,108 @@
+{
+  "caseId": "philips",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nPhilips is an electronics industry company in the Netherlands, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, with no AI project defined yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAt this stage, the most useful work is deciding how AI use cases would be governed before any are chosen. For an organisation of this size, that means agreeing who owns each use case, what data it may use, and how its risk is judged and reviewed. Data quality deserves early attention alongside governance, because weak data makes every risk decision harder.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nWhere training data is stored and who controls it also shapes how risk is assessed.\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\n## Where to start in the guide\n\nStart with Chapter 2, Governance and risk, which covers what you said you want from the guide. Then read Chapter 1, Data foundations, because governance rules depend on knowing what data you hold, where it comes from and how good it is.",
+      "raw": "## Where you stand\n\nPhilips is an electronics industry company in the Netherlands, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, with no AI project defined yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAt this stage, the most useful work is deciding how AI use cases would be governed before any are chosen. For an organisation of this size, that means agreeing who owns each use case, what data it may use, and how its risk is judged and reviewed. Data quality deserves early attention alongside governance, because weak data makes every risk decision harder.\n\n{{N-05}}\n\nWhere training data is stored and who controls it also shapes how risk is assessed.\n\n{{N-03}}\n\n## Where to start in the guide\n\nStart with Chapter 2, Governance and risk, which covers what you said you want from the guide. Then read Chapter 1, Data foundations, because governance rules depend on knowing what data you hold, where it comes from and how good it is.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "196 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9585,
+      "costUsd": 0.02681
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nPhilips is an electronics industry company in the Netherlands, founded in 1891, with 81,592 employees (2020) and revenue of €17.2 billion (2021). You are at the exploring stage, with no AI project defined yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAt this stage, the most useful work is deciding how AI use cases would be governed before any are chosen. For an organisation of this size, that means agreeing who owns each use case, what data it may use, and how its risk is judged and reviewed. Data quality deserves early attention alongside governance, because weak data makes every risk decision harder.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nWhere training data is stored and who controls it also shapes how risk is assessed.\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\n## Where to start in the guide\n\nStart with Chapter 2, Governance and risk, which covers what you said you want from the guide. Then read Chapter 1, Data foundations, because governance rules depend on knowing what data you hold, where it comes from and how good it is.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "196 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9585,
+  "totalCostUsd": 0.02681,
+  "finishedAt": "2026-12-12T14:56:39.207Z"
+}

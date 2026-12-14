@@ -1,0 +1,108 @@
+{
+  "caseId": "siemens",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nSiemens is an electrical engineering company in Germany, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are comparing approaches for a known first workload, and the open question is how much compute it needs. At this scale, the first workload often sets the pattern that later teams follow.\n\n## What to focus on\nSize compute from the workload itself, not from the size of the organisation. Write down the model you expect to run, the request volume it must handle, and how fast each answer must arrive.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\nCheck data readiness alongside capacity, because any sizing estimate assumes the data is ready to use.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, to turn those three inputs into a sizing estimate for the first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload will not become the first blocker.",
+      "raw": "## Where you stand\nSiemens is an electrical engineering company in Germany, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are comparing approaches for a known first workload, and the open question is how much compute it needs. At this scale, the first workload often sets the pattern that later teams follow.\n\n## What to focus on\nSize compute from the workload itself, not from the size of the organisation. Write down the model you expect to run, the request volume it must handle, and how fast each answer must arrive.\n\n{{N-06}}\n\n{{N-22}}\n\nCheck data readiness alongside capacity, because any sizing estimate assumes the data is ready to use.\n\n{{N-05}}\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, to turn those three inputs into a sizing estimate for the first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload will not become the first blocker.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "182 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10527,
+      "costUsd": 0.0284352
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nSiemens is an electrical engineering company in Germany, with 320,000 employees (2023) and revenue of €77.8 billion (2023). You are comparing approaches for a known first workload, and the open question is how much compute it needs. At this scale, the first workload often sets the pattern that later teams follow.\n\n## What to focus on\nSize compute from the workload itself, not from the size of the organisation. Write down the model you expect to run, the request volume it must handle, and how fast each answer must arrive.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\nCheck data readiness alongside capacity, because any sizing estimate assumes the data is ready to use.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, to turn those three inputs into a sizing estimate for the first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload will not become the first blocker.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "182 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10527,
+  "totalCostUsd": 0.0284352,
+  "finishedAt": "2026-12-12T14:56:40.270Z"
+}

@@ -1,0 +1,108 @@
+{
+  "caseId": "atlassian",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAtlassian is an Australian enterprise software company, founded in 2002, with 13,301 employees (2026). You are in the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nStart with capacity: the size of the model, the volume of requests and the latency you need drive how much GPU you will require.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nData quality often limits a first project before compute does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nA peer in your size band has already been through this.\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+      "raw": "## Where you stand\nAtlassian is an Australian enterprise software company, founded in 2002, with 13,301 employees (2026). You are in the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nStart with capacity: the size of the model, the volume of requests and the latency you need drive how much GPU you will require.\n\n{{N-06}}\n\nData quality often limits a first project before compute does.\n\n{{N-05}}\n\nA peer in your size band has already been through this.\n\n{{N-20}}\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "144 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2997,
+      "costUsd": 0.0064651
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAtlassian is an Australian enterprise software company, founded in 2002, with 13,301 employees (2026). You are in the deciding stage and want to size compute for a first workload.\n\n## What to focus on\nStart with capacity: the size of the model, the volume of requests and the latency you need drive how much GPU you will require.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nData quality often limits a first project before compute does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nA peer in your size band has already been through this.\n\nHarrowgate Logistics moved its first AI use case from pilot to production with Northwind [N-20].\n\n## Where to start in the guide\nRead Chapter 3, Compute capacity planning, first. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "144 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2997,
+  "totalCostUsd": 0.0064651,
+  "finishedAt": "2026-12-12T14:56:32.733Z"
+}

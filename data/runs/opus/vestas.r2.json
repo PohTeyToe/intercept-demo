@@ -1,0 +1,108 @@
+{
+  "caseId": "vestas",
+  "model": "claude-opus-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nVestas is a manufacturer of wind turbines in the wind power industry, based in Denmark. The company was founded in 1945 and reported 29,000 employees and €14.5 billion in revenue in 2022. You are exploring what AI readiness involves, and your first question is how to size compute for a first workload.\n\n## What to focus on\nSizing compute starts with defining the workload: how large the model is, how many requests it must handle and how quickly it must respond.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCompute is rarely the only constraint. Data that is hard to find, access or trust can hold back a first workload before capacity does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnswering both questions early gives you a clearer picture of what a first workload really needs.\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which walks through sizing a first workload. Then read Chapter 1, Data foundations, which covers the data groundwork that a first workload depends on.",
+      "raw": "## Where you stand\nVestas is a manufacturer of wind turbines in the wind power industry, based in Denmark. The company was founded in 1945 and reported 29,000 employees and €14.5 billion in revenue in 2022. You are exploring what AI readiness involves, and your first question is how to size compute for a first workload.\n\n## What to focus on\nSizing compute starts with defining the workload: how large the model is, how many requests it must handle and how quickly it must respond.\n\n{{N-06}}\n\nCompute is rarely the only constraint. Data that is hard to find, access or trust can hold back a first workload before capacity does.\n\n{{N-05}}\n\nAnswering both questions early gives you a clearer picture of what a first workload really needs.\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which walks through sizing a first workload. Then read Chapter 1, Data foundations, which covers the data groundwork that a first workload depends on.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "180 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10553,
+      "costUsd": 0.021444100000000004
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nVestas is a manufacturer of wind turbines in the wind power industry, based in Denmark. The company was founded in 1945 and reported 29,000 employees and €14.5 billion in revenue in 2022. You are exploring what AI readiness involves, and your first question is how to size compute for a first workload.\n\n## What to focus on\nSizing compute starts with defining the workload: how large the model is, how many requests it must handle and how quickly it must respond.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCompute is rarely the only constraint. Data that is hard to find, access or trust can hold back a first workload before capacity does.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnswering both questions early gives you a clearer picture of what a first workload really needs.\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which walks through sizing a first workload. Then read Chapter 1, Data foundations, which covers the data groundwork that a first workload depends on.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "180 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10553,
+  "totalCostUsd": 0.021444100000000004,
+  "finishedAt": "2026-12-12T14:57:45.093Z"
+}

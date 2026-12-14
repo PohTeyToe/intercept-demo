@@ -1,0 +1,108 @@
+{
+  "caseId": "hvidbjerg",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nHvidbjerg Bank is a Danish financial services company, founded in 1912, with 67 employees (2024) and revenue of DKK 127 million (2024). You are learning what AI readiness involves and have no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAs a small bank in Denmark, you can agree clear rules for AI use cases before any project begins. Good governance depends on knowing what data a use case touches, who can access it and how reliable it is. Data quality is a useful place to look first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\n\nHvidbjerg Bank is a Danish financial services company, founded in 1912, with 67 employees (2024) and revenue of DKK 127 million (2024). You are learning what AI readiness involves and have no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAs a small bank in Denmark, you can agree clear rules for AI use cases before any project begins. Good governance depends on knowing what data a use case touches, who can access it and how reliable it is. Data quality is a useful place to look first.\n\n{{N-05}}\n\n{{N-02}}\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "134 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6465,
+      "costUsd": 0.0121976
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nHvidbjerg Bank is a Danish financial services company, founded in 1912, with 67 employees (2024) and revenue of DKK 127 million (2024). You are learning what AI readiness involves and have no project yet. Your main interest is governance and risk for AI use cases.\n\n## What to focus on\n\nAs a small bank in Denmark, you can agree clear rules for AI use cases before any project begins. Good governance depends on knowing what data a use case touches, who can access it and how reliable it is. Data quality is a useful place to look first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\n## Where to start in the guide\n\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "134 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6465,
+  "totalCostUsd": 0.0121976,
+  "finishedAt": "2026-12-12T14:56:38.283Z"
+}

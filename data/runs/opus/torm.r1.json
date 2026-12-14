@@ -1,0 +1,108 @@
+{
+  "caseId": "torm",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nTORM is a shipping line in Denmark, founded in 1889, with 4,000 employees and revenue of US$1.56 billion in 2024. You are comparing approaches and vendors for a known AI project, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nBefore comparing vendors, set out how each use case will be classified by risk, who approves it, and which data it may use. Agree where training data will live and who can access it, so every option can be measured against the same rules.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nGovernance also depends on the state of your data. Lineage, access and quality decide how much risk a use case carries.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first. It matches what you want from the guide. Then read Chapter 1, Data foundations, to check that your data can support the controls you set.",
+      "raw": "## Where you stand\nTORM is a shipping line in Denmark, founded in 1889, with 4,000 employees and revenue of US$1.56 billion in 2024. You are comparing approaches and vendors for a known AI project, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nBefore comparing vendors, set out how each use case will be classified by risk, who approves it, and which data it may use. Agree where training data will live and who can access it, so every option can be measured against the same rules.\n\n{{N-04}}\n\n{{N-03}}\n\nGovernance also depends on the state of your data. Lineage, access and quality decide how much risk a use case carries.\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first. It matches what you want from the guide. Then read Chapter 1, Data foundations, to check that your data can support the controls you set.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "186 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9704,
+      "costUsd": 0.024836599999999997
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nTORM is a shipping line in Denmark, founded in 1889, with 4,000 employees and revenue of US$1.56 billion in 2024. You are comparing approaches and vendors for a known AI project, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nBefore comparing vendors, set out how each use case will be classified by risk, who approves it, and which data it may use. Agree where training data will live and who can access it, so every option can be measured against the same rules.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nNorthwind customers keep training data in their own cloud account; Northwind does not retain it [N-03].\n\nGovernance also depends on the state of your data. Lineage, access and quality decide how much risk a use case carries.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first. It matches what you want from the guide. Then read Chapter 1, Data foundations, to check that your data can support the controls you set.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "186 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9704,
+  "totalCostUsd": 0.024836599999999997,
+  "finishedAt": "2026-12-12T14:56:18.681Z"
+}

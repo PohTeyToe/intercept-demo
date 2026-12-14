@@ -1,0 +1,108 @@
+{
+  "caseId": "logitech",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLogitech is a Swiss computer hardware company founded in 1981, with 7,300 employees (2024) and revenue of US$4.55 billion (2025). You are at the exploring stage, learning what AI readiness involves, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a company of your size, start by listing the AI use cases you might take on and deciding who owns the risks of each. Then check the data behind them, because data problems often surface before compute problems.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnother company in your size band has already put its early planning to work.\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nLogitech is a Swiss computer hardware company founded in 1981, with 7,300 employees (2024) and revenue of US$4.55 billion (2025). You are at the exploring stage, learning what AI readiness involves, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a company of your size, start by listing the AI use cases you might take on and deciding who owns the risks of each. Then check the data behind them, because data problems often surface before compute problems.\n\n{{N-05}}\n\nAnother company in your size band has already put its early planning to work.\n\n{{N-18}}\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "137 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7899,
+      "costUsd": 0.0130856
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLogitech is a Swiss computer hardware company founded in 1981, with 7,300 employees (2024) and revenue of US$4.55 billion (2025). You are at the exploring stage, learning what AI readiness involves, and your main interest is governance and risk for AI use cases.\n\n## What to focus on\nFor a company of your size, start by listing the AI use cases you might take on and deciding who owns the risks of each. Then check the data behind them, because data problems often surface before compute problems.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAnother company in your size band has already put its early planning to work.\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "137 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7899,
+  "totalCostUsd": 0.0130856,
+  "finishedAt": "2026-12-12T14:56:03.529Z"
+}

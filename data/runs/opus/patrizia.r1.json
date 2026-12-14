@@ -1,0 +1,108 @@
+{
+  "caseId": "patrizia",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nPatrizia is a real estate investment manager based in Germany, founded in 1984, with 987 employees and €292 million in revenue (2023). You are exploring what AI readiness involves and have no project defined yet. Your main interest is training internal teams.\n\n## What to focus on\nAt this stage, the useful questions are about people and data rather than tools. Decide which teams should build AI skills first, and how that work fits alongside existing roles and responsibilities. Then check whether the data those teams rely on is clean and accessible enough to learn on, so new skills have something solid to work with.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which covers how to build internal capability and organise the people who will run AI work. Then read Chapter 1, Data foundations, to see what your teams will need in place before they can put those skills to use.",
+      "raw": "## Where you stand\nPatrizia is a real estate investment manager based in Germany, founded in 1984, with 987 employees and €292 million in revenue (2023). You are exploring what AI readiness involves and have no project defined yet. Your main interest is training internal teams.\n\n## What to focus on\nAt this stage, the useful questions are about people and data rather than tools. Decide which teams should build AI skills first, and how that work fits alongside existing roles and responsibilities. Then check whether the data those teams rely on is clean and accessible enough to learn on, so new skills have something solid to work with.\n\n{{N-09}}\n\n{{N-05}}\n\n{{N-16}}\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which covers how to build internal capability and organise the people who will run AI work. Then read Chapter 1, Data foundations, to see what your teams will need in place before they can put those skills to use.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "189 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10605,
+      "costUsd": 0.04654900000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nPatrizia is a real estate investment manager based in Germany, founded in 1984, with 987 employees and €292 million in revenue (2023). You are exploring what AI readiness involves and have no project defined yet. Your main interest is training internal teams.\n\n## What to focus on\nAt this stage, the useful questions are about people and data rather than tools. Decide which teams should build AI skills first, and how that work fits alongside existing roles and responsibilities. Then check whether the data those teams rely on is clean and accessible enough to learn on, so new skills have something solid to work with.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, which covers how to build internal capability and organise the people who will run AI work. Then read Chapter 1, Data foundations, to see what your teams will need in place before they can put those skills to use.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "189 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10605,
+  "totalCostUsd": 0.04654900000000001,
+  "finishedAt": "2026-12-12T14:55:52.603Z"
+}

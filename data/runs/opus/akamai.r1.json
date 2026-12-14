@@ -1,0 +1,108 @@
+{
+  "caseId": "akamai",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nAkamai is a content delivery network, cybersecurity and cloud service company in the Internet industry, based in the United States and founded in 1998. The sheet lists 8,368 employees and US$3.2 billion in revenue (2020). You are comparing approaches for a known project, and your goal is to size compute for a first workload.\n\n## What to focus on\n\nDefine the first workload clearly before you size anything: what it must do, who will use it, and how fast it must respond. Check the data that feeds it at the same time, because data gaps can change the plan.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\nIf your first workload is of that kind, include its data access and quality needs in the sizing estimate. Do not treat it as a compute question alone.\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning. It matches your goal of sizing compute for a first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload is ready before you commit to a capacity plan.",
+      "raw": "## Where you stand\n\nAkamai is a content delivery network, cybersecurity and cloud service company in the Internet industry, based in the United States and founded in 1998. The sheet lists 8,368 employees and US$3.2 billion in revenue (2020). You are comparing approaches for a known project, and your goal is to size compute for a first workload.\n\n## What to focus on\n\nDefine the first workload clearly before you size anything: what it must do, who will use it, and how fast it must respond. Check the data that feeds it at the same time, because data gaps can change the plan.\n\n{{N-05}}\n\n{{N-13}}\n\nIf your first workload is of that kind, include its data access and quality needs in the sizing estimate. Do not treat it as a compute question alone.\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning. It matches your goal of sizing compute for a first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload is ready before you commit to a capacity plan.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "193 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9058,
+      "costUsd": 0.026530500000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nAkamai is a content delivery network, cybersecurity and cloud service company in the Internet industry, based in the United States and founded in 1998. The sheet lists 8,368 employees and US$3.2 billion in revenue (2020). You are comparing approaches for a known project, and your goal is to size compute for a first workload.\n\n## What to focus on\n\nDefine the first workload clearly before you size anything: what it must do, who will use it, and how fast it must respond. Check the data that feeds it at the same time, because data gaps can change the plan.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\nIf your first workload is of that kind, include its data access and quality needs in the sizing estimate. Do not treat it as a compute question alone.\n\n## Where to start in the guide\n\nStart with Chapter 3, Compute capacity planning. It matches your goal of sizing compute for a first workload. Then read Chapter 1, Data foundations, to confirm the data behind that workload is ready before you commit to a capacity plan.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "193 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9058,
+  "totalCostUsd": 0.026530500000000002,
+  "finishedAt": "2026-12-12T14:57:10.280Z"
+}

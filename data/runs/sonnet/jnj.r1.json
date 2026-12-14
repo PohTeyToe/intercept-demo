@@ -1,0 +1,108 @@
+{
+  "caseId": "jnj",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nJohnson & Johnson is a United States manufacturer of pharmaceuticals and medical devices in the pharmaceutical industry. It was founded in 1886 and has 138,200 employees (2026). With revenue of US$88.8 billion (2024), you are in the XL size band, and you are at the stage of deciding the scope of a first project.\n\n## What to focus on\nYour goal is to size compute for a first workload. Define what that workload must do before you fix the capacity behind it.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nData readiness often decides how quickly a first workload gets going, so check it alongside capacity.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOther XL organisations are already running at scale.\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which matches your goal. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a defined first project.",
+      "raw": "## Where you stand\nJohnson & Johnson is a United States manufacturer of pharmaceuticals and medical devices in the pharmaceutical industry. It was founded in 1886 and has 138,200 employees (2026). With revenue of US$88.8 billion (2024), you are in the XL size band, and you are at the stage of deciding the scope of a first project.\n\n## What to focus on\nYour goal is to size compute for a first workload. Define what that workload must do before you fix the capacity behind it.\n\n{{N-06}}\n\nData readiness often decides how quickly a first workload gets going, so check it alongside capacity.\n\n{{N-05}}\n\nOther XL organisations are already running at scale.\n\n{{N-22}}\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which matches your goal. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a defined first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "169 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7903,
+      "costUsd": 0.014146599999999999
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nJohnson & Johnson is a United States manufacturer of pharmaceuticals and medical devices in the pharmaceutical industry. It was founded in 1886 and has 138,200 employees (2026). With revenue of US$88.8 billion (2024), you are in the XL size band, and you are at the stage of deciding the scope of a first project.\n\n## What to focus on\nYour goal is to size compute for a first workload. Define what that workload must do before you fix the capacity behind it.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nData readiness often decides how quickly a first workload gets going, so check it alongside capacity.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOther XL organisations are already running at scale.\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\nStart with Chapter 3, Compute capacity planning, which matches your goal. Then read Chapter 6, Pilot scoping checklist, to turn the sizing into a defined first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "169 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7903,
+  "totalCostUsd": 0.014146599999999999,
+  "finishedAt": "2026-12-12T14:56:31.017Z"
+}

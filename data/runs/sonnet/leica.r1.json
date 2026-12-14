@@ -1,0 +1,108 @@
+{
+  "caseId": "leica",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLeica Camera is a German optics company in the photo industry, founded in 1869. It has 2,300 employees (2025) and revenue of €596 million (2025). You are deciding on a first AI project, and your priority is getting your data ready for it.\n\n## What to focus on\nSettle the state of your data before you fix the scope of the project. Check where it comes from, who can access it and how good it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nA company in your size band has already taken a similar path.\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a scoped first project.",
+      "raw": "## Where you stand\nLeica Camera is a German optics company in the photo industry, founded in 1869. It has 2,300 employees (2025) and revenue of €596 million (2025). You are deciding on a first AI project, and your priority is getting your data ready for it.\n\n## What to focus on\nSettle the state of your data before you fix the scope of the project. Check where it comes from, who can access it and how good it is.\n\n{{N-05}}\n\n{{N-02}}\n\nA company in your size band has already taken a similar path.\n\n{{N-18}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "146 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6853,
+      "costUsd": 0.0118986
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLeica Camera is a German optics company in the photo industry, founded in 1869. It has 2,300 employees (2025) and revenue of €596 million (2025). You are deciding on a first AI project, and your priority is getting your data ready for it.\n\n## What to focus on\nSettle the state of your data before you fix the scope of the project. Check where it comes from, who can access it and how good it is.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nA company in your size band has already taken a similar path.\n\nBrightmoor Foods used Northwind's capacity planner to size its first forecasting workload [N-18].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, first. Then read Chapter 6, Pilot scoping checklist, to turn that groundwork into a scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "146 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6853,
+  "totalCostUsd": 0.0118986,
+  "finishedAt": "2026-12-12T14:56:02.466Z"
+}

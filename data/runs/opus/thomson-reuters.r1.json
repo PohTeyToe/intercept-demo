@@ -1,0 +1,108 @@
+{
+  "caseId": "thomson-reuters",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. It has 24,000 employees (2020) and revenue of US$5.98 billion (2020). You are exploring what AI readiness involves, and no project is chosen yet. At this size, readiness depends as much on people and data as on infrastructure.\n\n## What to focus on\n\nYour goal is to train internal teams, so start by deciding who will own AI work and which skills each group needs. Keep the first training plan narrow and tied to the roles that will make early decisions.\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\nSkills work goes further when teams also understand the state of the data they will rely on.\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\nBefore you choose a use case, it helps to know what other organisations tend to start with.\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\n\nRead Chapter 4, Skills and operating model first, because it matches your goal of training internal teams. Then read Chapter 1, Data foundations, so the teams you train know what good data looks like before any project begins.",
+      "raw": "## Where you stand\n\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. It has 24,000 employees (2020) and revenue of US$5.98 billion (2020). You are exploring what AI readiness involves, and no project is chosen yet. At this size, readiness depends as much on people and data as on infrastructure.\n\n## What to focus on\n\nYour goal is to train internal teams, so start by deciding who will own AI work and which skills each group needs. Keep the first training plan narrow and tied to the roles that will make early decisions.\n{{N-09}}\nSkills work goes further when teams also understand the state of the data they will rely on.\n{{N-05}}\nBefore you choose a use case, it helps to know what other organisations tend to start with.\n{{N-13}}\n\n## Where to start in the guide\n\nRead Chapter 4, Skills and operating model first, because it matches your goal of training internal teams. Then read Chapter 1, Data foundations, so the teams you train know what good data looks like before any project begins.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "204 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 10375,
+      "costUsd": 0.026911900000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. It has 24,000 employees (2020) and revenue of US$5.98 billion (2020). You are exploring what AI readiness involves, and no project is chosen yet. At this size, readiness depends as much on people and data as on infrastructure.\n\n## What to focus on\n\nYour goal is to train internal teams, so start by deciding who will own AI work and which skills each group needs. Keep the first training plan narrow and tied to the roles that will make early decisions.\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\nSkills work goes further when teams also understand the state of the data they will rely on.\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\nBefore you choose a use case, it helps to know what other organisations tend to start with.\nAcross Northwind's customers, the most common first use case is document search and summarisation [N-13].\n\n## Where to start in the guide\n\nRead Chapter 4, Skills and operating model first, because it matches your goal of training internal teams. Then read Chapter 1, Data foundations, so the teams you train know what good data looks like before any project begins.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "204 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 10375,
+  "totalCostUsd": 0.026911900000000002,
+  "finishedAt": "2026-12-12T14:56:26.726Z"
+}

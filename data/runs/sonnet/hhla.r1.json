@@ -1,0 +1,108 @@
+{
+  "caseId": "hhla",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHHLA is a German logistics company, founded in 1885, with 6,789 employees (2023) and revenue of €1.45 billion (2023). You are at the deciding stage, and your goal is to train internal teams.\n\n## What to focus on\nBuild skills alongside the data and operating model work, so the teams you train can carry a first project.\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\nOther mid-size companies have started with a similar skills focus.\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\nData quality is often the first obstacle, so check it early.\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then use Chapter 6, Pilot scoping checklist, to define the scope of your first project.",
+      "raw": "## Where you stand\nHHLA is a German logistics company, founded in 1885, with 6,789 employees (2023) and revenue of €1.45 billion (2023). You are at the deciding stage, and your goal is to train internal teams.\n\n## What to focus on\nBuild skills alongside the data and operating model work, so the teams you train can carry a first project.\n{{N-09}}\nOther mid-size companies have started with a similar skills focus.\n{{N-19}}\nData quality is often the first obstacle, so check it early.\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then use Chapter 6, Pilot scoping checklist, to define the scope of your first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "132 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2934,
+      "costUsd": 0.0064916
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHHLA is a German logistics company, founded in 1885, with 6,789 employees (2023) and revenue of €1.45 billion (2023). You are at the deciding stage, and your goal is to train internal teams.\n\n## What to focus on\nBuild skills alongside the data and operating model work, so the teams you train can carry a first project.\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\nOther mid-size companies have started with a similar skills focus.\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\nData quality is often the first obstacle, so check it early.\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then use Chapter 6, Pilot scoping checklist, to define the scope of your first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "132 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2934,
+  "totalCostUsd": 0.0064916,
+  "finishedAt": "2026-12-12T14:56:01.155Z"
+}

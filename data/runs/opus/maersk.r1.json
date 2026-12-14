@@ -1,0 +1,108 @@
+{
+  "caseId": "maersk",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nMaersk is a global logistics company in water transport, based in Denmark, with 80,220 employees (2018) and revenue of US$81.5 billion (2022). You are at the deciding stage, building the case and scope for a first AI project. Governance and risk are your main concern.\n\n## What to focus on\nAt this size, each AI use case needs a named risk owner and a risk tier before work starts. For a company based in Denmark, it helps to check each use case against the EU AI Act risk tiers early.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\nData access and data quality also limit what a first project can safely cover. Settle both before you lock the scope.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first to set up risk tiers, ownership and review steps for your use cases. Then read Chapter 6, Pilot scoping checklist, to turn one governed use case into a clearly scoped first project.",
+      "raw": "## Where you stand\nMaersk is a global logistics company in water transport, based in Denmark, with 80,220 employees (2018) and revenue of US$81.5 billion (2022). You are at the deciding stage, building the case and scope for a first AI project. Governance and risk are your main concern.\n\n## What to focus on\nAt this size, each AI use case needs a named risk owner and a risk tier before work starts. For a company based in Denmark, it helps to check each use case against the EU AI Act risk tiers early.\n\n{{N-04}}\n\n{{N-21}}\n\nData access and data quality also limit what a first project can safely cover. Settle both before you lock the scope.\n\n{{N-05}}\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first to set up risk tiers, ownership and review steps for your use cases. Then read Chapter 6, Pilot scoping checklist, to turn one governed use case into a clearly scoped first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "190 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8914,
+      "costUsd": 0.026109
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nMaersk is a global logistics company in water transport, based in Denmark, with 80,220 employees (2018) and revenue of US$81.5 billion (2022). You are at the deciding stage, building the case and scope for a first AI project. Governance and risk are your main concern.\n\n## What to focus on\nAt this size, each AI use case needs a named risk owner and a risk tier before work starts. For a company based in Denmark, it helps to check each use case against the EU AI Act risk tiers early.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\nData access and data quality also limit what a first project can safely cover. Settle both before you lock the scope.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk, first to set up risk tiers, ownership and review steps for your use cases. Then read Chapter 6, Pilot scoping checklist, to turn one governed use case into a clearly scoped first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "190 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8914,
+  "totalCostUsd": 0.026109,
+  "finishedAt": "2026-12-12T14:56:28.127Z"
+}

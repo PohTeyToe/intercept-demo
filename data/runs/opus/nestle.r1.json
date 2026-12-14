@@ -1,0 +1,162 @@
+{
+  "caseId": "nestle",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nNestlé is a food industry company in Switzerland, founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are building the case and scope for a first AI project. Your main goal is training internal teams.\n\n## What to focus on\nIn a workforce of 270,000, a first project depends on people as much as on technology. Decide early who will build the first use case, who will run it, and who will own it after launch. Then shape a training plan around those roles.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\n\nSkills work goes further when the data behind the first use case is ready. Check data quality alongside training, not after it.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan roles, ownership and team training. Then read Chapter 6, Pilot scoping checklist, to set a clear scope for the first project.",
+      "raw": "## Where you stand\nNestlé is a food industry company in Switzerland, founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are building the case and scope for a first AI project. Your main goal is training internal teams.\n\n## What to focus on\nIn a workforce of 270,000, a first project depends on people as much as on technology. Decide early who will build the first use case, who will run it, and who will own it after launch. Then shape a training plan around those roles.\n\n{{N-09}}\n\n{{N-19}}\n\nSkills work goes further when the data behind the first use case is ready. Check data quality alongside training, not after it.\n\n{{N-05}}\n\n{{N-23}}\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan roles, ownership and team training. Then read Chapter 6, Pilot scoping checklist, to set a clear scope for the first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "186 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": false,
+          "detail": "Calder Instruments is band M, reader is band XL",
+          "spans": [
+            "Calder Instruments"
+          ]
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 9577,
+      "costUsd": 0.025193300000000002
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nNestlé is a food industry company in Switzerland, founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are building the case and scope for a first AI project, and your main goal is training internal teams.\n\n## What to focus on\nWith 270,000 employees, a first project depends on people as much as on technology. Decide early who will build the first use case, who will run it, and who will own it after launch. Then shape a training plan around those roles, starting with the teams closest to that first use case.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nTraining goes further when the data behind the first use case is ready. Check data quality alongside training, not after it.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan roles, ownership and team training. Then read Chapter 6, Pilot scoping checklist, to set a clear scope for the first project.",
+      "raw": "## Where you stand\nNestlé is a food industry company in Switzerland, founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are building the case and scope for a first AI project, and your main goal is training internal teams.\n\n## What to focus on\nWith 270,000 employees, a first project depends on people as much as on technology. Decide early who will build the first use case, who will run it, and who will own it after launch. Then shape a training plan around those roles, starting with the teams closest to that first use case.\n\n{{N-09}}\n\nTraining goes further when the data behind the first use case is ready. Check data quality alongside training, not after it.\n\n{{N-05}}\n\n{{N-23}}\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan roles, ownership and team training. Then read Chapter 6, Pilot scoping checklist, to set a clear scope for the first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "185 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 5218,
+      "costUsd": 0.0230012
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nNestlé is a food industry company in Switzerland, founded in 1866, with 270,000 employees (2023) and revenue of CHF 89.5 billion (2025). You are building the case and scope for a first AI project, and your main goal is training internal teams.\n\n## What to focus on\nWith 270,000 employees, a first project depends on people as much as on technology. Decide early who will build the first use case, who will run it, and who will own it after launch. Then shape a training plan around those roles, starting with the teams closest to that first use case.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nTraining goes further when the data behind the first use case is ready. Check data quality alongside training, not after it.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 4, Skills and operating model, to plan roles, ownership and team training. Then read Chapter 6, Pilot scoping checklist, to set a clear scope for the first project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "185 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 14795,
+  "totalCostUsd": 0.0481945,
+  "finishedAt": "2026-12-12T14:57:23.682Z"
+}

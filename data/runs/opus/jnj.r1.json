@@ -1,0 +1,108 @@
+{
+  "caseId": "jnj",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nJohnson & Johnson is a pharmaceutical industry company based in the United States, founded in 1886, with 138,200 employees and revenue of US$88.8 billion in 2024. It makes pharmaceuticals and medical devices. At the deciding stage, the work is to build the case and scope for a first project. You have said that sizing compute for a first workload is the priority.\n\n## What to focus on\n\nSize the first workload from a few known inputs before you commit to wider capacity. Write down the model size, the expected request volume and the latency the use case needs.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCheck the data that feeds the workload as early as the hardware. A well-sized cluster still stalls if the inputs are incomplete or hard to reach.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAt this scale, a first workload often grows across units and locations. Plan the sizing so it can extend without starting over.\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning, first. It turns your three sizing inputs into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to fix the scope, data access and success metrics for that first workload.",
+      "raw": "## Where you stand\n\nJohnson & Johnson is a pharmaceutical industry company based in the United States, founded in 1886, with 138,200 employees and revenue of US$88.8 billion in 2024. It makes pharmaceuticals and medical devices. At the deciding stage, the work is to build the case and scope for a first project. You have said that sizing compute for a first workload is the priority.\n\n## What to focus on\n\nSize the first workload from a few known inputs before you commit to wider capacity. Write down the model size, the expected request volume and the latency the use case needs.\n\n{{N-06}}\n\nCheck the data that feeds the workload as early as the hardware. A well-sized cluster still stalls if the inputs are incomplete or hard to reach.\n\n{{N-05}}\n\nAt this scale, a first workload often grows across units and locations. Plan the sizing so it can extend without starting over.\n\n{{N-22}}\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning, first. It turns your three sizing inputs into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to fix the scope, data access and success metrics for that first workload.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "219 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9948,
+      "costUsd": 0.026551500000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nJohnson & Johnson is a pharmaceutical industry company based in the United States, founded in 1886, with 138,200 employees and revenue of US$88.8 billion in 2024. It makes pharmaceuticals and medical devices. At the deciding stage, the work is to build the case and scope for a first project. You have said that sizing compute for a first workload is the priority.\n\n## What to focus on\n\nSize the first workload from a few known inputs before you commit to wider capacity. Write down the model size, the expected request volume and the latency the use case needs.\n\nNorthwind's capacity planner sizes GPU needs from 3 inputs: model size, request volume and latency target [N-06].\n\nCheck the data that feeds the workload as early as the hardware. A well-sized cluster still stalls if the inputs are incomplete or hard to reach.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nAt this scale, a first workload often grows across units and locations. Plan the sizing so it can extend without starting over.\n\nMeridian Motors runs AI workloads across 3 Northwind regions [N-22].\n\n## Where to start in the guide\n\nRead Chapter 3, Compute capacity planning, first. It turns your three sizing inputs into a capacity estimate. Then read Chapter 6, Pilot scoping checklist, to fix the scope, data access and success metrics for that first workload.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "219 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9948,
+  "totalCostUsd": 0.026551500000000002,
+  "finishedAt": "2026-12-12T14:56:50.223Z"
+}

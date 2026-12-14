@@ -1,0 +1,108 @@
+{
+  "caseId": "qt-group",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with your data: where it comes from, who can access it, and how good it is. Settle ownership of each source before any model work begins.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with your data: where it comes from, who can access it, and how good it is. Settle ownership of each source before any model work begins.\n\n{{N-05}}\n\n{{N-16}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "108 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6660,
+      "costUsd": 0.0113596
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQt Group is a Finnish software company founded in 1994, with 878 employees (2025) and revenue of €209 million (2024). You are exploring what AI readiness involves, and you want to get your data ready for AI.\n\n## What to focus on\nStart with your data: where it comes from, who can access it, and how good it is. Settle ownership of each source before any model work begins.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nLarkspur Freight used Northwind's readiness review to clean shipment data before building a routing model [N-16].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "108 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6660,
+  "totalCostUsd": 0.0113596,
+  "finishedAt": "2026-12-12T14:55:48.807Z"
+}

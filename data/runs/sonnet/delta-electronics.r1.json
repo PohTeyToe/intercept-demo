@@ -1,0 +1,108 @@
+{
+  "caseId": "delta-electronics",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nDelta Electronics is a Taiwanese electronics manufacturing company, founded in 1971. You are evaluating approaches for an AI project, and your priority is governance and risk for AI use cases. Employee count and revenue are not on file, so this snapshot stays general on scale.\n\n## What to focus on\nStart by listing each intended AI use case and who owns its risk. Then decide what evidence each one needs before it moves forward: data sources, access rules and review steps.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nData quality often shapes governance, so check it alongside your risk rules.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nDelta Electronics is a Taiwanese electronics manufacturing company, founded in 1971. You are evaluating approaches for an AI project, and your priority is governance and risk for AI use cases. Employee count and revenue are not on file, so this snapshot stays general on scale.\n\n## What to focus on\nStart by listing each intended AI use case and who owns its risk. Then decide what evidence each one needs before it moves forward: data sources, access rules and review steps.\n\n{{N-04}}\n\n{{N-05}}\n\nData quality often shapes governance, so check it alongside your risk rules.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "131 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 2: country, founded",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 6696,
+      "costUsd": 0.0130156
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nDelta Electronics is a Taiwanese electronics manufacturing company, founded in 1971. You are evaluating approaches for an AI project, and your priority is governance and risk for AI use cases. Employee count and revenue are not on file, so this snapshot stays general on scale.\n\n## What to focus on\nStart by listing each intended AI use case and who owns its risk. Then decide what evidence each one needs before it moves forward: data sources, access rules and review steps.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nData quality often shapes governance, so check it alongside your risk rules.\n\n## Where to start in the guide\nRead Chapter 2, Governance and risk first, then Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "131 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 2: country, founded",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6696,
+  "totalCostUsd": 0.0130156,
+  "finishedAt": "2026-12-12T14:56:44.984Z"
+}

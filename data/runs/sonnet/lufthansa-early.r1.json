@@ -1,0 +1,108 @@
+{
+  "caseId": "lufthansa-early",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926, with 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is set.\n\n## What to focus on\nHow soon a first project could start depends mainly on readiness, so budget and timing questions are easier to answer once the basics are mapped. For an air transport group of your scale, data quality and compute capacity are the places to look first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, then Chapter 3, Compute capacity planning.",
+      "raw": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926, with 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is set.\n\n## What to focus on\nHow soon a first project could start depends mainly on readiness, so budget and timing questions are easier to answer once the basics are mapped. For an air transport group of your scale, data quality and compute capacity are the places to look first.\n\n{{N-05}}\n\n{{N-23}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, then Chapter 3, Compute capacity planning.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "122 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 9334,
+      "costUsd": 0.0146356
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLufthansa is the flag-carrier and largest airline of Germany, founded in 1926, with 100,290 employees (2024) and revenue of €37.6 billion (2024). You are at the exploring stage, learning what AI readiness involves before any project is set.\n\n## What to focus on\nHow soon a first project could start depends mainly on readiness, so budget and timing questions are easier to answer once the basics are mapped. For an air transport group of your scale, data quality and compute capacity are the places to look first.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations, then Chapter 3, Compute capacity planning.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "122 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9334,
+  "totalCostUsd": 0.0146356,
+  "finishedAt": "2026-12-12T14:56:42.124Z"
+}

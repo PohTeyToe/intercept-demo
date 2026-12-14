@@ -1,0 +1,108 @@
+{
+  "caseId": "thomson-reuters",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. With 24,000 employees (2020), it is in the 10,000 to 99,999 employee band. You are exploring what AI readiness involves, and your main goal is training internal teams.\n\n## What to focus on\nTraining a workforce of this size raises two questions: who needs which skills, and how teams should be organised around AI work. Both depend on the quality of the data those teams will use.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nStart by deciding which groups need training first, and check that the data they will work with is ready.\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 1, Data foundations.",
+      "raw": "## Where you stand\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. With 24,000 employees (2020), it is in the 10,000 to 99,999 employee band. You are exploring what AI readiness involves, and your main goal is training internal teams.\n\n## What to focus on\nTraining a workforce of this size raises two questions: who needs which skills, and how teams should be organised around AI work. Both depend on the quality of the data those teams will use.\n\n{{N-09}}\n\n{{N-05}}\n\nStart by deciding which groups need training first, and check that the data they will work with is ready.\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 1, Data foundations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "137 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7030,
+      "costUsd": 0.0128226
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nThomson Reuters is a Canadian multinational information conglomerate in the media industry, founded in 2008. With 24,000 employees (2020), it is in the 10,000 to 99,999 employee band. You are exploring what AI readiness involves, and your main goal is training internal teams.\n\n## What to focus on\nTraining a workforce of this size raises two questions: who needs which skills, and how teams should be organised around AI work. Both depend on the quality of the data those teams will use.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nStart by deciding which groups need training first, and check that the data they will work with is ready.\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 1, Data foundations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "137 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7030,
+  "totalCostUsd": 0.0128226,
+  "finishedAt": "2026-12-12T14:56:10.692Z"
+}

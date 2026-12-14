@@ -1,0 +1,108 @@
+{
+  "caseId": "flsmidth",
+  "model": "claude-opus-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\n\nFLSmidth is an industrial manufacturing company in Denmark, founded in 1882, with 7,739 employees and revenue of DKK 20.2 billion (2024). You are at the exploring stage: learning what AI readiness involves, with no project chosen yet. Your stated goal is getting data ready for AI, which is a sound place to begin.\n\n## What to focus on\n\nBefore picking a use case, it helps to know where your data lives, who can reach it, and how much you can trust it. Many organisations find that this, not hardware, is what holds them back.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOnce you have a clearer view of your data, questions about governance, skills and compute become easier to answer, because you will know what you are working with.\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations first. It sets out how to take stock of your data and judge whether it is ready for AI work. Then read Chapter 2, Governance and risk, so that the rules for access and use are settled before any data is put to work.",
+      "raw": "## Where you stand\n\nFLSmidth is an industrial manufacturing company in Denmark, founded in 1882, with 7,739 employees and revenue of DKK 20.2 billion (2024). You are at the exploring stage: learning what AI readiness involves, with no project chosen yet. Your stated goal is getting data ready for AI, which is a sound place to begin.\n\n## What to focus on\n\nBefore picking a use case, it helps to know where your data lives, who can reach it, and how much you can trust it. Many organisations find that this, not hardware, is what holds them back.\n\n{{N-05}}\n\n{{N-02}}\n\nOnce you have a clearer view of your data, questions about governance, skills and compute become easier to answer, because you will know what you are working with.\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations first. It sets out how to take stock of your data and judge whether it is ready for AI work. Then read Chapter 2, Governance and risk, so that the rules for access and use are settled before any data is put to work.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "195 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 11358,
+      "costUsd": 0.028637100000000002
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\n\nFLSmidth is an industrial manufacturing company in Denmark, founded in 1882, with 7,739 employees and revenue of DKK 20.2 billion (2024). You are at the exploring stage: learning what AI readiness involves, with no project chosen yet. Your stated goal is getting data ready for AI, which is a sound place to begin.\n\n## What to focus on\n\nBefore picking a use case, it helps to know where your data lives, who can reach it, and how much you can trust it. Many organisations find that this, not hardware, is what holds them back.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nOnce you have a clearer view of your data, questions about governance, skills and compute become easier to answer, because you will know what you are working with.\n\n## Where to start in the guide\n\nRead Chapter 1, Data foundations first. It sets out how to take stock of your data and judge whether it is ready for AI work. Then read Chapter 2, Governance and risk, so that the rules for access and use are settled before any data is put to work.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "195 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 11358,
+  "totalCostUsd": 0.028637100000000002,
+  "finishedAt": "2026-12-12T14:56:20.218Z"
+}

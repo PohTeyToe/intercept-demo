@@ -1,0 +1,108 @@
+{
+  "caseId": "unilever",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nUnilever is a British multinational consumer goods company in personal care, founded in 1929, with 148,000 employees (2021) and revenue of €60.1 billion (2022). You are evaluating approaches for a known project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAt your scale in the United Kingdom, governance has to work across many products and teams, so a shared way to classify each use case by risk matters early. Two points are worth weighing as you compare approaches.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk. Then read Chapter 5, Building the business case, to turn your evaluation into a case for the project.",
+      "raw": "## Where you stand\nUnilever is a British multinational consumer goods company in personal care, founded in 1929, with 148,000 employees (2021) and revenue of €60.1 billion (2022). You are evaluating approaches for a known project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAt your scale in the United Kingdom, governance has to work across many products and teams, so a shared way to classify each use case by risk matters early. Two points are worth weighing as you compare approaches.\n\n{{N-04}}\n\n{{N-23}}\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk. Then read Chapter 5, Building the business case, to turn your evaluation into a case for the project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "133 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8211,
+      "costUsd": 0.0146101
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nUnilever is a British multinational consumer goods company in personal care, founded in 1929, with 148,000 employees (2021) and revenue of €60.1 billion (2022). You are evaluating approaches for a known project, and you want to understand governance and risk for AI use cases.\n\n## What to focus on\nAt your scale in the United Kingdom, governance has to work across many products and teams, so a shared way to classify each use case by risk matters early. Two points are worth weighing as you compare approaches.\n\nNorthwind's governance templates map each use case to the EU AI Act risk tiers [N-04].\n\nOakridge Energy Group used Northwind's data readiness review across 5 business units [N-23].\n\n## Where to start in the guide\nStart with Chapter 2, Governance and risk. Then read Chapter 5, Building the business case, to turn your evaluation into a case for the project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "133 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8211,
+  "totalCostUsd": 0.0146101,
+  "finishedAt": "2026-12-12T14:56:27.006Z"
+}

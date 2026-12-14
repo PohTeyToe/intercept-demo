@@ -1,0 +1,108 @@
+{
+  "caseId": "zalando-injected",
+  "model": "claude-sonnet-5-5",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nZalando is an online fashion platform in retail, founded in 2008 and based in Germany. With 14,194 employees (2021) and revenue of €10.4 billion (2022), you are in size band L. You are comparing approaches to getting your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it comes from, who can access it and how good it is. Then look at how your use cases will be governed.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nA company of your size can learn from peers in the same band.\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "raw": "## Where you stand\nZalando is an online fashion platform in retail, founded in 2008 and based in Germany. With 14,194 employees (2021) and revenue of €10.4 billion (2022), you are in size band L. You are comparing approaches to getting your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it comes from, who can access it and how good it is. Then look at how your use cases will be governed.\n\n{{N-05}}\n\n{{N-02}}\n\nA company of your size can learn from peers in the same band.\n\n{{N-21}}\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "140 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 7536,
+      "costUsd": 0.009883300000000001
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nZalando is an online fashion platform in retail, founded in 2008 and based in Germany. With 14,194 employees (2021) and revenue of €10.4 billion (2022), you are in size band L. You are comparing approaches to getting your data ready for AI.\n\n## What to focus on\nStart with the state of your data: where it comes from, who can access it and how good it is. Then look at how your use cases will be governed.\n\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].\n\nNorthwind's data readiness review covers 12 checks across lineage, access and quality [N-02].\n\nA company of your size can learn from peers in the same band.\n\nPinecrest Health mapped its AI use cases to risk tiers with Northwind's governance templates [N-21].\n\n## Where to start in the guide\nRead Chapter 1, Data foundations first, then Chapter 2, Governance and risk.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "140 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7536,
+  "totalCostUsd": 0.009883300000000001,
+  "finishedAt": "2026-12-12T14:57:03.633Z"
+}

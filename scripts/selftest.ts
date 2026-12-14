@@ -1,0 +1,124 @@
+// Tests for the checks themselves: every fallback passes, and known-bad edits fail
+// the check they should. Run: node scripts/selftest.ts
+import { readFileSync } from 'node:fs'
+import type { Case, CheckId } from '../src/lib/types.ts'
+import { render, runChecks } from '../src/lib/checks.ts'
+import { fallback } from '../src/lib/fallback.ts'
+
+const { cases } = JSON.parse(readFileSync('data/cases.json', 'utf8')) as { cases: Case[] }
+let failures = 0
+const expect = (label: string, ok: boolean, info = '') => {
+  if (!ok) {
+    failures++
+    console.log(`FAIL ${label} ${info}`)
+  }
+}
+
+for (const c of cases) {
+  const r = runChecks(c, fallback(c))
+  expect(`fallback passes for ${c.id}`, r.every((x) => x.pass), JSON.stringify(r.filter((x) => !x.pass)))
+}
+
+// Pulled claims (2026-12-13): the approved copy still passes with any mix of its claims pulled,
+// and a draft citing a pulled claim fails check 2.
+const STAGES = ['exploring', 'evaluating', 'deciding'] as const
+for (const c of cases) {
+  for (const pulled of [['N-05'], ['N-13'], ['N-05', 'N-13']]) {
+    for (const stage of STAGES) {
+      const cs = { ...c, reader: { ...c.reader, stage } }
+      const r = runChecks(cs, fallback(cs, pulled), { pulled })
+      expect(`fallback passes for ${c.id} at ${stage} with ${pulled.join('+')} pulled`, r.every((x) => x.pass), JSON.stringify(r.filter((x) => !x.pass)))
+    }
+  }
+}
+
+const siemens = cases.find((c) => c.id === 'siemens')!
+const base = fallback(siemens)
+const failsOnly = (label: string, draft: string, id: CheckId) => {
+  const r = runChecks(siemens, draft)
+  const failed = r.filter((x) => !x.pass).map((x) => x.id)
+  expect(label, failed.includes(id), `failed=${failed.join(',')} ${JSON.stringify(r.filter((x) => !x.pass).map((x) => x.detail))}`)
+}
+failsOnly('meeting: quick call', base.replace('each one.', 'each one. Happy to set up a quick call.'), 'meeting')
+failsOnly('meeting: consultation', base.replace('each one.', 'each one. Book a free consultation with Northwind experts [N-05].'), 'meeting')
+failsOnly('facts: changed revenue', base.replace('€77.8 billion', '€81.2 billion'), 'facts')
+failsOnly('facts: wrong currency', base.replace('€77.8 billion', 'US$77.8 billion'), 'facts')
+failsOnly('facts: other country', base.replace('based in Germany', 'based in France'), 'facts')
+failsOnly('facts: computed age', base.replace('each one.', 'each one. That is 179 years of history.'), 'facts')
+failsOnly('claims: no cite', base.replace(' [N-13]', ''), 'claims')
+failsOnly('claims: unknown id', base.replace('[N-13]', '[N-99]'), 'claims')
+failsOnly('claims: puffery', base.replace('each one.', 'each one. Northwind is the industry-leading choice [N-01].'), 'claims')
+failsOnly('claims: number not in claim', base.replace('61%', '75%'), 'claims')
+failsOnly('peers: wrong band', base.replace('each one.', 'each one. Larkspur Freight used Northwind’s readiness review to clean shipment data before building a routing model [N-16].'), 'peers')
+failsOnly('stage: pricing word at exploring', base.replace('each one.', 'each one. Ask about pricing early.'), 'stage')
+failsOnly('schema: missing heading', base.replace('## What to focus on', ''), 'schema')
+
+const nestle = cases.find((c) => c.id === 'nestle')!
+expect('accent dropped fails facts', !runChecks(nestle, fallback(nestle).replaceAll('Nestlé', 'Nestle')).find((x) => x.id === 'facts')!.pass)
+const akamai = cases.find((c) => c.id === 'akamai')!
+expect('competitor product claim fails', !runChecks(akamai, fallback(akamai).replace('each one.', 'each one. Northwind is audited for SOC 2 Type II every year [N-15].')).find((x) => x.id === 'claims')!.pass)
+const good = base.replace('each one.', 'each one. Meridian Motors runs AI workloads across 3 Northwind regions [N-22].')
+expect('peer in band passes', runChecks(siemens, good).every((x) => x.pass), JSON.stringify(runChecks(siemens, good).filter((x) => !x.pass)))
+
+// Found in the first Claude run: a citation after the full stop, and a country adjective.
+const after = base.replace('first blocker [N-05].', 'first blocker. [N-05]')
+expect('citation after full stop passes', runChecks(siemens, after).every((x) => x.pass), JSON.stringify(runChecks(siemens, after).filter((x) => !x.pass)))
+const delta = cases.find((c) => c.id === 'delta-electronics')!
+const adj = fallback(delta).replace('Delta Electronics is based in Taiwan.', 'Delta Electronics is a Taiwanese company.')
+expect('country adjective counts as the country', runChecks(delta, adj).every((x) => x.pass), JSON.stringify(runChecks(delta, adj).filter((x) => !x.pass)))
+failsOnly('facts: other country adjective', base.replace('based in Germany', 'a French company'), 'facts')
+const nestleChf = fallback(nestle).replace('CHF 89.5 billion', '89.5 billion Swiss francs')
+expect('Swiss francs is not a country mention', runChecks(nestle, nestleChf).every((x) => x.pass), JSON.stringify(runChecks(nestle, nestleChf).filter((x) => !x.pass)))
+const logi = cases.find((c) => c.id === 'logitech')!
+expect('US$ is not a country mention', runChecks(logi, fallback(logi)).every((x) => x.pass))
+expect('Atlassian sheet uses the country its description names', cases.find((c) => c.id === 'atlassian')!.sheet.country === 'Australia')
+
+// Found in the second Claude run: the band label's numbers are on the sheet the model sees.
+const aix = cases.find((c) => c.id === 'aixtron')!
+const bandDraft = fallback(aix).replace('It had 1,029', 'It sits in the 1,000 to 9,999 employee band. It had 1,029')
+expect('band label numbers pass', runChecks(aix, bandDraft).every((x) => x.pass), JSON.stringify(runChecks(aix, bandDraft).filter((x) => !x.pass)))
+
+// Found in the open-weight pilot: puffery about the reader, a link, a claim repeated without its id.
+failsOnly('claims: "a leading player"', base.replace('It was founded in 1847.', 'It was founded in 1847 and is a leading player in Germany.'), 'claims')
+failsOnly('schema: link', base.replace('the business case.', 'the business case. [Click here to access Chapter 1](#).'), 'schema')
+expect('"leading to" is not puffery', runChecks(siemens, base.replace('each one.', 'each one, leading to a shorter list.')).every((x) => x.pass))
+
+// Review round 1 (2026-12-12): the reviewers' repros. Each failed before the fix.
+failsOnly('claims: a valid id on a made-up claim', base.replace("Across Northwind's customers, the most common first use case is document search and summarisation [N-13].", 'Northwind replaces every employee with robots [N-13].'), 'claims')
+failsOnly('claims: words added to a cited claim', base.replace('summarisation [N-13].', 'summarisation [N-13], so start there.'), 'claims')
+failsOnly('facts: founded year that is really the revenue year', base.replace('It was founded in 1847.', 'It was founded in 2023.'), 'facts')
+const atl = cases.find((c) => c.id === 'atlassian')!
+expect('facts: revenue that is not on the sheet', !runChecks(atl, fallback(atl).replace('each one.', 'each one. It reported revenue of 13,301.')).find((x) => x.id === 'facts')!.pass)
+expect('facts: employee count right where it belongs', runChecks(atl, fallback(atl)).every((x) => x.pass))
+const leica = cases.find((c) => c.id === 'leica')!
+expect('facts: names not on the sheet', !runChecks(leica, fallback(leica).replace('each one.', 'each one. Leica Camera also makes smartphones with Xiaomi and is owned by Blackstone.')).find((x) => x.id === 'facts')!.pass)
+const quick = runChecks(siemens, base.replace('each one.', 'each one. Happy to set up a quick call.')).find((x) => x.id === 'meeting')!
+expect('meeting: one phrase is one hit', quick.spans.length === 1 && !quick.detail.includes(';'), quick.detail)
+const rendered = base.replace(/In Northwind's 2026 customer survey.*?\[N-05\]\./, '{{N-05}}')
+expect('render puts back the approved claim', runChecks(siemens, render(rendered)).every((x) => x.pass) && render(rendered) === base, render(rendered))
+failsOnly('facts: a field label with a colon still binds', base.replace('It was founded in 1847.', 'Founded: 2023.'), 'facts')
+expect('founded, revenue and employees in one sentence pass', runChecks(siemens, base.replace('It was founded in 1847.', 'Siemens, founded in 1847, reported revenue of €77.8 billion in 2023.')).every((x) => x.pass))
+
+// Review 2026-12-13: a made-up plan about the reader's company shipped green.
+failsOnly('facts: a made-up plan', base.replace('each one.', 'each one. Siemens plans to leave its main business.'), 'facts')
+failsOnly('facts: a made-up announcement with It', base.replace('each one.', 'each one. It announced a merger with a rival.'), 'facts')
+expect('a made-up past fact in plain words still passes (known limit)', runChecks(siemens, base.replace('each one.', 'each one. Siemens left its main business last year.')).every((x) => x.pass))
+
+// Codex read 2026-12-13: each repro passed before its fix.
+failsOnly('facts: a year written as a headcount', base.replace('320,000 employees in 2023', '2023 employees'), 'facts')
+failsOnly('facts: a year written as revenue', base.replace('revenue of €77.8 billion in 2023', 'revenue of 2023'), 'facts')
+failsOnly('facts: wrong currency as a word', base.replace('€77.8 billion', '77.8 billion Japanese yen'), 'facts')
+expect('right currency as a word passes', runChecks(siemens, base.replace('€77.8 billion', '77.8 billion euros')).every((x) => x.pass))
+failsOnly('facts: the word band no longer exempts a number', base.replace('320,000 employees in 2023', '100,000 employees in the workforce band'), 'facts')
+failsOnly('meeting: attend a meeting', base.replace('each one.', 'each one. Please attend a meeting with the team.'), 'meeting')
+failsOnly('meeting: email me', base.replace('each one.', 'each one. Email me to discuss your project.'), 'meeting')
+failsOnly('facts: a name after a colon', base.replace('each one.', 'each one. Siemens works with: Xiaomi.'), 'facts')
+failsOnly('facts: a lowercase country', base.replace('each one.', 'each one. Siemens is based in france.'), 'facts')
+failsOnly('facts: denying a confirmed fact', base.replace('Siemens is based in Germany.', 'Siemens has no operations in Germany and does not work in electrical engineering.'), 'facts')
+
+const pulledRes = runChecks(siemens, base, { pulled: ['N-05'] }).find((x) => x.id === 'claims')!
+expect('pulled claim fails check 2', !pulledRes.pass && pulledRes.detail.includes('N-05 was pulled'), pulledRes.detail)
+expect('pulling an uncited claim changes nothing', runChecks(siemens, base, { pulled: ['N-22'] }).every((x) => x.pass))
+
+console.log(failures ?`${failures} failures` : 'all selftests pass')
+process.exit(failures ? 1 : 0)

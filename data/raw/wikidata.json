@@ -1,0 +1,4298 @@
+{
+  "source": "Wikidata (CC0), https://www.wikidata.org",
+  "fetchedAt": "2026-12-12T13:19:25.038Z",
+  "rows": [
+    {
+      "query": "x",
+      "qid": "Q946607",
+      "label": "Qt Group Plc",
+      "description": "Finnish software company",
+      "revenue": [
+        {
+          "amount": 209100000,
+          "unit": "euro",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 180743000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 155318000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 878,
+          "unit": "1",
+          "year": 2025,
+          "rank": "normal"
+        },
+        {
+          "amount": 775,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 688,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1994,
+      "country": [
+        "Finland"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Espoo"
+      ],
+      "industry": [
+        "software industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q265286",
+      "label": "Trivago",
+      "description": "German accommodation metasearch platform",
+      "revenue": [
+        {
+          "amount": 535004000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 361465000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 709,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2005,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Düsseldorf"
+      ],
+      "industry": [
+        "e-commerce",
+        "tourism"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q1413997",
+      "label": "Quantum Corporation",
+      "description": "American company",
+      "revenue": [
+        {
+          "amount": 402680000,
+          "unit": "United States dollar",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 800,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1980,
+      "country": [
+        "United States"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "San Jose"
+      ],
+      "industry": [
+        "computer storage media",
+        "data storage medium"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q2058186",
+      "label": "Patrizia Immobilien",
+      "description": "investment manager in the real estate market across Europe",
+      "revenue": [
+        {
+          "amount": 292430000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 346290000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 318160000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 301690000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 398700000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 350630000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 249570000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 817880000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 384860000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 291820000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 217400000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 229240000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 269010000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 339590000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 159300000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 171600000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 861900000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 285100000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 138100000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 987,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 1008,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 901,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 853,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 803,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 856,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 608,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 748,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 731,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 742,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 647,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 529,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 455,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 364,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 349,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 381,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 287,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 247,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 228,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 800,
+          "unit": "1",
+          "rank": "normal"
+        }
+      ],
+      "inception": 1984,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Augsburg"
+      ],
+      "industry": [
+        "real estate industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q1300555",
+      "label": "Harboes Bryggeri",
+      "description": "Danish brewery",
+      "revenue": [
+        {
+          "amount": 1823000000,
+          "unit": "Danish krone",
+          "year": 2025,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 504,
+          "unit": "Q1543700",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1883,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Skælskør"
+      ],
+      "industry": [
+        "beverage industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q21117293",
+      "label": "Infomaniak SA",
+      "description": "Swiss cloud services and web hosting company",
+      "revenue": [
+        {
+          "amount": 55900000,
+          "unit": "Swiss franc",
+          "year": 2025,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 337,
+          "unit": "1",
+          "year": 2026,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1994,
+      "country": [
+        "Switzerland"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Geneva"
+      ],
+      "industry": [
+        "web hosting service",
+        "cloud computing"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q5373589",
+      "label": "Emmis Communications",
+      "description": "American media conglomerate",
+      "revenue": [
+        {
+          "amount": 114131000,
+          "unit": "United States dollar",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 350,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1980,
+      "country": [
+        "United States"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Indianapolis"
+      ],
+      "industry": [
+        "broadcasting"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q411528",
+      "label": "Aixtron SE",
+      "description": "German-based technology company",
+      "revenue": [
+        {
+          "amount": 629880000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 463170000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 428950000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 269250000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 259630000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 268810000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 230380000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 196480000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 197760000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 193800000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 182860000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 227830000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 610960000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 783780000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 302900000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 274400000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 214800000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 171700000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 139400000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 140000000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 91300000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 150700000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 240100000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 157900000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 84700000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 1029,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 802,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 709,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 702,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 662,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 608,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 676,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 721,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 757,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 789,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 776,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 964,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 978,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 784,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 687,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 619,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 609,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 566,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 570,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 443,
+          "unit": "1",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 385,
+          "unit": "1",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 495,
+          "unit": "1",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 517,
+          "unit": "1",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 380,
+          "unit": "1",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 202,
+          "unit": "1",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1983,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Herzogenrath"
+      ],
+      "industry": [
+        "semiconductor industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q161833",
+      "label": "Leica Camera",
+      "description": "German optics company",
+      "revenue": [
+        {
+          "amount": 596000000,
+          "unit": "euro",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 400000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 2300,
+          "unit": "1",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 1800,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 1800,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1869,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Wetzlar"
+      ],
+      "industry": [
+        "photo industry",
+        "Precision engineering and optical industry",
+        "mobile phone industry",
+        "software development",
+        "mobile app developer"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q223127",
+      "label": "Logitech",
+      "description": "Swiss global provider of peripherals",
+      "revenue": [
+        {
+          "amount": 4554900000,
+          "unit": "United States dollar",
+          "year": 2025,
+          "rank": "normal"
+        },
+        {
+          "amount": 4298467000,
+          "unit": "United States dollar",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 7300,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1981,
+      "country": [
+        "Switzerland",
+        "United States"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Lausanne",
+        "Newark"
+      ],
+      "industry": [
+        "computer hardware industry",
+        "software industry",
+        "consumer electronics industry",
+        "electronics industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q1520122",
+      "label": "Getty Images",
+      "description": "American visual media company",
+      "revenue": [
+        {
+          "amount": 981290000,
+          "unit": "United States dollar",
+          "year": 2025,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 1700,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 1600,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1995,
+      "country": [
+        "United States"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Seattle",
+        "Seattle"
+      ],
+      "industry": [
+        "publishing"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q317513",
+      "label": "HHLA",
+      "description": "German logistics and transportations company",
+      "revenue": [
+        {
+          "amount": 1446770000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 1578350000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 1465420000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 1299830000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 1382620000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 1291140000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 1251810000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 1177700000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 1177670000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 1414800000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 1141820000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 1199600000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 1155240000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 1128540000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 1217270000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 1073120000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 990700000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 1326800000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 1180000000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 1017400000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 832900000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 6789,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 6641,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 6444,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 6312,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 6296,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 5937,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 5581,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 5528,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 5345,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 5194,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 4994,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 4915,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 4797,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 4679,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 4760,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 5001,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 4565,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 4215,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 3869,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1885,
+      "country": [
+        "Germany",
+        "German Reich"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Hamburg"
+      ],
+      "industry": [
+        "logistics",
+        "warehousing and storage (NACE 52.1)",
+        "Service activities incidental to water transportation",
+        "Cargo handling",
+        "freight transport"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q45557",
+      "label": "FLSmidth",
+      "description": "company",
+      "revenue": [
+        {
+          "amount": 20187000000,
+          "unit": "Danish krone",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 7739,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1882,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Valby",
+        "Denmark"
+      ],
+      "industry": [
+        "industrial manufacturing",
+        "mechanical engineering"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q694872",
+      "label": "TORM",
+      "description": "company",
+      "revenue": [
+        {
+          "amount": 1559000000,
+          "unit": "United States dollar",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 4000,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1889,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "London"
+      ],
+      "industry": [
+        "shipping line"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q1241260",
+      "label": "Ørsted",
+      "description": "integrated energy company based in Fredericia, Denmark",
+      "revenue": [
+        {
+          "amount": 132277000000,
+          "unit": "Danish krone",
+          "year": 2022,
+          "rank": "preferred"
+        },
+        {
+          "amount": 67842000000,
+          "unit": "Danish krone",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 61201000000,
+          "unit": "Danish krone",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 65444000000,
+          "unit": "Danish krone",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 61280000000,
+          "unit": "Danish krone",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 68555000000,
+          "unit": "Danish krone",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 61004000000,
+          "unit": "Danish krone",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 8000,
+          "unit": "1",
+          "year": 2022,
+          "rank": "preferred"
+        },
+        {
+          "amount": 6526,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 5894,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2006,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Fredericia"
+      ],
+      "industry": [
+        "energy industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q1141267",
+      "label": "Thomson Reuters",
+      "description": "Canadian multinational information conglomerate (2008-)",
+      "revenue": [
+        {
+          "amount": 5984000000,
+          "unit": "United States dollar",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 11166000000,
+          "unit": "United States dollar",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 12607000000,
+          "unit": "United States dollar",
+          "year": 2014,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 24000,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2008,
+      "country": [
+        "Canada"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Toronto"
+      ],
+      "industry": [
+        "media industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q3895",
+      "label": "Adidas AG",
+      "description": "German multinational corporation",
+      "revenue": [
+        {
+          "amount": 21427000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 22511000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 21234000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 19844000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 23640000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 21915000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 21218000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 19291000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 16915000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 14534000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 14492000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 14883000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 13344000000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 11990000000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 10381000000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 10799000000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 10299000000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 10084000000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 6635600000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 6478100000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 6266800000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 6523400000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 6112300000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 5834800000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 5353900000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 59030,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 59258,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 62329,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 61891,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 61322,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 56438,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 56577,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 57876,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 54921,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 53125,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 48518,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 46623,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 46522,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 41287,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 39596,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 38982,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 31344,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 26376,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 15935,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 17023,
+          "unit": "1",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 15686,
+          "unit": "1",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 14716,
+          "unit": "1",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 13941,
+          "unit": "1",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 13362,
+          "unit": "1",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 12829,
+          "unit": "1",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1924,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Herzogenaurach"
+      ],
+      "industry": [
+        "textile industry",
+        "sports industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q18224",
+      "label": "Maersk",
+      "description": "Global logistics company",
+      "revenue": [
+        {
+          "amount": 81529000000,
+          "unit": "United States dollar",
+          "year": 2022,
+          "rank": "preferred"
+        },
+        {
+          "amount": 61787000000,
+          "unit": "United States dollar",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 39740000000,
+          "unit": "United States dollar",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 38890000000,
+          "unit": "United States dollar",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 39019000000,
+          "unit": "United States dollar",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 30945000000,
+          "unit": "United States dollar",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 35464000000,
+          "unit": "United States dollar",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 40308000000,
+          "unit": "United States dollar",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 47569000000,
+          "unit": "United States dollar",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 47386000000,
+          "unit": "United States dollar",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 49491000000,
+          "unit": "United States dollar",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 80220,
+          "unit": "1",
+          "year": 2018,
+          "rank": "preferred"
+        },
+        {
+          "amount": 75813,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 88000,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1904,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Copenhagen"
+      ],
+      "industry": [
+        "water transport"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q868259",
+      "label": "Vestas",
+      "description": "manufacturer of wind turbines",
+      "revenue": [
+        {
+          "amount": 14486000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 29000,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1945,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Aarhus"
+      ],
+      "industry": [
+        "wind power industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q311394",
+      "label": "Infineon Technologies",
+      "description": "German high-tech company",
+      "revenue": [
+        {
+          "amount": 11060000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 8567000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 50280,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 46700,
+          "unit": "1",
+          "year": 2020,
+          "rank": "preferred"
+        },
+        {
+          "amount": 36299,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1999,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Neubiberg"
+      ],
+      "industry": [
+        "semiconductor industry",
+        "electrical industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q297879",
+      "label": "ASML Holding",
+      "description": "Dutch company and supplier of photolithography systems",
+      "revenue": [
+        {
+          "amount": 32667300000,
+          "unit": "euro",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 28262900000,
+          "unit": "euro",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 27558500000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 21173400000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 18610000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 13978500000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 11820000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 43520,
+          "unit": "1",
+          "year": 2026,
+          "rank": "preferred"
+        },
+        {
+          "amount": 44027,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 42146,
+          "unit": "1",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 39086,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 26614,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 23219,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1984,
+      "country": [
+        "Netherlands"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Veldhoven"
+      ],
+      "industry": [
+        "semiconductor industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q170416",
+      "label": "Koninklijke Philips NV",
+      "description": "Dutch multinational conglomerate corporation",
+      "revenue": [
+        {
+          "amount": 17156000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 18121000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 81592,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 77400,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1891,
+      "country": [
+        "Netherlands"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Amsterdam",
+        "Eindhoven"
+      ],
+      "industry": [
+        "electronics industry",
+        "electrical industry",
+        "consumer electronics industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q81230",
+      "label": "Siemens",
+      "description": "German multinational conglomerate company",
+      "revenue": [
+        {
+          "amount": 77769000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 71977000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 62265000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 57139000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 86849000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 83044000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 83049000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 79644000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 75636000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 71920000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 75882000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 78296000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 73515000000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 75978000000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 76651000000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 77327000000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 72448000000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 87325000000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 75445000000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 75167000000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 74233000000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 84016000000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 87000000000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 77484000000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 68582000000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 320000,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 311000,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 303000,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 293000,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 385000,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 372000,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 379000,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 351000,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 348000,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 345000,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 357000,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 344400,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 362400,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 370000,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 366700,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 350500,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 402700,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 405000,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 427000,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 398000,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 475000,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 461000,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 430000,
+          "unit": "1",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 417000,
+          "unit": "1",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 426000,
+          "unit": "1",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 477100,
+          "unit": "1",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 430200,
+          "unit": "1",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 437000,
+          "unit": "1",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1847,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Munich"
+      ],
+      "industry": [
+        "electrical engineering",
+        "powertrain technology",
+        "biomedical engineering",
+        "power plant technology",
+        "mechanical engineering",
+        "lighting technique",
+        "medical device",
+        "electrical industry",
+        "electronics industry",
+        "telecommunications industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q338825",
+      "label": "Accenture",
+      "description": "multinational management consulting, technology services and outsourcing company",
+      "revenue": [
+        {
+          "amount": 69672977000,
+          "unit": "United States dollar",
+          "year": 2025,
+          "rank": "normal"
+        },
+        {
+          "amount": 64896464000,
+          "unit": "United States dollar",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 64111745000,
+          "unit": "United States dollar",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 61594305000,
+          "unit": "United States dollar",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 50533389000,
+          "unit": "United States dollar",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 44327039000,
+          "unit": "United States dollar",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 43215013000,
+          "unit": "United States dollar",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 40992534000,
+          "unit": "United States dollar",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 36176841000,
+          "unit": "United States dollar",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 34797661000,
+          "unit": "United States dollar",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 32914424000,
+          "unit": "United States dollar",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 31874678000,
+          "unit": "United States dollar",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 30394285000,
+          "unit": "United States dollar",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 29777985000,
+          "unit": "United States dollar",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 27352914000,
+          "unit": "United States dollar",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 23094078000,
+          "unit": "United States dollar",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 23170968000,
+          "unit": "United States dollar",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 25313826000,
+          "unit": "United States dollar",
+          "year": 2008,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 779000,
+          "unit": "1",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 742000,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 733000,
+          "unit": "1",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 721000,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2001,
+      "country": [
+        "Ireland"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Dublin",
+        "Bermuda"
+      ],
+      "industry": [
+        "management consulting industry",
+        "information technology",
+        "professional services industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q234021",
+      "label": "Robert Bosch",
+      "description": "German manufacturing company",
+      "revenue": [
+        {
+          "amount": 91000000000,
+          "unit": "euro",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 90300000000,
+          "unit": "euro",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 91596000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 88201000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 78748000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 71494000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 78465000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 78066000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 73129000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 70607000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 48951000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 46068000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 44703000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 51494000000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 47259000000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 38174000000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 45127000000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 46320000000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 43684000000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 41461000000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 38954000000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 36357000000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 34977000000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 34029000000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 31556000000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 27906000000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 413000,
+          "unit": "1",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 429416,
+          "unit": "1",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 421338,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 402614,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 395029,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 400100,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1886,
+      "country": [
+        "Germany",
+        "Netherlands"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Gerlingen",
+        "Stuttgart"
+      ],
+      "industry": [
+        "semiconductor industry",
+        "automotive supplier",
+        "home appliance industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q157062",
+      "label": "Unilever",
+      "description": "British multinational consumer goods company",
+      "revenue": [
+        {
+          "amount": 60073000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 52444000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 148000,
+          "unit": "1",
+          "year": 2021,
+          "rank": "preferred"
+        },
+        {
+          "amount": 155000,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 5000,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 8000,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 304000,
+          "unit": "1",
+          "year": 1990,
+          "rank": "normal"
+        },
+        {
+          "amount": 27400,
+          "unit": "1",
+          "year": 1990,
+          "rank": "normal"
+        },
+        {
+          "amount": 36000,
+          "unit": "1",
+          "year": 1962,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1929,
+      "country": [
+        "United Kingdom",
+        "Kingdom of the Netherlands"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "London",
+        "Rotterdam"
+      ],
+      "industry": [
+        "personal care product",
+        "food industry",
+        "fast-moving consumer goods",
+        "perfumery",
+        "manufacture of grain mill products, starches and starch products",
+        "manufacture of vegetable and animal oils and fats",
+        "manufacture of soap and detergents, cleaning and polishing preparations, perfumes and toilet preparations",
+        "manufacture of bakery and farinaceous products",
+        "dairy industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q333718",
+      "label": "Johnson & Johnson",
+      "description": "U.S. multinational manufacturer of pharmaceuticals and medical devices",
+      "revenue": [
+        {
+          "amount": 88821000000,
+          "unit": "United States dollar",
+          "year": 2024,
+          "rank": "preferred"
+        },
+        {
+          "amount": 85159000000,
+          "unit": "United States dollar",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 94943000000,
+          "unit": "United States dollar",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 93775000000,
+          "unit": "United States dollar",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 82584000000,
+          "unit": "United States dollar",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 82059000000,
+          "unit": "United States dollar",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 81581000000,
+          "unit": "United States dollar",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 76450000000,
+          "unit": "United States dollar",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 71890000000,
+          "unit": "United States dollar",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 70074000000,
+          "unit": "United States dollar",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 74331000000,
+          "unit": "United States dollar",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 71312000000,
+          "unit": "United States dollar",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 67224000000,
+          "unit": "United States dollar",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 65030000000,
+          "unit": "United States dollar",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 61587000000,
+          "unit": "United States dollar",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 61897000000,
+          "unit": "United States dollar",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 63747000000,
+          "unit": "United States dollar",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 61095000000,
+          "unit": "United States dollar",
+          "year": 2007,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 138200,
+          "unit": "1",
+          "year": 2026,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1886,
+      "country": [
+        "United States",
+        "United Kingdom"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "New Brunswick"
+      ],
+      "industry": [
+        "pharmaceutical industry",
+        "medical technology industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q53268",
+      "label": "Toyota",
+      "description": "Japanese multinational automotive manufacturer",
+      "revenue": [
+        {
+          "amount": 410890000000,
+          "unit": "United States dollar",
+          "year": 2024,
+          "rank": "preferred"
+        },
+        {
+          "amount": 28403118000000,
+          "unit": "yen",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 27234521000000,
+          "unit": "yen",
+          "year": 2015,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 359542,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1937,
+      "country": [
+        "Japan"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Toyota"
+      ],
+      "industry": [
+        "automotive industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q9401",
+      "label": "BASF",
+      "description": "German chemical company with worldwide reach",
+      "revenue": [
+        {
+          "amount": 68902000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 87327000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 78598000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 59149000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 59316000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 62675000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 64475000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 57550000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 70449000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 74326000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 73973000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 78729000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 73497000000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 63873000000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 50693000000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 62304000000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 57951300000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 52609700000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 42744900000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 37536600000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 33361200000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 32215500000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 32499600000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 35945700000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 29472700000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 111991,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 111481,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 111047,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 110302,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 117628,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 122404,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 115490,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 113830,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 112435,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 113292,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 112206,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 113262,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 111141,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 109140,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 104779,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 96924,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 95175,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 95247,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 80945,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 81955,
+          "unit": "1",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 87159,
+          "unit": "1",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 89389,
+          "unit": "1",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 94744,
+          "unit": "1",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 105784,
+          "unit": "1",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 104628,
+          "unit": "1",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1865,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Ludwigshafen",
+        "Friedrich-Engelhorn-Hochhaus"
+      ],
+      "industry": [
+        "chemical industry",
+        "plant protection",
+        "extraction of petroleum"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q160229",
+      "label": "Telefónica",
+      "description": "telecommunications company based in Madrid, Spain",
+      "revenue": [
+        {
+          "amount": 40652000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 39993000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 39277000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 48693000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 52008000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 52036000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 54916000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 50377000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 57061000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 62356000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 104124,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 102563,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 107776,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 121853,
+          "unit": "1",
+          "year": 2018,
+          "rank": "preferred"
+        },
+        {
+          "amount": 125371,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 132120,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1924,
+      "country": [
+        "Spain"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Telefónica Building",
+        "Madrid"
+      ],
+      "industry": [
+        "telecommunications industry",
+        "telecommunications"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q757307",
+      "label": "Atlassian",
+      "description": "Australian enterprise software company",
+      "revenue": [],
+      "employees": [
+        {
+          "amount": 13301,
+          "unit": "1",
+          "year": 2026,
+          "rank": "normal"
+        },
+        {
+          "amount": 13241,
+          "unit": "1",
+          "year": 2026,
+          "rank": "preferred"
+        },
+        {
+          "amount": 8179,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 4907,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 2503,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 3061,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 1800,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 1760,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 1100,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 1259,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 533,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 400,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2002,
+      "country": [
+        "United States",
+        "Australia"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "341 George Street, Sydney",
+        "Sydney"
+      ],
+      "industry": [
+        "software industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q136570",
+      "label": "Zalando",
+      "description": "multinational e-commerce company specializing in shoes and fashion",
+      "revenue": [
+        {
+          "amount": 10400000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 7980000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 14194,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        }
+      ],
+      "inception": 2008,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Berlin"
+      ],
+      "industry": [
+        "retail",
+        "clothing industry"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q12317536",
+      "label": "Hvidbjerg Bank",
+      "description": "Danish bank",
+      "revenue": [
+        {
+          "amount": 127000000,
+          "unit": "Danish krone",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 67,
+          "unit": "1",
+          "year": 2024,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1912,
+      "country": [
+        "Denmark"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Hvidbjerg"
+      ],
+      "industry": [
+        "financial services"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q415598",
+      "label": "Akamai Technologies",
+      "description": "American content delivery network, cybersecurity, and cloud service company",
+      "revenue": [
+        {
+          "amount": 3198149000,
+          "unit": "United States dollar",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 859770000,
+          "unit": "United States dollar",
+          "year": 2009,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 8368,
+          "unit": "1",
+          "year": 2020,
+          "rank": "preferred"
+        },
+        {
+          "amount": 2654,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1998,
+      "country": [
+        "United States"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Cambridge",
+        "Massachusetts"
+      ],
+      "industry": [
+        "Internet industry",
+        "web hosting service"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q9325",
+      "label": "Lufthansa",
+      "description": "Flag-carrier and largest airline of Germany",
+      "revenue": [
+        {
+          "amount": 37581000000,
+          "unit": "euro",
+          "year": 2024,
+          "rank": "preferred"
+        },
+        {
+          "amount": 35442000000,
+          "unit": "euro",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 30895000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 32770000000,
+          "unit": "euro",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 16811000000,
+          "unit": "euro",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 13589000000,
+          "unit": "euro",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 16119000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 36424000000,
+          "unit": "euro",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 35844000000,
+          "unit": "euro",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 35579000000,
+          "unit": "euro",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 31660000000,
+          "unit": "euro",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 32056000000,
+          "unit": "euro",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 30011000000,
+          "unit": "euro",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 30028000000,
+          "unit": "euro",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 30135000000,
+          "unit": "euro",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 28734000000,
+          "unit": "euro",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 27324000000,
+          "unit": "euro",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 22283000000,
+          "unit": "euro",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 24870000000,
+          "unit": "euro",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 22420000000,
+          "unit": "euro",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 19849000000,
+          "unit": "euro",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 18065000000,
+          "unit": "euro",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 16965000000,
+          "unit": "euro",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 15957000000,
+          "unit": "euro",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 16971400000,
+          "unit": "euro",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 16690000000,
+          "unit": "euro",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 15200400000,
+          "unit": "euro",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 12794700000,
+          "unit": "euro",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 100290,
+          "unit": "1",
+          "year": 2024,
+          "rank": "preferred"
+        },
+        {
+          "amount": 110264,
+          "unit": "1",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 106889,
+          "unit": "1",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 107643,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 125207,
+          "unit": "1",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 35221,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 138353,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 137784,
+          "unit": "1",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 134330,
+          "unit": "1",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 129424,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 128856,
+          "unit": "1",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 123287,
+          "unit": "1",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 119559,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 118973,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 117343,
+          "unit": "1",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 118368,
+          "unit": "1",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 119084,
+          "unit": "1",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 117066,
+          "unit": "1",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 117521,
+          "unit": "1",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 108123,
+          "unit": "1",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 100779,
+          "unit": "1",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 93541,
+          "unit": "1",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 92303,
+          "unit": "1",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 90673,
+          "unit": "1",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 94798,
+          "unit": "1",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 94135,
+          "unit": "1",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 87975,
+          "unit": "1",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 69523,
+          "unit": "1",
+          "year": 2000,
+          "rank": "normal"
+        },
+        {
+          "amount": 66207,
+          "unit": "1",
+          "year": 1999,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1926,
+      "country": [
+        "Germany"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Cologne"
+      ],
+      "industry": [
+        "air transport",
+        "freight air transport",
+        "passenger air transport"
+      ]
+    },
+    {
+      "query": "x",
+      "qid": "Q5254620",
+      "label": "Delta Electronics",
+      "description": "Taiwanese electronics manufacturing company",
+      "revenue": [],
+      "employees": [],
+      "inception": 1971,
+      "country": [
+        "Taiwan"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Taipei"
+      ],
+      "industry": []
+    },
+    {
+      "query": "x",
+      "qid": "Q160746",
+      "label": "Nestlé",
+      "description": "Swiss multi-national food and beverage company",
+      "revenue": [
+        {
+          "amount": 89490000000,
+          "unit": "Swiss franc",
+          "year": 2025,
+          "rank": "preferred"
+        },
+        {
+          "amount": 91354000000,
+          "unit": "Swiss franc",
+          "year": 2024,
+          "rank": "normal"
+        },
+        {
+          "amount": 92998000000,
+          "unit": "Swiss franc",
+          "year": 2023,
+          "rank": "normal"
+        },
+        {
+          "amount": 94424000000,
+          "unit": "Swiss franc",
+          "year": 2022,
+          "rank": "normal"
+        },
+        {
+          "amount": 87088000000,
+          "unit": "Swiss franc",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 84343000000,
+          "unit": "Swiss franc",
+          "year": 2020,
+          "rank": "normal"
+        },
+        {
+          "amount": 92568000000,
+          "unit": "Swiss franc",
+          "year": 2019,
+          "rank": "normal"
+        },
+        {
+          "amount": 91439000000,
+          "unit": "Swiss franc",
+          "year": 2018,
+          "rank": "normal"
+        },
+        {
+          "amount": 89791000000,
+          "unit": "Swiss franc",
+          "year": 2017,
+          "rank": "normal"
+        },
+        {
+          "amount": 89469000000,
+          "unit": "Swiss franc",
+          "year": 2016,
+          "rank": "normal"
+        },
+        {
+          "amount": 88785000000,
+          "unit": "Swiss franc",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 91612000000,
+          "unit": "Swiss franc",
+          "year": 2014,
+          "rank": "normal"
+        },
+        {
+          "amount": 92158000000,
+          "unit": "Swiss franc",
+          "year": 2013,
+          "rank": "normal"
+        },
+        {
+          "amount": 92186000000,
+          "unit": "Swiss franc",
+          "year": 2012,
+          "rank": "normal"
+        },
+        {
+          "amount": 83642000000,
+          "unit": "Swiss franc",
+          "year": 2011,
+          "rank": "normal"
+        },
+        {
+          "amount": 109722000000,
+          "unit": "Swiss franc",
+          "year": 2010,
+          "rank": "normal"
+        },
+        {
+          "amount": 107618000000,
+          "unit": "Swiss franc",
+          "year": 2009,
+          "rank": "normal"
+        },
+        {
+          "amount": 109908000000,
+          "unit": "Swiss franc",
+          "year": 2008,
+          "rank": "normal"
+        },
+        {
+          "amount": 107552000000,
+          "unit": "Swiss franc",
+          "year": 2007,
+          "rank": "normal"
+        },
+        {
+          "amount": 98458000000,
+          "unit": "Swiss franc",
+          "year": 2006,
+          "rank": "normal"
+        },
+        {
+          "amount": 91075000000,
+          "unit": "Swiss franc",
+          "year": 2005,
+          "rank": "normal"
+        },
+        {
+          "amount": 86769000000,
+          "unit": "Swiss franc",
+          "year": 2004,
+          "rank": "normal"
+        },
+        {
+          "amount": 87979000000,
+          "unit": "Swiss franc",
+          "year": 2003,
+          "rank": "normal"
+        },
+        {
+          "amount": 89160000000,
+          "unit": "Swiss franc",
+          "year": 2002,
+          "rank": "normal"
+        },
+        {
+          "amount": 84698000000,
+          "unit": "Swiss franc",
+          "year": 2001,
+          "rank": "normal"
+        },
+        {
+          "amount": 81422000000,
+          "unit": "Swiss franc",
+          "year": 2000,
+          "rank": "normal"
+        }
+      ],
+      "employees": [
+        {
+          "amount": 270000,
+          "unit": "1",
+          "year": 2023,
+          "rank": "preferred"
+        },
+        {
+          "amount": 276000,
+          "unit": "1",
+          "year": 2021,
+          "rank": "normal"
+        },
+        {
+          "amount": 335000,
+          "unit": "1",
+          "year": 2015,
+          "rank": "normal"
+        },
+        {
+          "amount": 339000,
+          "unit": "1",
+          "year": 2014,
+          "rank": "normal"
+        }
+      ],
+      "inception": 1866,
+      "country": [
+        "Switzerland"
+      ],
+      "hqCountry": [],
+      "hq": [
+        "Vevey"
+      ],
+      "industry": [
+        "food industry"
+      ]
+    }
+  ]
+}

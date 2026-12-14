@@ -1,0 +1,108 @@
+{
+  "caseId": "aixtron",
+  "model": "claude-sonnet-5-5",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAixtron is a German semiconductor company founded in 1983, with 1,029 employees (2023) and revenue of €630 million (2023). You are comparing approaches to training your internal teams.\n\n## What to focus on\nAt your size, training works best when it is tied to a clear operating model: who owns which AI work, and which skills each team needs. Look at how long the training takes and how it is delivered.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nCompanies in your size band have done this too.\n\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 5, Building the business case, to set out what the training should achieve.",
+      "raw": "## Where you stand\nAixtron is a German semiconductor company founded in 1983, with 1,029 employees (2023) and revenue of €630 million (2023). You are comparing approaches to training your internal teams.\n\n## What to focus on\nAt your size, training works best when it is tied to a clear operating model: who owns which AI work, and which skills each team needs. Look at how long the training takes and how it is delivered.\n\n{{N-09}}\n\nCompanies in your size band have done this too.\n\n{{N-19}}\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 5, Building the business case, to set out what the training should achieve.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "118 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 8136,
+      "costUsd": 0.013761599999999999
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAixtron is a German semiconductor company founded in 1983, with 1,029 employees (2023) and revenue of €630 million (2023). You are comparing approaches to training your internal teams.\n\n## What to focus on\nAt your size, training works best when it is tied to a clear operating model: who owns which AI work, and which skills each team needs. Look at how long the training takes and how it is delivered.\n\nNorthwind's skills program trains internal teams in 4 half-day sessions [N-09].\n\nCompanies in your size band have done this too.\n\nCalder Instruments trained 40 engineers through Northwind's skills program [N-19].\n\n## Where to start in the guide\nRead Chapter 4, Skills and operating model, first. Then read Chapter 5, Building the business case, to set out what the training should achieve.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "118 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8136,
+  "totalCostUsd": 0.013761599999999999,
+  "finishedAt": "2026-12-12T14:55:58.101Z"
+}
