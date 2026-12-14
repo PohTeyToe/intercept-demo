@@ -30,3 +30,10 @@ export function testPeer(c: Case, peer: Peer) {
   if (!result || !approvedWording(line)) return null
   return {line, result, match: !!c.band && c.band === peer.band && result.pass}
 }
+
+// On the rejection we report the gap. On the retry we show actual staff.
+export function peerHeadline(readerStaff: number, peerStaff: number, retry: boolean) {
+  if (retry || readerStaff === peerStaff) return peerStaff.toLocaleString('en-US') + ' employees.'
+  const gap = readerStaff - peerStaff
+  return Math.abs(gap).toLocaleString('en-US') + (gap > 0 ? ' fewer' : ' more') + ' employees.'
+}

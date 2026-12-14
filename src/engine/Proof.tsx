@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { ArrowDown, ArrowRight, Check, ChevronDown, Pause, Play, Undo2, BookOpen, StepForward } from 'lucide-react'
 import { cases, runFor, vendor, MODELS } from '../data.ts'
-import { compareAttempts, testPeer, type Peer } from '../lib/peers.ts'
+import { compareAttempts, peerHeadline, testPeer, type Peer } from '../lib/peers.ts'
 import { AMD, TABLET, REPO, External, Dialog, Draft, marksOf } from '../ui.tsx'
 import { Book } from './Book.tsx'
 
@@ -18,7 +18,6 @@ export function Proof() {
   const [detail,setDetail] = useState(false)
   const attempt = run.attempts[index]
   const peer = custom ?? (index ? retained : removed)
-  const gap=reader.employees-peer.employees
   const {match,line,result} = testPeer(nestle,peer)!
 
   useEffect(()=>{
@@ -37,7 +36,7 @@ export function Proof() {
       <div>
         <p className="kicker"><span className="signal"/>{custom?'Your comparison':index?'Recorded retry':'Recorded e-book draft'} <span>/</span> Mock peer</p>
         <h1>{custom?'This peer has':index?'The closer peer had':'Nestlé’s “peer” had'}<br/>{' '}
-          <em>{custom?Math.abs(gap).toLocaleString('en-US')+(gap>=0?' fewer':' more'):index?peer.employees.toLocaleString('en-US'):difference.toLocaleString('en-US')} employees.</em>
+          <em>{peerHeadline(reader.employees, peer.employees, !custom && index === 1)}</em>
         </h1>
       </div>
       <External className="case-link" href={AMD}>

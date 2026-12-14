@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import type { Case, CheckId, Run } from '../src/lib/types.ts'
 import { ledger } from '../src/lib/ledger.ts'
-import { compareAttempts, testPeer } from '../src/lib/peers.ts'
+import { compareAttempts, peerHeadline, testPeer } from '../src/lib/peers.ts'
 import { estimate, stats } from '../src/lib/summary.ts'
 import { BREAKS } from '../src/engine/breaks.ts'
 import vendor from '../data/vendor.json' with { type:'json' }
@@ -131,6 +131,9 @@ const comparison = compareAttempts(nestle, recorded)
 expect('removed customer was rejected for size', comparison?.removed.name === 'Calder Instruments')
 expect('retained example existed in both drafts', comparison?.retained.name === 'Oakridge Energy Group')
 expect('gap comes from the two headcounts', comparison?.difference === 262500)
+expect('the headline distinguishes the gap from the headcount', peerHeadline(270000,7500,false)==='262,500 fewer employees.')
+expect('the retry names the actual workforce',peerHeadline(270000,210000,true)==='210,000 employees.')
+expect('a larger company reverses the comparison',peerHeadline(100,150,false)==='50 more employees.')
 expect('no retry evidence means no comparison', compareAttempts(nestle,{...recorded, attempts:recorded.attempts.slice(0,1)}) === null)
 expect('wrong reader cannot borrow this finding', compareAttempts(siemens, recorded) === null)
 for(const peer of vendor.customers) {
