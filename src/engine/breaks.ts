@@ -16,7 +16,7 @@ export const BREAKS: { label: string; apply: (t: string, c: Case) => string }[] 
       const number = revenue ? fmtMoney({ ...revenue, value: revenue.value * 1.2 }) : (employees?.value ?? founded)
       const written = revenue && fmtMoney(revenue)
       if (written && t.includes(written)) return t.replace(written, String(number))
-      return beforeHeading(t, '## What to focus on', `It reported revenue of ${number}.`)
+      return beforeHeading(t, '## What to focus on', `${c.sheet.name} reported revenue of ${number}.`)
     },
   },
   {

@@ -1,5 +1,5 @@
 import research from '../../data/watchtower.json'
-import { Fragment, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -12,14 +12,19 @@ import {
   X,
   ScanLine,
 } from 'lucide-react'
-import { cases, caseLabel, fetchedAt, MODELS, vendor } from '../data.ts'
-import { allPass, runChecks } from '../lib/checks.ts'
+import { cases, caseLabel, fetchedAt, MODELS, runs, vendor } from '../data.ts'
+import { allPass } from '../lib/checks.ts'
 import { sheetRows } from '../lib/format.ts'
 import { BACKING, ledger } from '../lib/ledger.ts'
 import { fallback } from '../lib/fallback.ts'
 import type { Case, CheckResult, Run, Stage } from '../lib/types.ts'
-import { checkInfo, Dialog, Draft, External, marksOf } from '../ui.tsx'
+import { checkInfo, Dialog, Draft, External, ReviewNote, Sentence } from '../ui.tsx'
 import { BREAKS } from './breaks.ts'
+
+const saved = MODELS.flatMap(({ key }) =>
+  runs[key].r1.flatMap((r) => ledger(cases.find((c) => c.id === r.caseId)!, r.shown).lines),
+)
+const share = Math.round((100 * saved.filter((line) => line.unverified).length) / saved.length)
 
 type Props = {
   base: Case
@@ -38,8 +43,7 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger>['lines'] }) {
   const line = lines[pos]
   return (
     <div className="evidence">
-      <h3>Sentence check</h3>
-      <p className="small">Select a line. Underlines show matched values.</p>
+      <h3>Select a sentence</h3>
       <div className="strip">
         {lines.map((l, i) => (
           <button
@@ -58,13 +62,7 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger>['lines'] }) {
             {pos + 1} · {BACKING[line.backing]}
           </b>
           <p>
-            {line.values.map(({ field, start, end }, i) => (
-              <Fragment key={start}>
-                {line.sentence.slice(line.values[i - 1]?.end ?? 0, start)}
-                <u title={field}>{line.sentence.slice(start, end)}</u>
-              </Fragment>
-            ))}
-            {line.sentence.slice(line.values.at(-1)?.end ?? 0)}
+            <Sentence line={line} />
           </p>
         </div>
       )}
@@ -105,11 +103,11 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
   const attempt = run.attempts[index]
   const text = edits[index] ?? attempt.draft
   const c = stage ? { ...base, reader: { ...base.reader, stage } } : base
-  const { checks, lines, unverified } = ledger(c, text, { pulled })
+  const review = ledger(c, text, { pulled })
+  const { checks, lines, unverified } = review
   const issues = checks.filter((r) => !r.pass)
   const invented = lines.find((l) => l.sentence.includes('left its main business last year'))
-  const copy = fallback(c, pulled)
-  const safeCopy = allPass(runChecks(c, copy, { pulled }))
+  const copy = ledger(c, fallback(c, pulled), { pulled })
   const edit = (t: string) => setEdits({ ...edits, [index]: t })
   const update = (next: string) => {
     let start = 0
@@ -132,7 +130,7 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
             <FilePenLine /> Live editor
           </p>
           <h2>Break it</h2>
-          <p>Try typing “Can we meet?”</p>
+          <p>Type “Can we meet?”</p>
         </div>
         <button className="outline" onClick={() => setView('facts')}>
           <ListFilter size={18} /> Reader facts
@@ -229,11 +227,8 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
                   {checkInfo(r.id).short} · {r.detail}
                 </p>
               ))}
-              {lines.length > 0 && (
-                <p>
-                  {unverified} {unverified === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.
-                </p>
-              )}
+              <ReviewNote review={review} />
+              <small>Across accepted Claude drafts, {share}% of sentences need review.</small>
               {invented && <p className="missed">The checks missed the invented past event.</p>}
             </div>
           </div>
@@ -294,13 +289,13 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
       )}
       {view === 'draft' && (
         <Dialog title={'Your draft for ' + c.sheet.name} close={() => setView(null)}>
-          <Draft text={text} marks={marksOf(checks)} />
+          <Draft review={review} />
         </Dialog>
       )}
       {view === 'copy' && (
         <Dialog title="Approved copy" close={() => setView(null)}>
           <p className="explain">This preview skips both retries and checks a mock template.</p>
-          {safeCopy ? <Draft text={copy} /> : <p>Held back. The template failed a check.</p>}
+          {allPass(copy.checks) ? <Draft review={copy} /> : <p>Held back. The template failed a check.</p>}
         </Dialog>
       )}
     </>

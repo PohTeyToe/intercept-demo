@@ -5,7 +5,7 @@
     { "check": "stage", "share": 22, "reason": "wrong buying stage" },
     { "check": "meeting", "share": 21, "reason": "a meeting request too early" },
     { "check": "specific", "share": 21, "reason": "generic advice" },
-    { "check": "peers", "share": 20, "reason": "examples from companies too far ahead" },
+    { "check": "peers", "share": 20, "reason": "examples from companies far ahead" },
     { "check": "claims", "share": 17, "reason": "claims without evidence" }
   ]
 }

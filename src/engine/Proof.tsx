@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { ArrowDown, ArrowRight, Check, ChevronDown, Pause, Play, Undo2, BookOpen, StepForward } from 'lucide-react'
 import { cases, runFor, vendor, MODELS } from '../data.ts'
 import { compareAttempts, peerHeadline, testPeer, type Peer } from '../lib/peers.ts'
-import { AMD, TABLET, REPO, External, Dialog, Draft, marksOf } from '../ui.tsx'
+import { AMD, TABLET, REPO, External, Dialog, Draft } from '../ui.tsx'
+import { ledger } from '../lib/ledger.ts'
 import { Book } from './Book.tsx'
 
 const nestle = cases.find((c) => c.id === 'nestle')!
 const run = runFor('opus', nestle.id)!
-const { reader, removed, retained, difference } = compareAttempts(nestle, run)!
+const { reader, removed, retained, difference, passages } = compareAttempts(nestle, run)!
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 export function Proof() {
@@ -18,6 +19,7 @@ export function Proof() {
   const [detail, setDetail] = useState(false)
   const attempt = run.attempts[index]
   const peer = custom ?? (index ? retained : removed)
+  const firstStaff = removed.employees.toLocaleString('en-US')
   const { match, line, result } = testPeer(nestle, peer)!
 
   useEffect(() => {
@@ -40,13 +42,30 @@ export function Proof() {
         <div>
           <p className="kicker">
             <span className="signal" />
-            {custom ? 'Your comparison' : index ? 'Recorded retry' : 'Recorded e-book demo'} <span>/</span> Mock peer
+            {custom ? 'Your comparison' : 'Recorded retry'} <span>/</span> Mock peer
           </p>
           <h1>
-            {custom ? 'This peer has' : index ? 'The closer peer had' : 'Nestlé’s “peer” had'}
-            <br /> <em>{peerHeadline(reader.employees, peer.employees, !custom && index === 1)}</em>
+            {custom ? (
+              <>
+                This peer has
+                <br />
+                <em>{peerHeadline(reader.employees, peer.employees, false)}</em>
+              </>
+            ) : index ? (
+              <>
+                Claude’s retry dropped
+                <br />
+                <em>Nestlé’s {firstStaff}-person peer.</em>
+              </>
+            ) : (
+              <>
+                Claude’s e-book paired Nestlé
+                <br />
+                <em>with a {firstStaff}-person peer.</em>
+              </>
+            )}
           </h1>
-          <p className="fiction">The vendor and both peers are made up.</p>
+          <p className="fiction">The vendor and both peers are fictional.</p>
         </div>
         <External className="case-link" href={AMD}>
           <img src={TABLET} alt="AMD's personalized e-book on a tablet" />
@@ -57,16 +76,16 @@ export function Proof() {
         </External>
       </div>
 
-      <Book reader={reader} match={match} peer={peer} />
+      <Book reader={reader} match={match} peer={peer} passage={custom ? line : passages[index]} />
       <div className="verdict" aria-live={playing ? 'off' : 'polite'}>
         {match ? <Check /> : <Undo2 />}
         {custom
           ? match
-            ? 'This example fits Nestlé’s size range.'
-            : 'Outside Nestlé’s size range.'
+            ? 'Fits Nestlé’s size range.'
+            : 'Outside Nestlé’s range.'
           : index
-            ? 'Retry kept Oakridge and cut Calder.'
-            : 'The size check sent this draft back.'}
+            ? 'Oakridge stayed in.'
+            : difference.toLocaleString('en-US') + ' fewer employees.'}
         <button
           className="link"
           onClick={() => {
@@ -135,9 +154,14 @@ export function Proof() {
           Break it <ArrowDown size={18} />
         </a>
       </div>
-      <p id="size-only" className="small">Your browser compares sizes. The recording stays the same.</p>
+      <p id="size-only" className="small">
+        Your browser compares sizes. Recording unchanged.
+      </p>
       {detail && (
-        <Dialog title={custom ? 'Test a mock peer' : MODELS[0].label + ' · Draft ' + attempt.n} close={() => setDetail(false)}>
+        <Dialog
+          title={custom ? 'Test a mock peer' : MODELS[0].label + ' · Draft ' + attempt.n}
+          close={() => setDetail(false)}
+        >
           <div className="explain">
             <b>
               {custom
@@ -146,7 +170,11 @@ export function Proof() {
                   ? 'Retry kept the larger peer'
                   : 'Try ' + attempt.n + ' fails Peer-sized examples. Sending it back.'}
             </b>
-            <p>{match ? peer.name + ' and ' + reader.name + ' are both in the ' + reader.band + ' size band.' : result.detail}</p>
+            <p>
+              {match
+                ? peer.name + ' and ' + reader.name + ' are both in the ' + reader.band + ' size band.'
+                : result.detail}
+            </p>
             {!custom && (
               <p>
                 {reader.employees.toLocaleString('en-US')} minus {removed.employees.toLocaleString('en-US')} is a gap of{' '}
@@ -160,7 +188,7 @@ export function Proof() {
               <External href={REPO + '/blob/master/data/runs/opus/nestle.r1.json'}>Recording</External>
             </div>
           </div>
-          {custom ? <blockquote>{line}</blockquote> : <Draft text={attempt.draft} marks={marksOf(attempt.checks)} />}
+          {custom ? <blockquote>{line}</blockquote> : <Draft review={ledger(nestle, attempt.draft)} />}
         </Dialog>
       )}
     </section>

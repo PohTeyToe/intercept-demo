@@ -81,7 +81,7 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
       <div className="withdraw">
         <div>
           <label>
-            Mock claims by draft count
+            Mock claims, most-used first
             <select value={chosen.id} onChange={(e) => setChosen(library.find((cl) => cl.id === e.target.value)!)}>
               {library.map((cl) => (
                 <option key={cl.id} value={cl.id}>
@@ -154,7 +154,7 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
         ))}
       </div>
       <p className="small">
-        Open a draft to edit. Stage changes affect both models.
+        Select a draft. Stage changes affect both models.
       </p>
     </section>
   )

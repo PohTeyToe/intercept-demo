@@ -1,77 +1,59 @@
-import { useEffect, useRef } from 'react'
+import amd from '../data/amd.json'
+import { Fragment, useEffect, useRef } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { CHECKS } from './lib/checks.ts'
-import type { CheckResult } from './lib/types.ts'
-import { vendor } from './data.ts'
+import { BACKING, type Ledger } from './lib/ledger.ts'
 
 export const checkInfo = (id: string) => CHECKS.find((c) => c.id === id)!
 
-const claimText = new Map(vendor.claims.map((c) => [c.id, c.text]))
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+type Line = Ledger['lines'][number]
 
-/** Each failing span with the short name of the check that caught it. Longest first, so a sentence wins over a word inside it. */
-export function marksOf(checks: CheckResult[]): { span: string; label: string }[] {
-  const out = new Map<string, string>()
-  for (const c of checks) if (!c.pass) for (const s of c.spans) if (s.length > 1 && !out.has(s)) out.set(s, checkInfo(c.id).short)
-  return [...out].map(([span, label]) => ({ span, label })).sort((a, b) => b.span.length - a.span.length)
+export function Sentence({ line }: { line: Line }) {
+  return (
+    <>
+      {line.values.map(({ field, start, end }, i) => (
+        <Fragment key={start}>
+          {line.sentence.slice(line.values[i - 1]?.end ?? 0, start)}
+          <u title={field}>{line.sentence.slice(start, end)}</u>
+        </Fragment>
+      ))}
+      {line.sentence.slice(line.values.at(-1)?.end ?? 0)}
+    </>
+  )
 }
 
-/** One paragraph with failing spans marked and claim ids shown as small tags. */
-function Inline({ text, marks }: { text: string; marks: { span: string; label: string }[] }) {
-  const byText = new Map(marks.map((m) => [m.span, m.label]))
-  const re = new RegExp(`(${[...marks.map((m) => escapeRe(m.span)), '\\[N-\\d{2}\\][.,;:]?'].join('|')})`, 'g')
-  const out: ReactNode[] = []
-  text.split(re).forEach((piece, i) => {
-    if (!piece) return
-    const label = byText.get(piece)
-    if (label) {
-      out.push(
-        <mark key={i} data-check={label}>
-          <Inline text={piece} marks={[]} />
-        </mark>,
-      )
-    } else if (/^\[N-\d{2}\][.,;:]?$/.test(piece)) {
-      const id = piece.slice(1, 5)
-      out.push(
-        <span key={i} className="nw">
-          <span className="cite" title={claimText.get(id) ?? 'Not in the claims library'}>
-            {id}
-          </span>
-          {piece.slice(6)}
-        </span>,
-      )
-    } else out.push(piece)
-  })
-  return <>{out}</>
+export function ReviewNote({ review }: { review: Ledger }) {
+  const count = review.unverified
+  if (!review.lines.length) return null
+  return (
+    <p className="review-note">
+      {count} {count === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.
+      {count > 0 && ' Underlines show matched values. A person must check the rest.'}
+    </p>
+  )
 }
 
-/** A snapshot draft: markdown headings and paragraphs, failing spans marked. */
-export function Draft({ text, marks = [] }: { text: string; marks?: { span: string; label: string }[] }) {
-  if (!text.trim()) return <p className="empty">Nothing written yet.</p>
-  const blocks: { head?: string; para?: string }[] = []
-  let para: string[] = []
-  const flush = () => {
-    if (para.length) blocks.push({ para: para.join(' ') })
-    para = []
-  }
-  for (const line of text.split('\n')) {
-    const t = line.trim()
-    if (t.startsWith('#')) {
-      flush()
-      blocks.push({ head: t.replace(/^#+\s*/, '') })
-    } else if (!t) flush()
-    else para.push(t)
-  }
-  flush()
+export function Draft({ review }: { review: Ledger }) {
+  if (!review.blocks.length) return <p className="empty">Nothing written yet.</p>
   return (
     <div className="draft">
-      {blocks.map((b, i) => {
-        return b.head != null ? (
-          <h3 key={i}>{b.head}</h3>
-        ) : (
-          <p key={i}>
-            <Inline text={b.para!} marks={marks} />
+      <ReviewNote review={review} />
+      {review.blocks.map((line, i) => {
+        if (line.heading) return <h3 key={i}>{line.sentence.slice(3)}</h3>
+        return (
+          <p key={i} className={line.backing}>
+            <small>
+              {BACKING[line.backing]}
+              {[...line.flags].map((id) => ' · ' + checkInfo(id).short)}
+            </small>
+            {line.unverified || line.flags.size ? (
+              <mark data-unverified={line.unverified}>
+                <Sentence line={line} />
+              </mark>
+            ) : (
+              <Sentence line={line} />
+            )}
           </p>
         )
       })}
@@ -83,7 +65,7 @@ export const pct = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%
 export const secs = (s: number) => (Number.isFinite(s) ? `${s < 10 ? s.toFixed(1) : Math.round(s)} s` : 'n/a')
 
 export const REPO = 'https://github.com/PohTeyToe/intercept-demo'
-export const AMD = 'https://interceptgroup.com/our-work/one-of-one/'
+export const AMD = amd.url
 export const TABLET = 'https://interceptgroup.com/assets/tpl/case-study/hero/amd-one-of-one-1600.webp'
 
 export function External({ href, children, className }: { href: string; children: ReactNode; className?: string }) {

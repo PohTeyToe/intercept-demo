@@ -1,6 +1,9 @@
 // Tests for the checks themselves: every fallback passes, and known-bad edits fail
 // the check they should. Run: node scripts/selftest.ts
 import { reviewCases, adversarialCases, reference } from './editor-cases.ts'
+import { reviewInputs } from './review-inputs.ts'
+import { invitations, scoreInvitations } from './invitations.ts'
+import { mutations, matrix } from './metamorphic.ts'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Case, CheckId, Run } from '../src/lib/types.ts'
 import { ledger } from '../src/lib/ledger.ts'
@@ -52,7 +55,7 @@ failsOnly('meeting: consultation', base.replace('each one.', 'each one. Book a f
 failsOnly('facts: changed revenue', base.replace('€77.8 billion', '€81.2 billion'), 'facts')
 failsOnly('facts: wrong currency', base.replace('€77.8 billion', 'US$77.8 billion'), 'facts')
 failsOnly('facts: other country', base.replace('based in Germany', 'based in France'), 'facts')
-failsOnly('facts: computed age', base.replace('each one.', 'each one. That is 179 years of history.'), 'facts')
+failsOnly('facts: computed age', base.replace('each one.', 'each one. Siemens has 179 years of history.'), 'facts')
 failsOnly('claims: no cite', base.replace(' [N-13]', ''), 'claims')
 failsOnly('claims: unknown id', base.replace('[N-13]', '[N-99]'), 'claims')
 failsOnly('claims: puffery', base.replace('each one.', 'each one. Northwind is the industry-leading choice [N-01].'), 'claims')
@@ -96,7 +99,7 @@ failsOnly('claims: a valid id on a made-up claim', base.replace("Across Northwin
 failsOnly('claims: words added to a cited claim', base.replace('summarisation [N-13].', 'summarisation [N-13], so start there.'), 'claims')
 failsOnly('facts: founded year that is really the revenue year', base.replace('It was founded in 1847.', 'It was founded in 2023.'), 'facts')
 const atl = cases.find((c) => c.id === 'atlassian')!
-expect('facts: revenue that is not on the sheet', !runChecks(atl, fallback(atl).replace('each one.', 'each one. It reported revenue of 13,301.')).find((x) => x.id === 'facts')!.pass)
+expect('facts: revenue that is not on the sheet', !runChecks(atl, fallback(atl).replace('each one.', 'each one. Atlassian reported revenue of 13,301.')).find((x) => x.id === 'facts')!.pass)
 expect('facts: employee count right where it belongs', runChecks(atl, fallback(atl)).every((x) => x.pass))
 const leica = cases.find((c) => c.id === 'leica')!
 expect('facts: names not on the sheet', !runChecks(leica, fallback(leica).replace('each one.', 'each one. Leica Camera also makes smartphones with Xiaomi and is owned by Blackstone.')).find((x) => x.id === 'facts')!.pass)
@@ -109,7 +112,7 @@ expect('founded, revenue and employees in one sentence pass', runChecks(siemens,
 
 // Review 2026-12-13: a made-up plan about the reader's company shipped green.
 failsOnly('facts: a made-up plan', base.replace('each one.', 'each one. Siemens plans to leave its main business.'), 'facts')
-failsOnly('facts: a made-up announcement with It', base.replace('each one.', 'each one. It announced a merger with a rival.'), 'facts')
+failsOnly('facts: a made-up company announcement', base.replace('each one.', 'each one. Siemens announced a merger with a rival.'), 'facts')
 expect('a made-up past fact in plain words still passes (known limit)', runChecks(siemens, base.replace('each one.', 'each one. Siemens left its main business last year.')).every((x) => x.pass))
 
 // Codex read 2026-12-13: each repro passed before its fix.
@@ -195,7 +198,8 @@ expect('missing checks count against the safety bar', stats([{ ...recorded, show
 // Each edit has a specified outcome and a count independent of the checker.
 for (const trial of [...reviewCases, ...adversarialCases]) {
   const company = cases.find((c) => c.id === trial.id)!
-  const { checks, lines, unverified } = ledger(company, trial.draft)
+  const reader = reviewCases.includes(trial) ? { ...company.reader, stage: 'deciding' as const } : company.reader
+  const { checks, lines, unverified } = ledger({ ...company, reader }, trial.draft)
   const failed = checks.filter((c) => !c.pass)
   const actual = failed.map((c) => c.id).join(',')
   const target = trial.line && lines.find((line) => line.sentence === trial.line)
@@ -223,7 +227,7 @@ expect(
   'only complete claims clear the prose warning',
   clean.lines.map((l) => l.backing).join() === 'prose,claim,claim,claim,claim,prose,prose',
 )
-const reusedYear = ledger(nestle, reference + '\nIt reported revenue of 2023.')
+const reusedYear = ledger(nestle, reference + '\nNestlé reported revenue of 2023.')
 expect(
   'a wrong revenue figure does not flag the same digits in a valid employee year',
   reusedYear.lines[0].backing === 'prose' && reusedYear.lines.at(-1)?.backing === 'rejected',
@@ -246,7 +250,7 @@ for (const [amount, matches] of [
   ['270k', true],
   ['270.0k', false],
   ['270,499', true],
-  ['roughly 271,000', false],
+  ['roughly 271,000', true],
 ] as const) {
   expect('employee precision ' + amount, allPass(runChecks(rounded, reference.replace('270,000', amount))) === matches)
 }
@@ -281,6 +285,60 @@ for (const verb of ['Explore', 'Evaluate']) {
     allPass(airDraft.checks) && airDraft.lines.some((l) => l.sentence.includes(verb) && l.backing === 'prose'),
   )
 }
-console.log(reviewCases.length + ' review cases, ' + adversarialCases.length + ' additional adversarial cases')
+const additional = reviewInputs(cases)
+for (const { n, c, draft, fails, count } of additional) {
+  const result = ledger(c, draft)
+  const actual = result.checks.filter((ch) => !ch.pass).map((ch) => ch.id)
+  expect(
+    n + ' verdict and prose',
+    actual.join() === fails.join() && result.unverified === count,
+    actual.join() + ' and ' + result.unverified,
+  )
+}
+for (const [input, fields, factsFail = false] of [
+  ['Nestlé has 270,000 customers.', 'company'],
+  ['Acme revenue was CHF 89.5 billion (2025).', ''],
+  ['Nestlé revenue was CHF 89.5 billion (2025).', 'company,revenue,revenue year'],
+  ['Nestlé has revenue of about CHF 90 billion (2025).', 'company'],
+  ['Nestlé has revenue of nearly CHF 90 billion (2025).', 'company'],
+  ['Nestlé has over 270,000 employees.', 'company', true],
+  ['Calder Instruments has 7,500 employees.', 'mock peer,peer employees'],
+  ['Calder Instruments has 270,000 employees.', 'mock peer', true],
+  ['In Switzerland, use data from Germany only after confirming access.', ''],
+  ['Zorblax is a customer of Nestlé in Switzerland.', ''],
+  ['Nestlé is based in Switzerland and Acme revenue was CHF 89.5 billion (2025).', 'company,country'],
+  ['Nestlé won a prize in Germany.', 'company'],
+  ['Nestlé is training employees in Germany.', 'company'],
+  ['Nestlé says that Acme has 270,000 employees.', 'company'],
+  ['Nestlé and Acme are based in Germany.', 'company'],
+  ['Nestlé is based in Switzerland but Acme is based in Germany.', 'company,country'],
+  [
+    'Nestlé has 270,000 employees and Calder Instruments has 7,500 employees.',
+    'company,employees,mock peer,peer employees',
+  ],
+  ['Nestlé noted the revenue of Acme was CHF 89.5 billion.', 'company'],
+  ['Nestlé is based in Switzerland. It is based in Germany.', '', true],
+  ['Nestlé is based in Switzerland. It will launch a new product.', '', true],
+  ['Nestlé earned an award in Switzerland.', 'company'],
+  ['Nestlé has revenue of CHF 89.5 billion. It was CHF 89.5 billion for Apple.', ''],
+  ['Nestlé is based in Switzerland. Acme has 270,000 employees.', ''],
+  ['Nestlé is based in Switzerland. It has 270,000 employees.', 'employees'],
+  ['Nestlé was founded in 1866. Acme is based in Switzerland. It has 270,000 employees.', ''],
+  ['Nestlé is based in Switzerland. It has 7,500 employees.', '', true],
+] as const) {
+  const line = ledger(nestle, input).lines.at(-1)!
+  const actual = line.values.map((v) => v.field).join()
+  expect(
+    'matched fields in ' + input,
+    line.unverified && actual === fields && line.flags.has('facts') === factsFail,
+    actual,
+  )
+}
+mutations(cases, expect)
+expect('separate invitation set', new Set(invitations).size >= 40 && invitations.every((ask) => !matrix.includes(ask)))
+scoreInvitations(nestle)
+console.log(
+  additional.length + reviewCases.length + ' review cases, ' + adversarialCases.length + ' additional adversarial cases',
+)
 console.log(failures ? `${failures} failures` : tests + ' self-tests passed')
 process.exit(failures ? 1 : 0)

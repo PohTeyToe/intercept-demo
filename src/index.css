@@ -370,8 +370,7 @@ textarea {
   margin: 19px 0 10px;
   gap: 12px 22px;
 }
-.rules .small,
-.evidence .small {
+.rules .small {
   margin: 8px 0;
 }
 details {
@@ -456,6 +455,7 @@ details[open] {
 .sample b {
   color: var(--tone);
 }
+.draft u,
 .sample u {
   text-underline-offset: 3px;
   text-decoration-color: #4164ca;
@@ -738,8 +738,29 @@ dialog::backdrop {
 .draft p {
   font-size: 16px;
 }
-mark {
+.draft mark {
+  color: inherit;
+  background: #fff0c2;
+  box-decoration-break: clone;
+}
+.draft .restricted mark,
+.draft .rejected mark {
   background: #ffe0d7;
+}
+.draft small {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--tone);
+}
+.draft .review-note {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 12px;
+}
+.feedback .review-note {
+  max-height: none;
+  overflow: visible;
 }
 .cite {
   font-size: 13px;

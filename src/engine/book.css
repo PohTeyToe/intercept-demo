@@ -2,6 +2,9 @@
   background: linear-gradient(177deg, #fff 18%, #fff7f7 36%, #f7e4f0 63%, #f4e9fa 100%);
   padding: clamp(24px, 3vw, 44px) var(--inset) 34px;
 }
+.lede h1 {
+  font-size: clamp(36px, 4vw, 60px);
+}
 .lede {
   display: flex;
   align-items: center;
@@ -51,9 +54,9 @@
 }
 .book {
   position: relative;
-  aspect-ratio: 2.5;
+  aspect-ratio: 2.2;
   container-type: inline-size;
-  width: min(100%, 1020px);
+  width: min(100%, 950px);
   margin: 0 auto 10px;
 }
 .book:before {
@@ -93,7 +96,7 @@
   display: grid;
   gap: 3px;
   text-align: center;
-  top: 62%;
+  top: 52%;
   width: 41%;
 }
 .side0 {
@@ -103,13 +106,37 @@
   right: 7%;
 }
 .caption b {
-  font-size: 2.75cqw;
+  font-size: 2.4cqw;
   letter-spacing: -0.045em;
 }
 .caption span {
-  font-size: 1.85cqw;
+  font-size: 1.65cqw;
   color: #515068;
   font-weight: 560;
+}
+.caption q,
+.caption .research {
+  display: block;
+  margin: 0.35em auto 0;
+  max-width: 94%;
+  font-size: 1.58cqw;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+.caption .research a {
+  font-size: inherit;
+  display: inline;
+}
+.caption q {
+  font-style: italic;
+}
+.caption s {
+  text-decoration-color: var(--bad);
+  text-decoration-thickness: 0.09em;
+}
+.caption .accepted {
+  color: var(--good);
+  font-weight: 550;
 }
 .ink {
   position: absolute;
@@ -273,9 +300,9 @@
   }
 }
 @media (max-width: 720px) {
-  .proof {
+  .panel.proof {
     position: relative;
-    padding-top: 26px;
+    padding-top: 9px;
     padding-bottom: 20px;
   }
   .fiction {
@@ -284,9 +311,11 @@
   }
   #size-only {
     text-wrap: balance;
-    margin-top: 8px;
+    font-size: 13px;
+    margin-top: 6px;
   }
   .lede h1 {
+    font-size: clamp(28px, 7.5vw, 42px);
     min-height: 3.12em;
   }
   .case-link {
@@ -297,7 +326,7 @@
   }
   .case-link img {
     width: 74px;
-    height: 46px;
+    height: 40px;
     border-radius: 7px;
   }
   .case-link br {
@@ -309,19 +338,19 @@
   .lede {
     flex-direction: column;
     align-items: start;
-    gap: 20px;
+    gap: 8px;
   }
   .book {
     width: 108%;
-    margin: 26px -4% 14px;
-    aspect-ratio: 1.65;
+    margin: 20px -4% 3px;
+    aspect-ratio: 1.04;
   }
   .paper {
     inset: 0;
   }
   .pop {
     width: 49%;
-    top: 7%;
+    top: 4%;
   }
   .reader {
     left: 0;
@@ -330,8 +359,13 @@
     right: 0;
   }
   .caption {
-    top: 55%;
+    top: 34%;
     width: 43%;
+  }
+  .caption q,
+  .caption .research {
+    font-size: 3.62cqw;
+    line-height: 1.18;
   }
   .caption b {
     font-size: 4.25cqw;
@@ -353,20 +387,20 @@
     right: 8%;
   }
   .verdict {
-    font-size: 15px;
+    font-size: 14px;
     flex-wrap: wrap;
     line-height: 1.35;
     gap: 6px;
   }
   .verdict .link {
-    min-width: 70%;
+    min-width: 0;
     min-height: 34px;
   }
   .replay {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 6px;
   }
   .replay .round {
     grid-row: 1;

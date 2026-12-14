@@ -44,7 +44,7 @@ export function Models() {
           <p className="kicker">
             <ChartNoAxesColumn /> Model table
           </p>
-          <h2>Where can the data go?</h2>
+          <h2>Where can data go?</h2>
         </div>
         <div className="segment">
           <button aria-pressed={!local} onClick={() => setLocal(false)}>
@@ -76,7 +76,7 @@ export function Models() {
         )}
       </div>
       <label className="volume">
-        Estimate for {volume.toLocaleString('en-US')} readers
+        {volume.toLocaleString('en-US')} readers
         <input
           type="range"
           aria-label="Readers"
@@ -122,7 +122,7 @@ export function Models() {
               </small>
               {key === 'qwen' && (
                 <small className="grading">
-                  I graded Qwen with earlier rules. Today’s checks would reject {qwenFailNow.length} of {s.n - s.fallback}{' '}
+                  I graded Qwen under earlier rules. Today’s checks reject {qwenFailNow.length} of {s.n - s.fallback}{' '}
                   accepted drafts
                   {qwenFailNow.length > 0 && ' (' + qwenFailNow.join(', ') + ')'}.
                 </small>

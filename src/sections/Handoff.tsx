@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, FileCheck, RefreshCw, Eye } from 'lucide-react'
 import { AMD, TABLET, REPO, External } from '../ui.tsx'
-import research from '../../data/watchtower.json'
+import amd from '../../data/amd.json'
 import { CHECKS } from '../lib/checks.ts'
 import { MODELS, runs, cases } from '../data.ts'
 import { bar } from '../stats.ts'
@@ -16,13 +16,15 @@ const topics = [
     icon: FileCheck,
     content: (
       <>
-        <h3>Inside the e-book</h3>
+        <h3>AMD’s e-book</h3>
         <p>
-          Buyers confirm facts. The AMD e-book writes a snapshot and runs {CHECKS.length - 1} automated checks. After two
-          failed retries, it uses approved copy.
+          Buyers confirm facts. Each snapshot runs through {CHECKS.length - 1} automated checks. Two failed retries trigger approved copy.
         </p>
-        <p>Intercept omits the rules, model and fallback rate. I wrote my checks in TypeScript.</p>
-        <External href={research.url}>Why buyers skip vendor content</External>
+        <p>
+          Intercept reports a {amd.medianSeconds}-second production median, {amd.tests} regression tests and {amd.companies}{' '}
+          benchmark companies.
+        </p>
+        <p>Intercept omits the model, rules and fallback rate. My checks use TypeScript.</p>
       </>
     ),
   },
@@ -61,7 +63,8 @@ const topics = [
         <h3>What the checks still miss</h3>
         <p>A made-up fact in plain words can slip through. Try “Invent a past event”.</p>
         <ul>
-          <li>An unfamiliar name at the start of a sentence.</li>
+          <li>Unfamiliar names anywhere in a sentence.</li>
+          <li>Unusual meeting requests or those in other languages can slip through as unverified prose. Read them too.</li>
           <li>A customer story that names neither party.</li>
           <li>Copied instructions, bad advice or the wrong tone.</li>
         </ul>

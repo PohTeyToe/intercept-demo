@@ -1,5 +1,5 @@
 import type { Case } from './types.ts'
-import { approvedWording, inspectDraft, type Rules } from './checks.ts'
+import { approvedWording, inspectDraft, HEADINGS, type Rules } from './checks.ts'
 
 export const BACKING = {
   claim: 'Matches approved wording',
@@ -9,15 +9,17 @@ export const BACKING = {
 }
 
 export function ledger(c: Case, draft: string, rules: Rules = {}) {
-  const { checks, evidence, flagged, sentences } = inspectDraft(c, draft, rules)
-  const lines = sentences.map((sentence) => {
-    // Only the full text of an active claim can account for an entire sentence.
-    // A matching field, reader answer or chapter never clears the surrounding prose.
+  const { checks, units } = inspectDraft(c, draft, rules)
+  const blocks = units.map((unit) => {
+    const { sentence, flags } = unit
+    const heading = unit.heading && HEADINGS.includes(sentence)
     const claim = approvedWording(sentence, rules.pulled)
-    const failed = flagged.has(sentence)
+    const failed = flags.size > 0
     const backing: keyof typeof BACKING = claim ? (failed ? 'restricted' : 'claim') : failed ? 'rejected' : 'prose'
-    const values = claim ? [] : (evidence.get(sentence) ?? []).sort((a, b) => a.start - b.start)
-    return { sentence, backing, values, unverified: !claim }
+    const values = claim ? [] : unit.values.sort((a, b) => a.start - b.start)
+    return { sentence, heading, flags, backing, values, unverified: !claim && !heading }
   })
-  return { checks, lines, unverified: lines.filter((line) => line.unverified).length }
+  const lines = blocks.filter((b) => !b.heading)
+  return { checks, blocks, lines, unverified: lines.filter((line) => line.unverified).length }
 }
+export type Ledger = ReturnType<typeof ledger>

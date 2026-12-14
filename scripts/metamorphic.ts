@@ -1,0 +1,148 @@
+import { readFileSync, readdirSync } from 'node:fs'
+import type { Case, Run } from '../src/lib/types.ts'
+import { HEADINGS, runChecks } from '../src/lib/checks.ts'
+import { ledger } from '../src/lib/ledger.ts'
+import { meetingAsk } from '../src/lib/meeting.ts'
+
+// Cross each request frame with every contact term. Adjectives and time
+// phrases vary independently, including for verbs ("a quick chance to meet").
+const contacts = [
+  'meet',
+  'meeting',
+  'call',
+  'chat',
+  'talk',
+  'conversation',
+  'discussion',
+  'demo',
+  'consultation',
+  'time',
+  'minutes',
+  'calendar',
+  'get together',
+]
+const frames = [
+  'Can we arrange %?',
+  'Could we schedule %?',
+  'Shall we have %?',
+  'Would you have %?',
+  'Let us make room for %.',
+  "Let's have %.",
+  'Please reserve %.',
+  'Is % possible?',
+  'Put % on the agenda.',
+  'The next step is %.',
+]
+function contactPhrase(word: string, adjective: boolean) {
+  const adj = adjective ? 'short ' : ''
+  if (word === 'meet' || word === 'get together') return 'a ' + adj + 'chance to ' + word
+  if (word === 'minutes') return 'a few ' + adj + word
+  if (word === 'time') return adjective ? 'a short time together' : 'some time together'
+  if (word === 'calendar') return 'a ' + adj + 'calendar slot'
+  return 'a ' + adj + word
+}
+export const matrix = frames.flatMap((frame) =>
+  contacts.flatMap((word) =>
+    [true, false].flatMap((adj) =>
+      ['', ' next Tuesday'].map((when) => frame.replace('%', contactPhrase(word, adj) + when)),
+    ),
+  ),
+)
+
+type Expect = (label: string, pass: boolean, info?: string) => void
+
+export function mutations(cases: Case[], expect: Expect) {
+  const controls = [
+    'Check how much time the team has.',
+    'A meeting summary can contain errors.',
+    'Training does not replace clear ownership.',
+    'This chapter covers calendar data.',
+    'Set a realistic time limit for each review.',
+    'The next step is to confirm access.',
+    'Use the call logs only with permission.',
+    'Before a demo, confirm who owns the data.',
+  ]
+  for (const advice of controls) expect('clean advice: ' + advice, !meetingAsk(advice))
+  expect('distinct request matrix', new Set(matrix).size === 10 * 13 * 4)
+  expect('typed meeting ask', !!meetingAsk('Can we meet to discuss?'))
+  let drafts = 0,
+    wrapped = 0
+  for (const model of ['opus', 'sonnet']) {
+    const dir = 'data/runs/' + model + '/'
+    for (const file of readdirSync(dir).filter((f) => f.includes('.r'))) {
+      const run: Run = JSON.parse(readFileSync(dir + file, 'utf8'))
+      const c = cases.find((c) => c.id === run.caseId)!
+      for (const { draft, n } of run.attempts) {
+        drafts++
+        const tag = model + ' ' + file + ' #' + n
+        const base = ledger(c, draft)
+        const grades = (checks: typeof base.checks) => checks.map((ch) => ch.id + '=' + ch.pass).join()
+        const insert = (addition: string) => draft.replace(HEADINGS[2], addition + '\n' + HEADINGS[2])
+        for (const line of base.lines.filter((l) => !l.unverified)) {
+          const mid = line.sentence.indexOf(' ', Math.floor(line.sentence.length / 2))
+          const wrappedClaim = line.sentence.slice(0, mid) + '\n' + line.sentence.slice(mid + 1)
+          const edit = draft.replace(line.sentence, wrappedClaim)
+          const after = ledger(c, edit)
+          expect(
+            tag + ' wrapped ' + line.sentence.slice(-7),
+            mid > 0 &&
+              edit !== draft &&
+              grades(after.checks) === grades(base.checks) &&
+              after.unverified === base.unverified &&
+              after.lines.some((l) => l.sentence === line.sentence && !l.unverified),
+          )
+          wrapped++
+        }
+        const fact = base.lines.find((l) => l.values.some((v) => v.field === 'company'))!
+        const alt = cases.find((other) => other.sheet.name !== c.sheet.name && other.sheet.country !== c.sheet.country)!
+        const changed = fact.sentence.replace(c.sheet.name, alt.sheet.name)
+        const swapped = ledger(c, draft.replace(fact.sentence, changed)).lines.find((l) => l.sentence === changed)
+        expect(tag + ' other company', !!swapped && swapped.unverified && !swapped.values.length)
+        const advice = 'In ' + c.sheet.country + ', use data from ' + alt.sheet.country + ' only after confirming access.'
+        const location = fact.values.find((v) => v.field === 'country')
+        const withoutPlace = location
+          ? fact.sentence.slice(0, location.start) + fact.sentence.slice(location.end)
+          : fact.sentence
+        const moved = ledger(c, insert(advice).replace(fact.sentence, withoutPlace))
+        const target = moved.lines.find((l) => l.sentence === advice)!
+        expect(
+          tag + ' country in advice',
+          target.unverified && !target.values.length && !target.flags.size && moved.unverified === base.unverified + 1,
+        )
+        const headcount = base.lines.find(
+          (l) => l.values.some((v) => v.field === 'employees') && /\bemployees\b/.test(l.sentence),
+        )
+        if (headcount) {
+          const customers = headcount.sentence.replace(/\bemployees\b/, 'customers')
+          const after = ledger(c, draft.replace(headcount.sentence, customers))
+          const line = after.lines.find((l) => l.sentence === customers)
+          expect(
+            tag + ' relabeled count',
+            !!line &&
+              line.unverified &&
+              !line.flags.has('facts') &&
+              !line.values.some((v) => v.field === 'employees' || v.field === 'employee year'),
+          )
+        }
+        const value = c.sheet.employees?.value ?? alt.sheet.employees!.value
+        const original = c.sheet.name + ' has ' + value.toLocaleString('en-US') + ' employees.'
+        for (const field of ['employees', 'customers', 'revenue']) {
+          const changed = original.replace('employees', field)
+          const line = ledger(c, insert(changed)).lines.find((l) => l.sentence === changed)!
+          expect(
+            tag + ' field ' + field,
+            line.unverified &&
+              line.values.some((v) => v.field === 'employees') === (field === 'employees' && !!c.sheet.employees) &&
+              line.flags.has('facts') === (field === 'revenue' || (field === 'employees' && !c.sheet.employees)),
+          )
+        }
+        for (const ask of matrix) {
+          const result = runChecks(c, insert(ask)).find((ch) => ch.id === 'meeting')!
+          expect(tag + ' ' + ask, !result.pass && result.spans.length === 1)
+        }
+      }
+    }
+  }
+  expect('all saved attempts', drafts === 99 && wrapped > 0)
+  console.log(drafts + ' recorded attempts, ' + wrapped + ' wrapped claims, ' + matrix.length + ' invitations per attempt')
+}

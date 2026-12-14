@@ -1,3 +1,5 @@
+import research from '../../data/watchtower.json'
+
 // The spread is an illustration. Headcounts and the decision live in the HTML
 // captions so the same comparison works at phone size and with a screen reader.
 const repeat = (n: number) => Array.from({ length: n }, (_, i) => i)
@@ -207,9 +209,31 @@ function Scene({ name, size, reader = false }: { name: string; size: string; rea
   )
 }
 
+function Research() {
+  const peers = research.reasons.find((r) => r.check === 'peers')!
+  return (
+    <p className="research">
+      {peers.share}% of {research.conversations.toLocaleString('en-US')} buyer conversations flagged {peers.reason}.{' '}
+      <a href={research.url + '#why-buyers-ignore-vendor-content'} target="_blank" rel="noreferrer">
+        Intercept Watchtower
+      </a>
+    </p>
+  )
+}
+
 type Caption = { name: string; employees: number; year?: number; band: string }
 
-export function Book({ reader, peer, match }: { reader: Caption; peer: Caption; match: boolean }) {
+export function Book({
+  reader,
+  peer,
+  match,
+  passage,
+}: {
+  reader: Caption
+  peer: Caption
+  match: boolean
+  passage: string
+}) {
   return (
     <div className="book">
       <Paper />
@@ -218,7 +242,16 @@ export function Book({ reader, peer, match }: { reader: Caption; peer: Caption; 
       {[reader, peer].map((co, i) => (
         <div className={'caption side' + i} key={co.name}>
           <b>{co.name}</b>
-          <span>{co.employees.toLocaleString('en-US')} employees{co.year && ' · ' + co.year}</span>
+          <span>
+            {co.employees.toLocaleString('en-US')} employees{co.year && ' · ' + co.year}
+          </span>
+          {i === 0 ? (
+            <Research />
+          ) : (
+            <q key={passage} className={match ? 'accepted' : 'struck-out'}>
+              {match ? passage : <s>{passage}</s>}
+            </q>
+          )}
         </div>
       ))}
       <div key={peer.name + '-ink'} className={'ink ' + (match ? 'yes' : 'no')}>

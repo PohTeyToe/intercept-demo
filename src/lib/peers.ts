@@ -12,7 +12,15 @@ function story(draft: string, name: string) {
 // Neither a different approved claim nor a matching headcount proves a retry.
 export function compareAttempts(c: Case, run: Run) {
   const [first, retry] = run.attempts
-  if (!first || first.pass || !retry?.pass || !allPass(retry.checks) || !c.sheet.employees || !c.band || c.id !== run.caseId)
+  if (
+    !first ||
+    first.pass ||
+    !retry?.pass ||
+    !allPass(retry.checks) ||
+    !c.sheet.employees ||
+    !c.band ||
+    c.id !== run.caseId
+  )
     return null
   const rejected = first.checks.find((ch) => ch.id === 'peers' && !ch.pass)
   const removed = vendor.customers.find(
@@ -21,7 +29,13 @@ export function compareAttempts(c: Case, run: Run) {
   const retained = vendor.customers.find((p) => story(first.draft, p.name) && story(retry.draft, p.name))
   if (!removed || !retained || removed.band === c.band || retained.band !== c.band) return null
   const reader = { name: c.sheet.name, employees: c.sheet.employees.value, year: c.sheet.employees.year, band: c.band }
-  return { reader, removed, retained, difference: reader.employees - removed.employees }
+  return {
+    reader,
+    removed,
+    retained,
+    difference: reader.employees - removed.employees,
+    passages: [story(first.draft, removed.name)!, story(retry.draft, retained.name)!],
+  }
 }
 
 // Isolate one peer for the what-if control. Only report the peer rule.
