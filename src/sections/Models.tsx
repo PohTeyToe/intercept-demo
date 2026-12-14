@@ -8,16 +8,10 @@ import { bar, barResults, pick, S } from '../stats.ts'
 import { Dialog, External, pct, REPO, secs } from '../ui.tsx'
 
 const qwen = stats(earlierQwen.r1)
-const qwenFailNow = earlierQwen.r1.filter(
-  (r) =>
-    r.outcome !== 'fallback' &&
-    !allPass(
-      runChecks(
-        cases.find((c) => c.id === r.caseId)!,
-        r.shown,
-      ),
-    ),
-).map(r => cases.find(c => c.id === r.caseId)!.sheet.name)
+const qwenFailNow = earlierQwen.r1.flatMap((r) => {
+  const company = cases.find((c) => c.id === r.caseId)!
+  return r.outcome !== 'fallback' && !allPass(runChecks(company, r.shown)) ? [company.sheet.name] : []
+})
 const qwenName = meta.model.replace('qwen', 'Qwen ').replace(':', ' ').replace('b-instruct', 'B Instruct')
 const unit = 1000
 const rows = [
@@ -64,21 +58,18 @@ export function Models() {
       <div className="decision" key={String(local)} aria-live="polite">
         {local ? (
           <>
-            <h3>No tested model fits the client’s cloud yet.</h3>
+            <h3>No pick yet for the client’s cloud.</h3>
             <p>
               Qwen fell back on {qwen.fallback} of {qwen.n} cases ({pct(qwen.fallback, qwen.n)}), above the{' '}
               {bar('fallback').target * 100}% limit.
-              {!qwen.citing && (
-                <> None of its {qwen.n - qwen.fallback} passing drafts cited a vendor claim.</>
-              )}
+              {!qwen.citing && <> None of its {qwen.n - qwen.fallback} passing drafts cited a vendor claim.</>}
             </p>
-            <p>
-              Next I’d test a newer open-weight model and Claude via Bedrock or Vertex AI in the client’s account.
-            </p>
+            <p>Next I’d test a newer open-weight model and Claude via Bedrock or Vertex AI in the client’s account.</p>
           </>
         ) : winner ? (
           <h3>
-            {winner.name.split(' ')[1]} passed this suite{half && ' at under half ' + other.name.split(' ')[1] + '’s estimated cost'}.
+            {winner.name.split(' ')[1]} passed this suite
+            {half && ' at under half ' + other.name.split(' ')[1] + '’s estimated cost'}.
           </h3>
         ) : (
           <h3>No hosted model has cleared every bar with complete cost data.</h3>
@@ -131,8 +122,9 @@ export function Models() {
               </small>
               {key === 'qwen' && (
                 <small className="grading">
-                  Original grades. Today’s checks would reject {qwenFailNow.length} of {s.n - s.fallback} accepted drafts
-                  {qwenFailNow.length > 0 && ' (' + qwenFailNow.join(', ') + ')' }.
+                  I graded Qwen with earlier rules. Today’s checks would reject {qwenFailNow.length} of {s.n - s.fallback}{' '}
+                  accepted drafts
+                  {qwenFailNow.length > 0 && ' (' + qwenFailNow.join(', ') + ')'}.
                 </small>
               )}
             </button>
@@ -140,16 +132,18 @@ export function Models() {
         })}
       </div>
       <p className="small">
-        {noFailed && 'Under the original rules, no rejected draft was selected for a simulated reader.'}{' '}
+        {noFailed && 'Under the original rules, no failed draft reached a simulated reader.'}{' '}
         {stable && (
           <>
-            Both Claude models repeated their results on {repeatCount} of {repeatCount} reruns.
+            Both Claude models repeated their outcomes on {repeatCount} of {repeatCount} reruns.
           </>
         )}
       </p>
       <details>
         <summary>Acceptance bars and run details</summary>
-        <p>Written {acceptance.writtenAt}, before {acceptance.writtenBefore}.</p>
+        <p>
+          Written {acceptance.writtenAt}, before {acceptance.writtenBefore}.
+        </p>
         <ul>
           {acceptance.bars.map((b) => (
             <li key={b.id}>{b.text}</li>
@@ -200,9 +194,7 @@ export function Models() {
             </p>
           ))}
           {detail.key === 'qwen' && (
-            <p>
-              I ran open-weight Qwen locally with Ollama. The estimate scales elapsed time on my machine.
-            </p>
+            <p>I ran open-weight Qwen locally with Ollama. The estimate scales elapsed time on my machine.</p>
           )}
         </Dialog>
       )}

@@ -1,5 +1,5 @@
 import research from '../../data/watchtower.json'
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -39,7 +39,7 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger>['lines'] }) {
   return (
     <div className="evidence">
       <h3>Sentence check</h3>
-      <p className="small">Select a sentence to see what matched.</p>
+      <p className="small">Select a line. Underlines show matched values.</p>
       <div className="strip">
         {lines.map((l, i) => (
           <button
@@ -57,10 +57,15 @@ function Evidence({ lines }: { lines: ReturnType<typeof ledger>['lines'] }) {
           <b className={line.backing}>
             {pos + 1} · {BACKING[line.backing]}
           </b>
-          <p>{line.sentence}</p>
-          {line.unverified && line.values.length > 0 && (
-            <p className="small">Matched values only<br />{line.values.join(' / ')}</p>
-          )}
+          <p>
+            {line.values.map(({ field, start, end }, i) => (
+              <Fragment key={start}>
+                {line.sentence.slice(line.values[i - 1]?.end ?? 0, start)}
+                <u title={field}>{line.sentence.slice(start, end)}</u>
+              </Fragment>
+            ))}
+            {line.sentence.slice(line.values.at(-1)?.end ?? 0)}
+          </p>
         </div>
       )}
     </div>
@@ -81,8 +86,8 @@ function Rules({ checks }: { checks: CheckResult[] }) {
             .filter((r) => r.check === ch.id)
             .map((r) => (
               <p key={r.check} className="small">
-                {r.share}% of {research.conversations.toLocaleString('en-US')} public finance and expense buyer conversations
-                mentioned {r.reason}. <External href={research.url}>Intercept Watchtower</External>
+                {r.share}% of {research.conversations.toLocaleString('en-US')} public finance and expense buyer
+                conversations mentioned {r.reason}. <External href={research.url}>Intercept Watchtower</External>
               </p>
             ))}
           {ch.detail !== 'pass' && <p>{ch.detail}</p>}
@@ -225,7 +230,9 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
                 </p>
               ))}
               {lines.length > 0 && (
-                <p>{unverified} {unverified === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.</p>
+                <p>
+                  {unverified} {unverified === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.
+                </p>
               )}
               {invented && <p className="missed">The checks missed the invented past event.</p>}
             </div>
@@ -292,9 +299,7 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
       )}
       {view === 'copy' && (
         <Dialog title="Approved copy" close={() => setView(null)}>
-          <p className="explain">
-            This preview skips both retries and checks a mock template.
-          </p>
+          <p className="explain">This preview skips both retries and checks a mock template.</p>
           {safeCopy ? <Draft text={copy} /> : <p>Held back. The template failed a check.</p>}
         </Dialog>
       )}

@@ -456,6 +456,12 @@ details[open] {
 .sample b {
   color: var(--tone);
 }
+.sample u {
+  text-underline-offset: 3px;
+  text-decoration-color: #4164ca;
+  color: #274696;
+  font-weight: 570;
+}
 .sample p {
   font-size: 15px;
   margin-top: 3px;
@@ -588,6 +594,7 @@ blockquote {
 }
 .model {
   display: flex;
+  justify-content: flex-start;
   flex-direction: column;
   align-items: stretch;
   gap: 8px;

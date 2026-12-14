@@ -18,11 +18,10 @@ const topics = [
       <>
         <h3>Inside the e-book</h3>
         <p>
-          In Intercept’s AMD e-book, buyers confirm facts before a model writes their snapshot. After two failed retries, they get approved copy.
+          Buyers confirm facts. The AMD e-book writes a snapshot and runs {CHECKS.length - 1} automated checks. After two
+          failed retries, it uses approved copy.
         </p>
-        <p>
-          Intercept gives no model, rule list or fallback rate. I wrote my own {CHECKS.length - 1} checks in TypeScript.
-        </p>
+        <p>Intercept omits the rules, model and fallback rate. I wrote my checks in TypeScript.</p>
         <External href={research.url}>Why buyers skip vendor content</External>
       </>
     ),
@@ -47,8 +46,8 @@ const topics = [
           ].join('\n')}
         </pre>
         <p>
-          Model runs require a signed-in Claude Code CLI. Compare all {cases.length} cases. The tests also flag changes to the
-          opening story.
+          Model runs require a signed-in Claude Code CLI. Compare all {cases.length} cases. The tests also flag changes to
+          the opening story.
         </p>
         <External href={REPO + '/actions/workflows/ci.yml'}>Continuous checks</External>
       </>
@@ -67,8 +66,8 @@ const topics = [
           <li>Copied instructions, bad advice or the wrong tone.</li>
         </ul>
         <p>
-          Watch daily fallback rates. Above {bar('fallback').target * 100}%, inspect rejected drafts and rerun the cases. Sample
-          accepted pages for tone too.
+          Watch daily fallback rates. Above {bar('fallback').target * 100}%, inspect rejected drafts and rerun the cases.
+          Sample accepted pages for tone too.
         </p>
         <a href="#break">Back to the editor</a>
       </>

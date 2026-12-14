@@ -157,61 +157,130 @@ for(const c of cases) {
   const edited = BREAKS[1].apply(fallback(c),c)
   expect('revenue edit is rejected even without a reported figure '+c.id,runChecks(c,edited).some(ch=>ch.id==='facts'&&!ch.pass))
 }
-const kinds = ['meeting','facts','claims','facts','facts']
-for (const [i,action] of BREAKS.entries()) {
-  const draft=action.apply(recorded.shown,nestle)
-  const checks=runChecks(nestle,draft)
-  expect(action.label, kinds[i] ? checks.some(ch=>ch.id===kinds[i]&&!ch.pass)
-    : allPass(checks)&&ledger(nestle,draft).lines.some(l=>l.sentence.includes('left its main business')&&l.backing==='prose'))
+const kinds = ['meeting', 'facts', 'claims', 'facts', 'facts']
+for (const [i, action] of BREAKS.entries()) {
+  const draft = action.apply(recorded.shown, nestle)
+  const checks = runChecks(nestle, draft)
+  expect(
+    action.label,
+    kinds[i]
+      ? checks.some((ch) => ch.id === kinds[i] && !ch.pass)
+      : allPass(checks) &&
+          ledger(nestle, draft).lines.some((l) => l.sentence.includes('left its main business') && l.backing === 'prose'),
+  )
 }
-const approved = ledger(nestle,recorded.shown).lines.find(l=>l.sentence.includes('[N-05]'))!
-expect('exact wording matches',approved.backing==='claim')
-for(const bad of [approved.sentence.replace('61%', '96%'),approved.sentence.replace('N-05','N-99'), 'A made-up line [N-05].']){
-  expect('a citation alone cannot give a line approval',ledger(nestle,bad).lines[0].backing!=='claim')
+const approved = ledger(nestle, recorded.shown).lines.find((l) => l.sentence.includes('[N-05]'))!
+expect('exact wording matches', approved.backing === 'claim')
+for (const bad of [
+  approved.sentence.replace('61%', '96%'),
+  approved.sentence.replace('N-05', 'N-99'),
+  'A made-up line [N-05].',
+]) {
+  expect('a citation alone cannot give a line approval', ledger(nestle, bad).lines[0].backing !== 'claim')
 }
-const withdrawn={pulled:['N-05']}
-expect('withdrawn wording is no longer approved',ledger(nestle,recorded.shown,withdrawn).lines.some(l=>l.sentence===approved.sentence&&l.backing==='rejected'))
-expect('wrong field in a sentence is flagged',ledger(siemens,base.replace('founded in 1847','founded in 2023')).lines.some(l=>l.backing==='rejected'))
-const single=stats([{...recorded,totalCostUsd:0.0481945}])
-expect('reader estimate scales before rounding',estimate(single,10000)==='$482')
-expect('no saved output produces no estimate',estimate(stats([]),1000)==='Unavailable')
-expect('missing checks count against the safety bar',stats([{...recorded,shownChecks:[]}]).failedShown===1)
+const withdrawn = { pulled: ['N-05'] }
+expect(
+  'withdrawn wording is no longer approved',
+  ledger(nestle, recorded.shown, withdrawn).lines.some((l) => l.sentence === approved.sentence && l.backing === 'rejected'),
+)
+expect(
+  'wrong field in a sentence is flagged',
+  ledger(siemens, base.replace('founded in 1847', 'founded in 2023')).lines.some((l) => l.backing === 'rejected'),
+)
+const single = stats([{ ...recorded, totalCostUsd: 0.0481945 }])
+expect('reader estimate scales before rounding', estimate(single, 10000) === '$482')
+expect('no saved output produces no estimate', estimate(stats([]), 1000) === 'Unavailable')
+expect('missing checks count against the safety bar', stats([{ ...recorded, shownChecks: [] }]).failedShown === 1)
 
 // Each edit has a specified outcome and a count independent of the checker.
 for (const trial of [...reviewCases, ...adversarialCases]) {
-  const company = cases.find(c => c.id === trial.id)!
+  const company = cases.find((c) => c.id === trial.id)!
   const { checks, lines, unverified } = ledger(company, trial.draft)
-  const failed = checks.filter(c => !c.pass)
-  const actual = failed.map(c => c.id).join(',')
-  const target = trial.line && lines.find(line => line.sentence === trial.line)
-  const correctLine = !trial.line || (target && (target.backing === 'restricted' || target.unverified))
-  expect(trial.input, !!correctLine && actual === trial.fails.join(',') && unverified === trial.unverified,
-    JSON.stringify({ actual, unverified, failed, target }))
+  const failed = checks.filter((c) => !c.pass)
+  const actual = failed.map((c) => c.id).join(',')
+  const target = trial.line && lines.find((line) => line.sentence === trial.line)
+  const correctLine =
+    !trial.line ||
+    (target &&
+      target.backing === (trial.fails.join() === 'peers' ? 'restricted' : trial.fails.length ? 'rejected' : 'prose'))
+  expect(
+    trial.input,
+    !!correctLine && actual === trial.fails.join(',') && unverified === trial.unverified,
+    JSON.stringify({ actual, unverified, failed, target }),
+  )
 }
 const clean = ledger(nestle, reference)
-expect('field matches are shown separately from prose', clean.lines[0].unverified &&
-  clean.lines[0].values.join('|') === 'company · Nestlé|country · Switzerland|industry · food industry|founded · 1866|employees · 270,000|employee year · 2023|revenue · CHF 89.5 billion|revenue year · 2025')
-expect('only complete claims clear the prose warning', clean.lines.map(l => l.backing).join() === 'prose,claim,claim,claim,claim,prose,prose')
-const editedAmount = ledger(nestle, reference.replace('89.5','89.9')).lines[0]
-expect('only matching fields are listed', editedAmount.values.includes('country · Switzerland') && !editedAmount.values.some(value => value.includes('89.9')))
+function matchedValues(line: (typeof clean.lines)[number]) {
+  return line.values.map((v) => v.field + ' · ' + line.sentence.slice(v.start, v.end))
+}
+expect(
+  'field matches are shown separately from prose',
+  clean.lines[0].unverified &&
+    matchedValues(clean.lines[0]).join('|') ===
+      'company · Nestlé|industry · food industry|country · Switzerland|founded · 1866|employees · 270,000|employee year · 2023|revenue · CHF 89.5 billion|revenue year · 2025',
+)
+expect(
+  'only complete claims clear the prose warning',
+  clean.lines.map((l) => l.backing).join() === 'prose,claim,claim,claim,claim,prose,prose',
+)
+const reusedYear = ledger(nestle, reference + '\nIt reported revenue of 2023.')
+expect(
+  'a wrong revenue figure does not flag the same digits in a valid employee year',
+  reusedYear.lines[0].backing === 'prose' && reusedYear.lines.at(-1)?.backing === 'rejected',
+)
+const editedAmount = ledger(nestle, reference.replace('89.5', '89.9')).lines[0]
+expect(
+  'only matching fields are listed',
+  matchedValues(editedAmount).includes('country · Switzerland') &&
+    !matchedValues(editedAmount).some((value) => value.includes('89.9')),
+)
 const priority = ledger(nestle, 'Training internal teams ends every dispute.').lines[0]
-expect('a matched answer leaves the assertion unverified', priority.unverified && priority.values.includes('priority · Training internal teams'))
+expect(
+  'a matched answer leaves the assertion unverified',
+  priority.unverified && matchedValues(priority).includes('priority · Training internal teams'),
+)
 const rounded = { ...nestle, sheet: { ...nestle.sheet, employees: { value: 270499, year: 2023 } } }
-for (const [amount, matches] of [['270,000',false],['about 270,000',true],['270k',true],['270.0k',false],['270,499',true],['roughly 271,000',false]] as const) {
-  expect('employee precision ' + amount, allPass(runChecks(rounded,reference.replace('270,000',amount))) === matches)
+for (const [amount, matches] of [
+  ['270,000', false],
+  ['about 270,000', true],
+  ['270k', true],
+  ['270.0k', false],
+  ['270,499', true],
+  ['roughly 271,000', false],
+] as const) {
+  expect('employee precision ' + amount, allPass(runChecks(rounded, reference.replace('270,000', amount))) === matches)
 }
 
 const qwenDir = 'data/earlier/qwen/'
-const accepted: Run[] = readdirSync(qwenDir).filter(f => f.endsWith('.r1.json'))
-  .map(f => JSON.parse(readFileSync(qwenDir + f, 'utf8'))).filter(r => r.outcome !== 'fallback')
-const held = accepted.filter(r => !allPass(runChecks(cases.find(c => c.id === r.caseId)!, r.shown)))
-expect('earlier Qwen grades stay distinct from current rules', accepted.length === 32 &&
-  held.map(r => r.caseId).sort().join() === 'accenture,bosch,leica')
-const air = cases.find(c => c.id === 'lufthansa-early')!
-const airDraft = ledger(air, accepted.find(r => r.caseId === air.id)!.shown)
-for (const verb of ['Explore','Evaluate']) {
-  expect(verb + ' is not a name', allPass(airDraft.checks) && airDraft.lines.some(l => l.sentence.includes(verb) && l.backing === 'prose'))
+const accepted: Run[] = readdirSync(qwenDir)
+  .filter((f) => f.endsWith('.r1.json'))
+  .map((f) => JSON.parse(readFileSync(qwenDir + f, 'utf8')))
+  .filter((r) => r.outcome !== 'fallback')
+const held = accepted.filter(
+  (r) =>
+    !allPass(
+      runChecks(
+        cases.find((c) => c.id === r.caseId)!,
+        r.shown,
+      ),
+    ),
+)
+expect(
+  'earlier Qwen grades stay distinct from current rules',
+  accepted.length === 32 &&
+    held
+      .map((r) => r.caseId)
+      .sort()
+      .join() === 'accenture,bosch,leica',
+)
+const air = cases.find((c) => c.id === 'lufthansa-early')!
+const airDraft = ledger(air, accepted.find((r) => r.caseId === air.id)!.shown)
+for (const verb of ['Explore', 'Evaluate']) {
+  expect(
+    verb + ' is not a name',
+    allPass(airDraft.checks) && airDraft.lines.some((l) => l.sentence.includes(verb) && l.backing === 'prose'),
+  )
 }
 console.log(reviewCases.length + ' review cases, ' + adversarialCases.length + ' additional adversarial cases')
-console.log(failures ?`${failures} failures` : tests + " self-tests passed")
+console.log(failures ? `${failures} failures` : tests + ' self-tests passed')
 process.exit(failures ? 1 : 0)

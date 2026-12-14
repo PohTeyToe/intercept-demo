@@ -73,7 +73,6 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
             <LibraryBig /> All drafts
           </p>
           <h2>Pull a claim</h2>
-          <p>Which drafts need a rewrite?</p>
         </div>
         <button className="outline" onClick={reset}>
           <RotateCcw size={16} /> Reset rules
@@ -82,12 +81,12 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
       <div className="withdraw">
         <div>
           <label>
-            Mock claims library
+            Mock claims by draft count
             <select value={chosen.id} onChange={(e) => setChosen(library.find((cl) => cl.id === e.target.value)!)}>
               {library.map((cl) => (
                 <option key={cl.id} value={cl.id}>
                   {pulled.includes(cl.id) ? '× ' : ''}
-                  {cl.customer ?? topics[cl.id]} · {cl.uses} drafts · {cl.id}
+                  {cl.id} {cl.customer ?? topics[cl.id]} ({cl.uses})
                 </option>
               ))}
             </select>
@@ -155,7 +154,7 @@ export function Suite({ pulled, stage, onPull, onOpen, reset }: Props) {
         ))}
       </div>
       <p className="small">
-        Open a book to edit. Stage changes affect both models. Typing affects one draft.
+        Open a draft to edit. Stage changes affect both models.
       </p>
     </section>
   )
