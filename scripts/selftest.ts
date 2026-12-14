@@ -344,7 +344,24 @@ for (const [input, fields, factsFail = false] of [
     actual,
   )
 }
+for (const advice of ['The meeting notes show...', 'Call volume fell...', 'Book the training room.']) {
+  const draft = reference.replace('## Where to start', advice + '\n## Where to start')
+  const result = ledger(nestle, draft)
+  expect(advice, allPass(result.checks) && result.lines.some((l) => l.sentence === advice && l.unverified))
+}
 for (const invitation of [
+  'Can we meet next Tuesday to talk about your AI plan?',
+  'Can we meet tomorrow to discuss pricing?',
+  'Want to hop on a call?',
+  'Any interest in a quick video call?',
+  'When would be a good time for a quick chat?',
+  'Book a call with an engineer.',
+  'Time for a demo?',
+  'A quick call this week?',
+  'Interested in a walkthrough?',
+  'Can we meet on a call?',
+  'Please schedule a video call for tomorrow afternoon.',
+  'Can we meet in two weeks at ten by phone?',
   'Can we call tomorrow?',
   'Can we meet you on Thursday?',
   'May I speak to you?',
@@ -367,7 +384,9 @@ nonContact(cases, expect)
 mutations(cases, expect)
 console.log(tests - beforeGenerated + ' assertions in the generated suites')
 expect('separate invitation set', new Set(invitations).size >= 40 && invitations.every((ask) => !matrix.includes(ask)))
-for (const ask of scoreInvitations(nestle)) {
+const misses = scoreInvitations(nestle)
+expect('at least 30 separate invitations caught', invitations.length - misses.length >= 30)
+for (const ask of misses) {
   const result = ledger(nestle, reference.replace('## Where to start', ask + '\n## Where to start'))
   expect(
     'misses remain unverified: ' + ask,

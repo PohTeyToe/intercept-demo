@@ -10,6 +10,7 @@ import { Book } from './Book.tsx'
 const nestle = cases.find((c) => c.id === 'nestle')!
 const run = runFor('opus', nestle.id)!
 const { reader, removed, retained, difference, passages } = compareAttempts(nestle, run)!
+const retryLabel = `Recorded retry: ${removed.name.split(' ')[0]} dropped, ${retained.name.split(' ')[0]} kept (${retained.employees.toLocaleString('en-US')} employees)`
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 // Compare an insertion against the accepted draft, so the format gate,
@@ -89,7 +90,7 @@ export function Proof() {
         <div>
           <p className="kicker">
             <span className="signal" />
-            {custom ? 'Your comparison' : index ? 'Recorded retry' : 'Recorded first draft'}
+            <span>{custom ? 'Your comparison' : index ? retryLabel : 'Recorded first draft'}</span>
           </p>
           <h1>
             {custom ? (
@@ -97,12 +98,6 @@ export function Proof() {
                 This peer has
                 <br />
                 <em>{peerHeadline(reader.employees, peer.employees, false)}</em>
-              </>
-            ) : index ? (
-              <>
-                The next draft
-                <br />
-                <em>dropped Calder.</em>
               </>
             ) : (
               <>

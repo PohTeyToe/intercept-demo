@@ -30,7 +30,7 @@ For development use `npm run dev`. CI runs the self-tests, the recording recheck
 
 The [editor tests](scripts/review-inputs.ts) and [sentence tests](scripts/review-sentences.ts) cover soft wraps, quotes, citation placement and ambiguous figures. [Generated edits](scripts/metamorphic.ts) exercise 520 different invitations in every Claude attempt. [Negative controls](scripts/non-contact.ts) cross request frames with ordinary tasks and insert other companies around the sheet values. The tests compare the exact 849 highlights with a digest captured at `552fb3b`, then add words to each of the 227 marked sentences and require the highlights to disappear.
 
-The [contact rule](src/lib/meeting.ts) accepts a complete request or offer with a contact action and a compatible object. It caught 7 of the [50 separate invitations](scripts/invitations.ts). The test prints the 43 misses and checks that each stays marked as unverified. Ordinary English requests can slip through. A person still needs to read the draft.
+The [contact rule](src/lib/meeting.ts) checks the action and its object before accepting a time, participant, medium or purpose. It also recognizes short invitations such as “A quick call this week?” It caught 36 of the [50 evaluation requests](scripts/invitations.ts) and flagged none of the 500 generated non-contact sentences. The test prints the 14 misses and checks that each stays marked as unverified. A person still needs to read the draft.
 
 ## Evidence and limits
 

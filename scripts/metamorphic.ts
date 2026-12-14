@@ -51,9 +51,47 @@ export const matrix = frames.flatMap((frame) =>
   ),
 )
 
+// Check that adding context preserves a contact request. The topic is
+// deliberately unrelated to sales, pricing or the fixture's vocabulary.
+const contactActions = [
+  'Can we meet',
+  'Could you talk',
+  'Shall we speak',
+  'Can we chat',
+  'Let’s connect',
+  'Can we sync',
+  'Let us catch up',
+  'Please get in touch',
+  'Want to hop on a call',
+  'Can we jump on a call',
+  'Can I call you',
+  'Could we book a meeting',
+  'Can we schedule a demo',
+  'Can we set up a video call',
+  'Could we arrange a walkthrough',
+  'Shall we grab coffee',
+  'Would you have fifteen minutes',
+  'Could you spare half an hour',
+  'Can we book some time on my calendar',
+]
+const contexts = [
+  'tomorrow to discuss pricing',
+  'next Tuesday to talk about your AI plan',
+  'next week with our team',
+  'this afternoon over Zoom',
+  'on Friday at ten',
+  'when you have a moment',
+  'by phone regarding the manuscript',
+  'on 2027-01-12 at 9:30 am',
+  'about changes to the bus timetable',
+  'so we can finish the seating chart',
+]
+export const contextualAsks = contactActions.flatMap((action) => contexts.map((context) => action + ' ' + context + '?'))
+
 type Expect = (label: string, pass: boolean, info?: string) => void
 
 export function mutations(cases: Case[], expect: Expect) {
+  for (const ask of contextualAsks) expect('contact in context: ' + ask, !!meetingAsk(ask))
   const controls = [
     'Check how much time the team has.',
     'A meeting summary can contain errors.',

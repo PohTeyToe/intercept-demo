@@ -64,6 +64,68 @@ const frames = [
 ]
 export const advice = frames.flatMap((frame) => actions.map(frame))
 
+// An event can modify a work product ("a call log"), or be the subject
+// of a report. A meeting-related preposition cannot turn it into contact.
+const records = [
+  'meeting notes',
+  'call volume',
+  'chat history',
+  'demo data',
+  'video call transcripts',
+  'coffee orders',
+  'meeting minutes',
+  'call duration',
+  'walkthrough recordings',
+  'calendar data',
+]
+const tasks = [
+  'Schedule the data refresh',
+  'Book the training room',
+  'Set up the pipeline',
+  'Arrange a call recording export',
+  'Set up a chat channel',
+  'Schedule a meeting room inspection',
+  'Book a demo booth',
+  'Grab a coffee filter',
+  'Schedule a video call quality test',
+  'Set up a walkthrough template',
+]
+const operations = [
+  'meet the requirements',
+  'meet its deadline',
+  'meet demand',
+  'connect to the server',
+  'sync the meeting notes',
+  'call the function',
+  'have a call log ready',
+  'schedule a data backup',
+  'set up a meeting reminder',
+  'book a training venue',
+]
+export const nonInvitations = [
+  ...records.flatMap((noun) => [
+    'The ' + noun + ' changed after the review.',
+    'Could we check the ' + noun + ' on Friday?',
+    'Do you have the ' + noun + ' with you?',
+    'Please review the ' + noun + ' before the demo.',
+    'Any interest in a report about ' + noun + '?',
+  ]),
+  ...tasks.flatMap((task) =>
+    [
+      'for Friday',
+      'before the demo data arrives',
+      'on Tuesday',
+      'to prepare for the call',
+      'so we can review the meeting notes',
+    ].map((tail) => task + ' ' + tail + '.'),
+  ),
+  ...operations.flatMap((task) =>
+    ['tomorrow', 'at ten', 'next month', 'before the meeting', 'so the demo works'].map(
+      (tail) => 'Can we ' + task + ' ' + tail + '?',
+    ),
+  ),
+]
+
 // Exercise each actual sheet field, including rounded and unrounded
 // numbers. The selected company reports or compares someone else's data.
 function otherOwners(c: Case) {
@@ -90,7 +152,9 @@ function otherOwners(c: Case) {
 
 export function nonContact(cases: Case[], expect: Expect) {
   const nestle = cases.find((c) => c.id === 'nestle')!
-  for (const input of advice) {
+  const negatives = [...advice, ...nonInvitations]
+  expect('distinct non-contact inputs', new Set(negatives).size === 500 && nonInvitations.length === 150)
+  for (const input of negatives) {
     const draft = reference.replace(HEADINGS[2], input + '\n' + HEADINGS[2])
     const result = ledger(nestle, draft)
     const line = result.lines.find((line) => line.sentence === input)
@@ -110,8 +174,8 @@ export function nonContact(cases: Case[], expect: Expect) {
   }
   expect('coverage across frames and fields', new Set(advice).size >= 300 && distinct.size >= 300)
   console.log(
-    advice.length +
-      ' non-contact requests, ' +
+    negatives.length +
+      ' non-contact sentences, ' +
       distinct.size +
       ' distinct ownership probes (' +
       total +
