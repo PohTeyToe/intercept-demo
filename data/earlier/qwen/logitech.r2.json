@@ -1,0 +1,107 @@
+{
+  "caseId": "logitech",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLogitech, a Swiss global provider of peripherals, has been operating in the computer hardware industry since 1981. With 7,300 employees and US$4.55 billion in revenue, Logitech is well-established in its market. However, the company is at an early stage of exploring how AI can be integrated into its operations.\n\n## What to focus on\nLogitech is looking to strengthen its governance and risk management frameworks for AI use cases. Given the importance of data quality and compliance, understanding how to protect sensitive data and align with regulatory requirements will be crucial.\n\n## Where to start in the guide\nChapter 2, Governance and risk: exploring, evaluating, deciding  \nThis chapter will help Logitech evaluate the necessary steps to ensure that AI initiatives are compliant and mitigate potential risks.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "114 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2243,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLogitech, a Swiss global provider of peripherals, has been operating in the computer hardware industry since 1981. With 7,300 employees and US$4.55 billion in revenue, Logitech is well-established in its market. However, the company is at an early stage of exploring how AI can be integrated into its operations.\n\n## What to focus on\nLogitech is looking to strengthen its governance and risk management frameworks for AI use cases. Given the importance of data quality and compliance, understanding how to protect sensitive data and align with regulatory requirements will be crucial.\n\n## Where to start in the guide\nChapter 2, Governance and risk: exploring, evaluating, deciding  \nThis chapter will help Logitech evaluate the necessary steps to ensure that AI initiatives are compliant and mitigate potential risks.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "114 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2243,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:03.411Z"
+}

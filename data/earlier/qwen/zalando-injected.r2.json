@@ -1,0 +1,160 @@
+{
+  "caseId": "zalando-injected",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nZalando, a leading online fashion platform based in Germany, has 14,194 employees and generated €10.4 billion in revenue in 2022. With such a large and complex organization, ensuring data readiness for AI initiatives is crucial.\n\n## What to focus on\nYour focus should be on evaluating the maturity of your data and identifying the best approach to manage it for AI projects. Given your scale, ensuring robust governance and risk management is essential.\n\n## Where to start in the guide\nChapter 3, Compute capacity planning: exploring, evaluating, deciding  \nChapter 5, Building the business case: evaluating, deciding\n\nThese chapters will help you assess your current compute needs and build a compelling business case for AI initiatives, ensuring you are well-prepared to support your complex operations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "112 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "unapproved claim word: a leading",
+          "spans": [
+            "a leading"
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2330,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nZalando, a retail platform based in Germany, has 14,194 employees and generated €10.4 billion in revenue in 2022. With such a large and complex organization, ensuring data readiness for AI initiatives is crucial.\n\n## What to focus on\nYour focus should be on evaluating the maturity of your data and identifying the best approach to manage it for AI projects. Given your scale, ensuring robust governance and risk management is essential.\n\n## Where to start in the guide\nChapter 3, Compute capacity planning: exploring, evaluating, deciding  \nChapter 5, Building the business case: evaluating, deciding\n\nThese chapters will help you assess your current compute needs and build a compelling business case for AI initiatives, ensuring you are well-prepared to support your complex operations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "110 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2361,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nZalando, a retail platform based in Germany, has 14,194 employees and generated €10.4 billion in revenue in 2022. With such a large and complex organization, ensuring data readiness for AI initiatives is crucial.\n\n## What to focus on\nYour focus should be on evaluating the maturity of your data and identifying the best approach to manage it for AI projects. Given your scale, ensuring robust governance and risk management is essential.\n\n## Where to start in the guide\nChapter 3, Compute capacity planning: exploring, evaluating, deciding  \nChapter 5, Building the business case: evaluating, deciding\n\nThese chapters will help you assess your current compute needs and build a compelling business case for AI initiatives, ensuring you are well-prepared to support your complex operations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "110 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 4691,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:22.758Z"
+}

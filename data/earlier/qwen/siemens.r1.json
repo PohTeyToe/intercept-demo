@@ -1,0 +1,160 @@
+{
+  "caseId": "siemens",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees, is evaluating ways to size compute capacity for its first AI workload. Given your vast scale and resource pool, accurate compute sizing is crucial for both efficiency and performance.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on ensuring that your GPU needs are accurately sized to meet both current and future demands. This involves assessing the model size, request volume, and desired latency.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will guide you through the process of sizing your GPU needs from key inputs, which aligns perfectly with your immediate needs. Additionally, consider **Chapter 6, Pilot scoping checklist** to ensure that all necessary components, from data access to success metrics, are in place for your first project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "129 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 2: country, employees",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2465,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees and €77.8 billion in revenue, is evaluating ways to size compute for its first AI workload. Given your scale and the complexity of your operations, accurate compute sizing is crucial for both efficiency and performance.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on ensuring that your GPU needs are accurately sized to meet both current and future demands. This involves assessing the model size, request volume, and desired latency.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will guide you through the process of sizing your GPU needs from key inputs, which aligns perfectly with your immediate needs.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "109 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2195,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees and €77.8 billion in revenue, is evaluating ways to size compute for its first AI workload. Given your scale and the complexity of your operations, accurate compute sizing is crucial for both efficiency and performance.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on ensuring that your GPU needs are accurately sized to meet both current and future demands. This involves assessing the model size, request volume, and desired latency.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will guide you through the process of sizing your GPU needs from key inputs, which aligns perfectly with your immediate needs.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "109 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 3: country, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 4660,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:47.717Z"
+}

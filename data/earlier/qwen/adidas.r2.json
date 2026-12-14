@@ -1,0 +1,107 @@
+{
+  "caseId": "adidas",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAdidas, a German multinational corporation founded in 1924, has a workforce of 59,030 employees and generated €21.4 billion in revenue in 2023. As a leader in the textile industry, Adidas is focused on leveraging AI to enhance its operations and customer experiences.\n\n## What to focus on\nAs Adidas evaluates AI readiness, the key focus areas should be on ensuring robust data foundations and governance. With such a large organization, addressing data quality and lineage will be crucial for successful AI implementations.\n\n## Where to start in the guide\nTo get started, review Chapter 2, **Governance and risk: exploring, evaluating, deciding**. This will help you understand how to align your data governance practices with EU AI Act risk tiers and ensure compliance. Additionally, Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**, will assist in sizing your GPU needs accurately to support your AI initiatives.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "132 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2670,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAdidas, a German multinational corporation founded in 1924, has a workforce of 59,030 employees and generated €21.4 billion in revenue in 2023. As a leader in the textile industry, Adidas is focused on leveraging AI to enhance its operations and customer experiences.\n\n## What to focus on\nAs Adidas evaluates AI readiness, the key focus areas should be on ensuring robust data foundations and governance. With such a large organization, addressing data quality and lineage will be crucial for successful AI implementations.\n\n## Where to start in the guide\nTo get started, review Chapter 2, **Governance and risk: exploring, evaluating, deciding**. This will help you understand how to align your data governance practices with EU AI Act risk tiers and ensure compliance. Additionally, Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**, will assist in sizing your GPU needs accurately to support your AI initiatives.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "132 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2670,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:08.422Z"
+}

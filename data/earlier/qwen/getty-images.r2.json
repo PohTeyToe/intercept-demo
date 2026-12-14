@@ -1,0 +1,107 @@
+{
+  "caseId": "getty-images",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nGetty Images, an American visual media company founded in 1995, has 1,700 employees and reported a revenue of US$981 million in 2025. As a mid-sized organization, Getty Images is evaluating its AI readiness to support a first workload.\n\n## What to focus on\nGetty Images is primarily focused on understanding the compute requirements for their first AI project. Given the scale of your operations, accurately sizing the GPU capacity is crucial to ensure performance and efficiency.\n\n## Where to start in the guide\nTo get started, review **Chapter 3, Compute capacity planning**: exploring, evaluating, deciding. This chapter will help you size the GPU needs from inputs such as model size, request volume, and latency target, ensuring that your first AI project is well-prepared.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "111 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2284,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nGetty Images, an American visual media company founded in 1995, has 1,700 employees and reported a revenue of US$981 million in 2025. As a mid-sized organization, Getty Images is evaluating its AI readiness to support a first workload.\n\n## What to focus on\nGetty Images is primarily focused on understanding the compute requirements for their first AI project. Given the scale of your operations, accurately sizing the GPU capacity is crucial to ensure performance and efficiency.\n\n## Where to start in the guide\nTo get started, review **Chapter 3, Compute capacity planning**: exploring, evaluating, deciding. This chapter will help you size the GPU needs from inputs such as model size, request volume, and latency target, ensuring that your first AI project is well-prepared.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "111 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2284,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:05.700Z"
+}

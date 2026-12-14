@@ -1,0 +1,107 @@
+{
+  "caseId": "telefonica",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nTelefónica, a telecommunications giant based in Madrid, Spain, with a workforce of over 104,000 employees and a revenue of €40.7 billion, is at a crucial stage in its AI readiness journey. Founded in 1924, Telefónica has a rich history and now aims to integrate AI into its operations to enhance efficiency and innovation.\n\n## What to focus on\nGiven Telefónica's size and the critical nature of data governance and risk in your industry, ensuring robust AI use cases is paramount. You need to establish clear frameworks for data handling, risk management, and compliance to safeguard sensitive information and maintain trust.\n\n## Where to start in the guide\nTo address governance and risk effectively, start with **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will guide you through the necessary steps to set up comprehensive governance templates and risk management practices that align with EU regulations and industry best practices.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "139 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, employees, revenue, founded, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2733,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nTelefónica, a telecommunications giant based in Madrid, Spain, with a workforce of over 104,000 employees and a revenue of €40.7 billion, is at a crucial stage in its AI readiness journey. Founded in 1924, Telefónica has a rich history and now aims to integrate AI into its operations to enhance efficiency and innovation.\n\n## What to focus on\nGiven Telefónica's size and the critical nature of data governance and risk in your industry, ensuring robust AI use cases is paramount. You need to establish clear frameworks for data handling, risk management, and compliance to safeguard sensitive information and maintain trust.\n\n## Where to start in the guide\nTo address governance and risk effectively, start with **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will guide you through the necessary steps to set up comprehensive governance templates and risk management practices that align with EU regulations and industry best practices.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "139 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, employees, revenue, founded, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2733,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:22.130Z"
+}

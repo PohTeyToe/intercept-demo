@@ -1,0 +1,162 @@
+{
+  "caseId": "siemens",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees and €77.8 billion in revenue, is evaluating its AI readiness. Given your scale, compute capacity planning is crucial for successfully deploying your first AI workload.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on accurately estimating the GPU needs based on the model size, request volume, and latency target. This will ensure your deployment is optimized for performance and efficiency from the outset.\n\n## Where to start in the guide\nChapter 6, **Pilot Scoping Checklist**: Start by reviewing the 20-item checklist to cover all critical aspects, from data access to success metrics. This will help you define a robust scope for your pilot and ensure all necessary components are in place.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "113 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "number not on the facts sheet: 20",
+          "spans": [
+            "20"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2284,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees and €77.8 billion in revenue, is evaluating its AI readiness. Given your scale, compute capacity planning is crucial for successfully deploying your first AI workload.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on accurately estimating the GPU needs based on the model size, request volume, and latency target. This will ensure your deployment is optimized for performance and efficiency from the outset.\n\n## Where to start in the guide\nChapter 3, **Compute Capacity Planning**: Start by reviewing the guide on sizing GPU needs. This will help you accurately estimate the compute resources required for your first AI workload, ensuring optimal performance and efficiency. Chapter 5, **Building the Business Case**: Also consider reviewing this chapter to understand the financial and operational benefits of managed compute versus owned infrastructure.\n\nChapter 3, Compute Capacity Planning; Chapter 5, Building the Business Case",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "141 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2717,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nSiemens, a German multinational conglomerate with 320,000 employees and €77.8 billion in revenue, is evaluating its AI readiness. Given your scale, compute capacity planning is crucial for successfully deploying your first AI workload.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on accurately estimating the GPU needs based on the model size, request volume, and latency target. This will ensure your deployment is optimized for performance and efficiency from the outset.\n\n## Where to start in the guide\nChapter 3, **Compute Capacity Planning**: Start by reviewing the guide on sizing GPU needs. This will help you accurately estimate the compute resources required for your first AI workload, ensuring optimal performance and efficiency. Chapter 5, **Building the Business Case**: Also consider reviewing this chapter to understand the financial and operational benefits of managed compute versus owned infrastructure.\n\nChapter 3, Compute Capacity Planning; Chapter 5, Building the Business Case",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "141 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 3: country, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 5001,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:15.664Z"
+}

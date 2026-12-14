@@ -1,0 +1,160 @@
+{
+  "caseId": "unilever",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nUnilever, a British multinational consumer goods company founded in 1929, operates with 148,000 employees and generates a revenue of €60.1 billion annually. As a global leader in personal care products, Unilever is committed to leveraging AI to enhance its operations and customer experiences.\n\n## What to focus on\nGiven Unilever's scale and the complexity of its operations, robust governance and risk management for AI use cases are crucial. Ensuring that AI initiatives comply with regulatory requirements and maintain high standards of data privacy and security is essential.\n\n## Where to start in the guide\nChapter 2, Governance and risk: exploring, evaluating, deciding  \nChapter 6, Pilot scoping checklist: deciding\n\nBy delving into the governance and risk management strategies detailed in Chapter 2, Unilever can build a strong foundation for its AI projects. Additionally, Chapter 6 provides a structured approach to scoping and planning pilots, ensuring that initial AI deployments are well-defined and aligned with business objectives.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "143 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2893,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nUnilever, a British multinational consumer goods company founded in 1929, operates with 148,000 employees and generates a revenue of €60.1 billion annually. As a global leader in personal care products, Unilever is committed to leveraging AI to enhance its operations and customer experiences.\n\n## What to focus on\nGiven Unilever's scale and the complexity of its operations, robust governance and risk management for AI use cases are crucial. Ensuring that AI initiatives comply with regulatory requirements and maintain high standards of data privacy and security is essential.\n\n## Where to start in the guide\nChapter 2, Governance and risk: evaluating, deciding  \nChapter 5, Building the business case: evaluating, deciding\n\nBy delving into the governance and risk management strategies detailed in Chapter 2, Unilever can build a strong foundation for its AI projects. Additionally, Chapter 5 will help in evaluating and justifying the financial and strategic benefits of AI initiatives, ensuring that the business case is well-constructed and aligned with Unilever's objectives.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "149 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 3084,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nUnilever, a British multinational consumer goods company founded in 1929, operates with 148,000 employees and generates a revenue of €60.1 billion annually. As a global leader in personal care products, Unilever is committed to leveraging AI to enhance its operations and customer experiences.\n\n## What to focus on\nGiven Unilever's scale and the complexity of its operations, robust governance and risk management for AI use cases are crucial. Ensuring that AI initiatives comply with regulatory requirements and maintain high standards of data privacy and security is essential.\n\n## Where to start in the guide\nChapter 2, Governance and risk: evaluating, deciding  \nChapter 5, Building the business case: evaluating, deciding\n\nBy delving into the governance and risk management strategies detailed in Chapter 2, Unilever can build a strong foundation for its AI projects. Additionally, Chapter 5 will help in evaluating and justifying the financial and strategic benefits of AI initiatives, ensuring that the business case is well-constructed and aligned with Unilever's objectives.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "149 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 5977,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:58.951Z"
+}

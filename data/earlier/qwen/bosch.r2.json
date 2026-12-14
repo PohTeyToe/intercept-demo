@@ -1,0 +1,107 @@
+{
+  "caseId": "bosch",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBosch, a German manufacturing giant with over 413,000 employees, operates in the semiconductor industry and reported revenues of €91 billion in 2025. As a large company, Bosch is already well-resourced and has significant data assets that could be leveraged for AI initiatives.\n\n## What to focus on\nWhen exploring AI readiness, Bosch should focus on ensuring robust data foundations. Given the scale of operations, addressing data lineage, quality, and access is crucial. Additionally, evaluating governance and risk frameworks will help manage the complexities associated with large-scale AI deployments.\n\n## Where to start in the guide\nTo get started, read Chapter 2, Governance and risk: exploring, evaluating, deciding. This will help you understand the critical aspects of risk management and compliance, which are essential for any AI project in a large enterprise.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2395,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nBosch, a German manufacturing giant with over 413,000 employees, operates in the semiconductor industry and reported revenues of €91 billion in 2025. As a large company, Bosch is already well-resourced and has significant data assets that could be leveraged for AI initiatives.\n\n## What to focus on\nWhen exploring AI readiness, Bosch should focus on ensuring robust data foundations. Given the scale of operations, addressing data lineage, quality, and access is crucial. Additionally, evaluating governance and risk frameworks will help manage the complexities associated with large-scale AI deployments.\n\n## Where to start in the guide\nTo get started, read Chapter 2, Governance and risk: exploring, evaluating, deciding. This will help you understand the critical aspects of risk management and compliance, which are essential for any AI project in a large enterprise.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "119 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2395,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:18.063Z"
+}

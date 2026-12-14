@@ -1,0 +1,160 @@
+{
+  "caseId": "patrizia",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nPatrizia, an investment manager in the real estate market across Europe, was founded in 1984 and has 987 employees. In 2023, the company reported a revenue of €292 million. Your interest in training internal teams is a clear sign you are in the early stages of exploring AI readiness.\n\n## What to focus on\nAs you explore AI readiness, focus on understanding the foundational steps necessary to prepare your teams for AI adoption. Specifically, you should prioritize training your internal staff to ensure they are equipped to handle the challenges and opportunities that AI brings.\n\n## Where to start in the guide\nTo begin, start with Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will help you determine the right compute resources for your AI projects based on your specific needs, ensuring you have the right foundation in place. Additionally, Chapter 9, **Skills and operating model: exploring, evaluating, deciding** will guide you through the process of training your internal teams, which is a critical step for your exploration phase.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "159 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "no chapter 9 in the guide",
+          "spans": [
+            "Chapter 9"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2964,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nPatrizia, an investment manager in the real estate market across Europe, was founded in 1984 and has 987 employees. In 2023, the company reported a revenue of €292 million. Your interest in training internal teams is a clear sign you are in the early stages of exploring AI readiness.\n\n## What to focus on\nAs you explore AI readiness, focus on understanding the foundational steps necessary to prepare your teams for AI adoption. Specifically, you should prioritize training your internal staff to ensure they are equipped to handle the challenges and opportunities that AI brings.\n\n## Where to start in the guide\nTo begin, start with Chapter 4, **Skills and operating model: exploring, evaluating, deciding**. This chapter will guide you through the process of training your internal teams, which is a critical step for your exploration phase. Additionally, you may find Chapter 2, **Governance and risk: exploring, evaluating, deciding**, useful as it covers important aspects of setting up governance and risk frameworks, which are essential for managing AI projects.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "157 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 3089,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nPatrizia, an investment manager in the real estate market across Europe, was founded in 1984 and has 987 employees. In 2023, the company reported a revenue of €292 million. Your interest in training internal teams is a clear sign you are in the early stages of exploring AI readiness.\n\n## What to focus on\nAs you explore AI readiness, focus on understanding the foundational steps necessary to prepare your teams for AI adoption. Specifically, you should prioritize training your internal staff to ensure they are equipped to handle the challenges and opportunities that AI brings.\n\n## Where to start in the guide\nTo begin, start with Chapter 4, **Skills and operating model: exploring, evaluating, deciding**. This chapter will guide you through the process of training your internal teams, which is a critical step for your exploration phase. Additionally, you may find Chapter 2, **Governance and risk: exploring, evaluating, deciding**, useful as it covers important aspects of setting up governance and risk frameworks, which are essential for managing AI projects.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "157 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6053,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:38.190Z"
+}

@@ -1,0 +1,107 @@
+{
+  "caseId": "vestas",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nVestas, a global manufacturer of wind turbines based in Denmark, has a strong presence in the wind power industry with 29,000 employees and €14.5 billion in revenue. As a large company, Vestas is well-positioned to leverage AI for optimizing its operations, such as maintenance and forecasting.\n\n## What to focus on\nGiven your interest in sizing compute for your first AI workload, you should focus on ensuring that your data is ready and well-organized. This will set the stage for accurate and efficient compute sizing.\n\n## Where to start in the guide\nChapter 3, Compute capacity planning: Explore how to size your GPU needs from key inputs like model size, request volume, and latency target. This will help you prepare for your first AI project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "113 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2227,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nVestas, a global manufacturer of wind turbines based in Denmark, has a strong presence in the wind power industry with 29,000 employees and €14.5 billion in revenue. As a large company, Vestas is well-positioned to leverage AI for optimizing its operations, such as maintenance and forecasting.\n\n## What to focus on\nGiven your interest in sizing compute for your first AI workload, you should focus on ensuring that your data is ready and well-organized. This will set the stage for accurate and efficient compute sizing.\n\n## Where to start in the guide\nChapter 3, Compute capacity planning: Explore how to size your GPU needs from key inputs like model size, request volume, and latency target. This will help you prepare for your first AI project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "113 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2227,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:10.657Z"
+}

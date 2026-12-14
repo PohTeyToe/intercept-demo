@@ -52,7 +52,13 @@ for (const k of Object.keys(runs)) {
 export const meta: Record<string, (typeof metaFiles)[string]> = {}
 for (const [path, m] of Object.entries(metaFiles)) meta[keyOf(path)] = m
 
-export const runFor = (model: string, caseId: string, rep = 1) =>
+/** An earlier recorded run (Dec 12, prompt v3, checks v5) of the open-weight Qwen 2.5 7B. Shown only in the model
+ * table; the suite and the live rechecks use the current runs above. */
+const earlierFiles = import.meta.glob<Run>('../data/earlier/qwen/*.r*.json', { eager: true, import: 'default' })
+export const earlierQwen = { r1: [] as Run[], r2: [] as Run[] }
+for (const run of Object.values(earlierFiles)) (run.rep === 2 ? earlierQwen.r2 : earlierQwen.r1).push(run)
+
+export const runFor =(model: string, caseId: string, rep = 1) =>
   (rep === 2 ? runs[model].r2 : runs[model].r1).find((r) => r.caseId === caseId)
 
 export const runDate = (model: string) => meta[model]?.startedAt?.slice(0, 10) ?? 'not run'

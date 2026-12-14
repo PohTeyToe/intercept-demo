@@ -6,8 +6,7 @@ export const S: Record<string, ModelStats> = Object.fromEntries(MODELS.map((m) =
 export const bar = (id: string) => acceptance.bars.find((b) => b.id === id)!
 
 /** Each acceptance bar, met or missed, per model. */
-export function barResults(key: string) {
-  const s = S[key]
+export function barResults(s: ModelStats) {
   return [
     { id: 'zero-failed', value: `${s.failedShown}`, met: s.n > 0 && s.failedShown <= bar('zero-failed').target },
     { id: 'fallback', value: s.n ? `${Math.round((s.fallback / s.n) * 100)}%` : 'n/a', met: s.n > 0 && s.fallback / s.n <= bar('fallback').target },
@@ -15,7 +14,7 @@ export function barResults(key: string) {
   ]
 }
 
-export const meetsAll = (key: string) => barResults(key).every((b) => b.met)
+export const meetsAll = (key: string) => barResults(S[key]).every((b) => b.met)
 
 export function costPer1000(key: string): string {
   const s = S[key]

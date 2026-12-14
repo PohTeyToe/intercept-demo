@@ -1,0 +1,213 @@
+{
+  "caseId": "trivago",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nTrivago, a German e-commerce platform founded in 2005, currently has 709 employees and generates €535 million in revenue. As a mid-sized company, Trivago is evaluating the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWhen considering AI governance and risk, Trivado needs to ensure that data lineage, access, and quality are robust. This will help in managing compliance and mitigating potential risks associated with AI deployments.\n\n## Where to start in the guide\nTo begin, focus on Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will provide the necessary tools and templates to map each use case to the EU AI Act risk tiers, ensuring compliance and mitigating risks effectively.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "106 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "name not on the facts sheet or in the vendor file: Trivado",
+          "spans": [
+            "Trivado"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2254,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nTrivago, a German e-commerce platform founded in 2005, currently has 709 employees and generates €535 million in revenue. As a mid-sized company, Trivago is evaluating the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWhen considering AI governance and risk, Trivago needs to ensure that data lineage, access, and quality are robust. This will help in managing compliance and mitigating potential risks associated with AI deployments.\n\n## Where to start in the guide\nTo begin, focus on Chapter 2, Governance and risk: evaluating, deciding. This chapter will provide the necessary tools and templates to map each use case to the EU AI Act risk tiers, ensuring compliance and mitigating risks effectively. Additionally, consider Chapter 6, Pilot scoping checklist: deciding, to ensure that all aspects of the AI use case are thoroughly evaluated before proceeding to a full-scale implementation.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "132 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2659,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nTrivago, a German e-commerce platform founded in 2005, currently has 709 employees and generates €535 million in revenue. As a mid-sized company, Trivago is evaluating the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWhen considering AI governance and risk, Trivago needs to ensure that data lineage, access, and quality are robust. This will help in managing compliance and mitigating potential risks associated with AI deployments.\n\n## Where to start in the guide\nTo begin, focus on Chapter 2, Governance and risk: evaluating, deciding. This chapter will provide the necessary tools and templates to map each use case to the EU AI Act risk tiers, ensuring compliance and mitigating risks effectively.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "105 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2224,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nTrivago, a German e-commerce platform founded in 2005, currently has 709 employees and generates €535 million in revenue. As a mid-sized company, Trivago is evaluating the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWhen considering AI governance and risk, Trivago needs to ensure that data lineage, access, and quality are robust. This will help in managing compliance and mitigating potential risks associated with AI deployments.\n\n## Where to start in the guide\nTo begin, focus on Chapter 2, Governance and risk: evaluating, deciding. This chapter will provide the necessary tools and templates to map each use case to the EU AI Act risk tiers, ensuring compliance and mitigating risks effectively.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "105 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7137,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:29.500Z"
+}

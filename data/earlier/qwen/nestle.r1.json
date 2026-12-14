@@ -1,0 +1,107 @@
+{
+  "caseId": "nestle",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nNestlé, a Swiss multinational food and beverage company founded in 1866, operates with a global workforce of 270,000 employees and generates annual revenue of CHF 89.5 billion. As a leader in the food industry, Nestlé faces the challenge of integrating AI to enhance operational efficiency and innovation.\n\n## What to focus on\nAt this stage, you should focus on training internal teams to better understand and implement AI solutions. Ensuring that your staff is equipped with the necessary skills will be crucial for the successful deployment and management of AI technologies.\n\n## Where to start in the guide\nTo get started, read **Chapter 4, Skills and operating model**, which outlines how to train your teams and develop the right operating model to support AI initiatives. Additionally, review **Chapter 1, Data foundations**, to explore the quality and accessibility of your data, which is fundamental for effective AI implementation.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "135 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2611,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nNestlé, a Swiss multinational food and beverage company founded in 1866, operates with a global workforce of 270,000 employees and generates annual revenue of CHF 89.5 billion. As a leader in the food industry, Nestlé faces the challenge of integrating AI to enhance operational efficiency and innovation.\n\n## What to focus on\nAt this stage, you should focus on training internal teams to better understand and implement AI solutions. Ensuring that your staff is equipped with the necessary skills will be crucial for the successful deployment and management of AI technologies.\n\n## Where to start in the guide\nTo get started, read **Chapter 4, Skills and operating model**, which outlines how to train your teams and develop the right operating model to support AI initiatives. Additionally, review **Chapter 1, Data foundations**, to explore the quality and accessibility of your data, which is fundamental for effective AI implementation.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "135 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2611,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:49.831Z"
+}

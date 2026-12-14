@@ -1,0 +1,107 @@
+{
+  "caseId": "leica",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLeica Camera, a German optics company founded in 1869, currently stands at 2,300 employees and generates €596 million in revenue annually. With a focus on precision optics and a rich history in the photo industry, Leica Camera aims to leverage AI to enhance its operations and product offerings.\n\n## What to focus on\nGiven your focus on getting data ready for AI, it's crucial to ensure that your data foundation is robust. This includes understanding data lineage, quality, and access, as well as planning your compute capacity effectively.\n\n## Where to start in the guide\nTo get started, focus on Chapter 3, **Compute capacity planning**: exploring, evaluating, deciding. This chapter will help you size your GPU needs based on key inputs like model size, request volume, and latency targets. Additionally, explore Chapter 2, **Governance and risk**: exploring, evaluating, deciding. This will guide you through ensuring proper data governance and risk management frameworks are in place.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "143 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2819,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLeica Camera, a German optics company founded in 1869, currently stands at 2,300 employees and generates €596 million in revenue annually. With a focus on precision optics and a rich history in the photo industry, Leica Camera aims to leverage AI to enhance its operations and product offerings.\n\n## What to focus on\nGiven your focus on getting data ready for AI, it's crucial to ensure that your data foundation is robust. This includes understanding data lineage, quality, and access, as well as planning your compute capacity effectively.\n\n## Where to start in the guide\nTo get started, focus on Chapter 3, **Compute capacity planning**: exploring, evaluating, deciding. This chapter will help you size your GPU needs based on key inputs like model size, request volume, and latency targets. Additionally, explore Chapter 2, **Governance and risk**: exploring, evaluating, deciding. This will guide you through ensuring proper data governance and risk management frameworks are in place.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "143 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2819,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:57.404Z"
+}

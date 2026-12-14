@@ -1,0 +1,107 @@
+{
+  "caseId": "qt-group",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQt Group, a Finnish software company founded in 1994, currently employs 878 people and generates €209 million in revenue annually. Your focus is on preparing your data for AI applications, a critical step in your exploration of AI readiness.\n\n## What to focus on\nTo get started, you need to ensure your data is in a suitable state for AI use. This involves evaluating the quality, lineage, and accessibility of your data. Given your size and industry, it's important to address any data quality issues early to avoid hindering your AI projects.\n\n## Where to start in the guide\nBegin with **Chapter 1, Data foundations: exploring, evaluating, deciding**. This chapter will help you understand and assess the current state of your data, ensuring it meets the necessary standards for AI applications.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2389,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQt Group, a Finnish software company founded in 1994, currently employs 878 people and generates €209 million in revenue annually. Your focus is on preparing your data for AI applications, a critical step in your exploration of AI readiness.\n\n## What to focus on\nTo get started, you need to ensure your data is in a suitable state for AI use. This involves evaluating the quality, lineage, and accessibility of your data. Given your size and industry, it's important to address any data quality issues early to avoid hindering your AI projects.\n\n## Where to start in the guide\nBegin with **Chapter 1, Data foundations: exploring, evaluating, deciding**. This chapter will help you understand and assess the current state of your data, ensuring it meets the necessary standards for AI applications.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "119 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2389,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:52.828Z"
+}

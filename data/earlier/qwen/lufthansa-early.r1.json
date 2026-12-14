@@ -1,0 +1,107 @@
+{
+  "caseId": "lufthansa-early",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLufthansa, the flag-carrier and largest airline in Germany, is a multinational corporation with a rich history dating back to 1926. With over 100,000 employees and a revenue of €37.6 billion in 2024, Lufthansa is a large enterprise seeking to leverage AI to enhance its operations.\n\n## What to focus on\nGiven your vast scale and diverse operations, the focus should be on robust data foundations and governance. Ensuring that your data is ready and secure is crucial for any AI initiatives.\n\n## Where to start in the guide\nChapter 3, **Compute capacity planning**: Explore how to size your GPU needs effectively. This will help you understand the technical requirements for AI workloads across your operations.\n\nChapter 2, **Governance and risk**: Evaluate the governance frameworks needed to manage AI risk, especially in a large and complex organization like Lufthansa.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "126 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2694,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLufthansa, the flag-carrier and largest airline in Germany, is a multinational corporation with a rich history dating back to 1926. With over 100,000 employees and a revenue of €37.6 billion in 2024, Lufthansa is a large enterprise seeking to leverage AI to enhance its operations.\n\n## What to focus on\nGiven your vast scale and diverse operations, the focus should be on robust data foundations and governance. Ensuring that your data is ready and secure is crucial for any AI initiatives.\n\n## Where to start in the guide\nChapter 3, **Compute capacity planning**: Explore how to size your GPU needs effectively. This will help you understand the technical requirements for AI workloads across your operations.\n\nChapter 2, **Governance and risk**: Evaluate the governance frameworks needed to manage AI risk, especially in a large and complex organization like Lufthansa.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "126 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2694,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:44.546Z"
+}

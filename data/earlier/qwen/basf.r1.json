@@ -1,0 +1,213 @@
+{
+  "caseId": "basf",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBASF, a global chemical giant founded in 1865, operates with a workforce of 111,991 employees and generates €68.9 billion in revenue annually. Your extensive resources and global reach highlight the complexity of your AI readiness journey.\n\n## What to focus on\nGiven your size and industry, the focus should be on building a robust foundation for AI, ensuring data quality and governance, and planning compute capacity effectively. Your global presence means that data readiness and regulatory compliance are critical.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluating the long-term value of AI investments for BASF. Chapter 6, Pilot scoping checklist: Deciding on the scope and success metrics for your AI pilots.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "105 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2187,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nBASF, a global chemical giant founded in 1865, operates with a workforce of 111,991 employees and generates €68.9 billion in revenue annually. Your extensive resources and global reach highlight the complexity of your AI readiness journey.\n\n## What to focus on\nGiven your size and industry, the focus should be on building a robust foundation for AI, ensuring data quality and governance, and planning compute capacity effectively. Your global presence means that data readiness and regulatory compliance are critical.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluating the long-term value of AI investments for BASF. Chapter 3, Compute capacity planning: Exploring the optimal GPU configuration for your chemical operations.\nChapter 6, Pilot scoping checklist: Deciding on the scope and success metrics for your AI pilots.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 6 (Pilot scoping checklist) is not for the evaluating stage",
+          "spans": [
+            "Pilot scoping checklist"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2445,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nBASF, a global chemical giant founded in 1865, operates with a workforce of 111,991 employees and generates €68.9 billion in revenue annually. Your extensive resources and global reach highlight the complexity of your AI readiness journey.\n\n## What to focus on\nGiven your size and industry, the focus should be on building a robust foundation for AI, ensuring data quality and governance, and planning compute capacity effectively. Your global presence means that data readiness and regulatory compliance are critical.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluating the long-term value of AI investments for BASF. Chapter 3, Compute capacity planning: Exploring the optimal GPU configuration for your chemical operations.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "103 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2138,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nBASF, a global chemical giant founded in 1865, operates with a workforce of 111,991 employees and generates €68.9 billion in revenue annually. Your extensive resources and global reach highlight the complexity of your AI readiness journey.\n\n## What to focus on\nGiven your size and industry, the focus should be on building a robust foundation for AI, ensuring data quality and governance, and planning compute capacity effectively. Your global presence means that data readiness and regulatory compliance are critical.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluating the long-term value of AI investments for BASF. Chapter 3, Compute capacity planning: Exploring the optimal GPU configuration for your chemical operations.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "103 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6770,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:19.392Z"
+}

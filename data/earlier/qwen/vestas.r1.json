@@ -1,0 +1,107 @@
+{
+  "caseId": "vestas",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nVestas, a Danish wind power industry manufacturer with 29,000 employees and €14.5 billion in revenue, is at the stage of exploring AI readiness. As a large company, Vestas is looking to size its compute needs for its first AI workload.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on the specific requirements of your workloads. Vestas needs to consider the model size, request volume, and latency targets to accurately determine the necessary GPU capacity.\n\n## Where to start in the guide\nStart by reading Chapter 3, Compute capacity planning: exploring, evaluating, deciding. This chapter will help you understand how to size your GPU needs based on your specific workload requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "104 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2119,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nVestas, a Danish wind power industry manufacturer with 29,000 employees and €14.5 billion in revenue, is at the stage of exploring AI readiness. As a large company, Vestas is looking to size its compute needs for its first AI workload.\n\n## What to focus on\nWhen sizing compute for your first AI workload, focus on the specific requirements of your workloads. Vestas needs to consider the model size, request volume, and latency targets to accurately determine the necessary GPU capacity.\n\n## Where to start in the guide\nStart by reading Chapter 3, Compute capacity planning: exploring, evaluating, deciding. This chapter will help you understand how to size your GPU needs based on your specific workload requirements.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "104 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2119,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:33.430Z"
+}

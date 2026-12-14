@@ -1,0 +1,220 @@
+{
+  "caseId": "harboes",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nH Harboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion. As you evaluate your options for getting data ready for AI, you're in the phase of comparing approaches and vendors.\n\n## What to focus on\nWhen comparing vendors for your data readiness project, focus on how well they address data lineage, access, and quality. Northwind's data readiness review covers 12 checks across lineage, access and quality [N-02]. highlights that Northwind Compute's data readiness review covers these critical areas. Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10]. indicates Northwind Compute does.\n\n## Where to start in the guide\nTo get started, review Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you assess and address the governance and risk aspects of your data readiness plan.",
+      "raw": "## Where you stand\nH Harboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion. As you evaluate your options for getting data ready for AI, you're in the phase of comparing approaches and vendors.\n\n## What to focus on\nWhen comparing vendors for your data readiness project, focus on how well they address data lineage, access, and quality. {{N-02}} highlights that Northwind Compute's data readiness review covers these critical areas. Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as {{N-10}} indicates Northwind Compute does.\n\n## Where to start in the guide\nTo get started, review Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you assess and address the governance and risk aspects of your data readiness plan.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "134 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim; N-10 is not in its approved wording",
+          "spans": [
+            "highlights that Northwind Compute's data readiness review covers these critical areas.",
+            "Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10].",
+            "indicates Northwind Compute does."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2581,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nH Harboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion. As you evaluate your options for getting data ready for AI, you're in the phase of comparing approaches and vendors.\n\n## What to focus on\nWhen comparing vendors for your data readiness project, focus on how well they address data lineage, access, and quality. Northwind's data readiness review covers 12 checks across lineage, access, and quality [N-02]. Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10].\n\n## Where to start in the guide\nTo get started, review Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you assess and address the governance and risk aspects of your data readiness plan.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "N-02 is not in its approved wording; N-10 is not in its approved wording",
+          "spans": [
+            "Northwind's data readiness review covers 12 checks across lineage, access, and quality [N-02].",
+            "Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10]."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2823,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nH Harboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion. As you evaluate your options for getting data ready for AI, you're in the phase of comparing approaches and vendors.\n\n## What to focus on\nWhen comparing vendors for your data readiness project, focus on how well they address data lineage, access, and quality. Northwind's data readiness review covers 12 checks across lineage, access, and quality [N-02]. Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10].\n\n## Where to start in the guide\nTo get started, review Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you assess and address the governance and risk aspects of your data readiness plan.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "N-02 is not in its approved wording; N-10 is not in its approved wording",
+          "spans": [
+            "Northwind's data readiness review covers 12 checks across lineage, access, and quality [N-02].",
+            "Additionally, ensure the vendor can support on-premises deployment for regulated workloads, as Northwind supports on-premises deployment for regulated workloads [N-10]."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2786,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nHarboes Bryggeri is based in Denmark. It was founded in 1883. Public records list its industry as beverage industry. It reported revenue of DKK 1.82 billion in 2025. It had 504 employees in 2022.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for Harboes Bryggeri is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations, then Chapter 5, Building the business case. Together they cover what to check in your data and how to compare approaches.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "115 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8190,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:01.158Z"
+}

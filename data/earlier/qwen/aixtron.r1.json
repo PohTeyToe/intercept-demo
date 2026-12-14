@@ -1,0 +1,107 @@
+{
+  "caseId": "aixtron",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAixtron, a German technology company founded in 1983 and operating in the semiconductor industry, currently has 1,029 employees and a revenue of €630 million. As you evaluate AI readiness, you are looking to strengthen your internal capabilities to support your AI initiatives.\n\n## What to focus on\nIn your evaluation stage, you need to compare different approaches and vendors to ensure the right solution is chosen for your first project. Key areas include governance and risk management, as well as the skills and operating model required to implement AI effectively.\n\n## Where to start in the guide\nTo begin, focus on Chapter 4, \"Skills and operating model,\" to ensure your internal teams are well-equipped to handle AI projects. Additionally, Chapter 5, \"Building the business case,\" will help you make a compelling argument for the AI project by evaluating the costs and benefits over a three-year period.\n\nBy addressing these areas, you can build a robust foundation for your AI initiatives at Aixtron.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "150 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2829,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAixtron, a German technology company founded in 1983 and operating in the semiconductor industry, currently has 1,029 employees and a revenue of €630 million. As you evaluate AI readiness, you are looking to strengthen your internal capabilities to support your AI initiatives.\n\n## What to focus on\nIn your evaluation stage, you need to compare different approaches and vendors to ensure the right solution is chosen for your first project. Key areas include governance and risk management, as well as the skills and operating model required to implement AI effectively.\n\n## Where to start in the guide\nTo begin, focus on Chapter 4, \"Skills and operating model,\" to ensure your internal teams are well-equipped to handle AI projects. Additionally, Chapter 5, \"Building the business case,\" will help you make a compelling argument for the AI project by evaluating the costs and benefits over a three-year period.\n\nBy addressing these areas, you can build a robust foundation for your AI initiatives at Aixtron.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "150 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2829,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:54.580Z"
+}

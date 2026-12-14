@@ -1,0 +1,107 @@
+{
+  "caseId": "accenture",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAccenture, a multinational management consulting company with over 779,000 employees and US$69.7 billion in revenue, is in a phase of deciding on AI readiness. As a large enterprise, Accenture aims to train internal teams to better integrate AI across its operations.\n\n## What to focus on\nFocus on developing the skills and operating model needed to support AI initiatives. Given Accenture's scale, ensuring that internal teams are well-equipped to leverage AI technologies will be crucial.\n\n## Where to start in the guide\nTo begin, read **Chapter 4, Skills and operating model**, to understand how to train and empower your teams for AI readiness. This chapter will provide insights into the necessary skills development and operational changes required to support AI projects effectively.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "110 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2172,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAccenture, a multinational management consulting company with over 779,000 employees and US$69.7 billion in revenue, is in a phase of deciding on AI readiness. As a large enterprise, Accenture aims to train internal teams to better integrate AI across its operations.\n\n## What to focus on\nFocus on developing the skills and operating model needed to support AI initiatives. Given Accenture's scale, ensuring that internal teams are well-equipped to leverage AI technologies will be crucial.\n\n## Where to start in the guide\nTo begin, read **Chapter 4, Skills and operating model**, to understand how to train and empower your teams for AI readiness. This chapter will provide insights into the necessary skills development and operational changes required to support AI projects effectively.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "110 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 3: employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2172,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:49.893Z"
+}

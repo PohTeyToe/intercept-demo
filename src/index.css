@@ -806,6 +806,13 @@ button.st:hover {
   font-weight: 500;
   color: var(--muted);
 }
+.models .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.models .earlier {
+  color: var(--muted);
+}
 
 /* Handoff */
 .doc {

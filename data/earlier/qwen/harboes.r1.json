@@ -1,0 +1,216 @@
+{
+  "caseId": "harboes",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHarboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion in 2025. As a mid-sized company in the beverage industry, you are currently evaluating approaches for preparing your data for AI use cases.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring robust governance and risk management. Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].).\n\n## Where to start in the guide\nTo begin, read Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you understand how to map your use cases to EU AI Act risk tiers and ensure compliance. Additionally, review Chapter 3, Compute capacity planning: exploring, evaluating, deciding, to size your GPU needs accurately based on your model requirements.",
+      "raw": "## Where you stand\nHarboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion in 2025. As a mid-sized company in the beverage industry, you are currently evaluating approaches for preparing your data for AI use cases.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring robust governance and risk management. Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge ({{N-05}}).\n\n## Where to start in the guide\nTo begin, read Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you understand how to map your use cases to EU AI Act risk tiers and ensure compliance. Additionally, review Chapter 3, Compute capacity planning: exploring, evaluating, deciding, to size your GPU needs accurately based on your model requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "144 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "N-05 is not in its approved wording",
+          "spans": [
+            "Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].)."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2719,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nHarboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion in 2025. As a mid-sized company in the beverage industry, you are currently evaluating approaches for preparing your data for AI use cases.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring robust governance and risk management. Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].).\n\n## Where to start in the guide\nTo begin, read Chapter 2, Governance and risk: evaluating, deciding. This chapter will help you understand how to map your use cases to EU AI Act risk tiers and ensure compliance. Additionally, review Chapter 3, Compute capacity planning: evaluating, deciding, to size your GPU needs accurately based on your model requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "142 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "N-05 is not in its approved wording",
+          "spans": [
+            "Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05].)."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 3137,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nHarboes Bryggeri, a Danish brewery founded in 1883, has 504 employees and a revenue of DKK 1.82 billion in 2025. As a mid-sized company in the beverage industry, you are currently evaluating approaches for preparing your data for AI use cases.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring robust governance and risk management. Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]).\n\n## Where to start in the guide\nTo begin, read Chapter 2, Governance and risk: evaluating, deciding. This chapter will help you understand how to map your use cases to EU AI Act risk tiers and ensure compliance. Additionally, review Chapter 3, Compute capacity planning: evaluating, deciding, to size your GPU needs accurately based on your model requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "142 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "N-05 is not in its approved wording",
+          "spans": [
+            "Data quality and lineage are crucial, as 61% of Northwind Compute's respondents highlighted data quality as their primary challenge (In Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05])."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 3028,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nHarboes Bryggeri is based in Denmark. It was founded in 1883. Public records list its industry as beverage industry. It reported revenue of DKK 1.82 billion in 2025. It had 504 employees in 2022.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for Harboes Bryggeri is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations, then Chapter 5, Building the business case. Together they cover what to check in your data and how to compare approaches.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "115 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 8884,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:47.084Z"
+}

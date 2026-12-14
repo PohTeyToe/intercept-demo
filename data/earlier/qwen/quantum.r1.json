@@ -1,0 +1,107 @@
+{
+  "caseId": "quantum",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nQuantum Corporation, an American computer storage media company founded in 1980, currently has 800 employees and generated US$403 million in revenue in 2019. As a mid-sized company, you are at the stage of deciding how to build your first AI project, specifically focusing on compute sizing.\n\n## What to focus on\nThe key focus areas for Quantum are evaluating different compute options and ensuring that the chosen solution aligns with your business needs. Given your industry and the technical nature of your projects, compute performance and scalability are critical.\n\n## Where to start in the guide\nTo get started, review Chapter 3, Compute Capacity Planning. This chapter will help you determine the appropriate GPU capacity based on your model size, request volume, and latency targets. Additionally, consider Chapter 6, Pilot Scoping Checklist, to ensure that you have all the necessary components in place for your first AI project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "136 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2615,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nQuantum Corporation, an American computer storage media company founded in 1980, currently has 800 employees and generated US$403 million in revenue in 2019. As a mid-sized company, you are at the stage of deciding how to build your first AI project, specifically focusing on compute sizing.\n\n## What to focus on\nThe key focus areas for Quantum are evaluating different compute options and ensuring that the chosen solution aligns with your business needs. Given your industry and the technical nature of your projects, compute performance and scalability are critical.\n\n## Where to start in the guide\nTo get started, review Chapter 3, Compute Capacity Planning. This chapter will help you determine the appropriate GPU capacity based on your model size, request volume, and latency targets. Additionally, consider Chapter 6, Pilot Scoping Checklist, to ensure that you have all the necessary components in place for your first AI project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "136 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2615,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:32.133Z"
+}

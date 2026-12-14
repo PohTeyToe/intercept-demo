@@ -1,0 +1,107 @@
+{
+  "caseId": "flsmidth",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nFLSmidth, a Danish industrial manufacturing company founded in 1882, currently stands at 7,739 employees and generates a revenue of DKK 20.2 billion. You are at the stage of learning what AI readiness involves as you seek to get your data ready for AI.\n\n## What to focus on\nAs you explore AI readiness, focus on understanding the foundational steps required to prepare your data. Key areas include evaluating your current data quality and lineage, as well as deciding on the best approach to manage and govern your data for AI initiatives.\n\n## Where to start in the guide\nStart with **Chapter 1, Data foundations: exploring, evaluating, deciding**. This chapter will help you explore and evaluate your current data landscape, ensuring you have a solid foundation before moving forward with more advanced steps. Additionally, consider reading **Chapter 3, Compute capacity planning: exploring, evaluating, deciding** to size your GPU needs accurately based on your model requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "142 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2741,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nFLSmidth, a Danish industrial manufacturing company founded in 1882, currently stands at 7,739 employees and generates a revenue of DKK 20.2 billion. You are at the stage of learning what AI readiness involves as you seek to get your data ready for AI.\n\n## What to focus on\nAs you explore AI readiness, focus on understanding the foundational steps required to prepare your data. Key areas include evaluating your current data quality and lineage, as well as deciding on the best approach to manage and govern your data for AI initiatives.\n\n## Where to start in the guide\nStart with **Chapter 1, Data foundations: exploring, evaluating, deciding**. This chapter will help you explore and evaluate your current data landscape, ensuring you have a solid foundation before moving forward with more advanced steps. Additionally, consider reading **Chapter 3, Compute capacity planning: exploring, evaluating, deciding** to size your GPU needs accurately based on your model requirements.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "142 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2741,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:11.982Z"
+}

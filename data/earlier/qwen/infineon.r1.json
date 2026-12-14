@@ -1,0 +1,107 @@
+{
+  "caseId": "infineon",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nInfineon, a German high-tech company founded in 1999, operates in the semiconductor industry with a significant workforce of 50,280 employees and a revenue of €11.1 billion. Given your size and industry, you are at the stage of evaluating different approaches and vendors for an AI project.\n\n## What to focus on\nGiven your focus on training internal teams, you should prioritize understanding the skills and operating model required to support your AI initiatives. This will ensure your team is well-prepared to handle the technical and operational aspects of AI projects.\n\n## Where to start in the guide\nStart by exploring Chapter 4, \"Skills and operating model,\" to build a comprehensive understanding of the training and organizational changes needed. This will help you evaluate the readiness of your internal teams to take on AI projects effectively. Additionally, Chapter 5, \"Building the business case,\" will provide valuable insights into justifying the investment and scope of your AI initiatives.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "144 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2745,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nInfineon, a German high-tech company founded in 1999, operates in the semiconductor industry with a significant workforce of 50,280 employees and a revenue of €11.1 billion. Given your size and industry, you are at the stage of evaluating different approaches and vendors for an AI project.\n\n## What to focus on\nGiven your focus on training internal teams, you should prioritize understanding the skills and operating model required to support your AI initiatives. This will ensure your team is well-prepared to handle the technical and operational aspects of AI projects.\n\n## Where to start in the guide\nStart by exploring Chapter 4, \"Skills and operating model,\" to build a comprehensive understanding of the training and organizational changes needed. This will help you evaluate the readiness of your internal teams to take on AI projects effectively. Additionally, Chapter 5, \"Building the business case,\" will provide valuable insights into justifying the investment and scope of your AI initiatives.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "144 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2745,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:36.178Z"
+}

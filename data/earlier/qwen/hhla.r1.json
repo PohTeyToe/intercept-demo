@@ -1,0 +1,107 @@
+{
+  "caseId": "hhla",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHHLA, a German logistics and transportations company founded in 1885, currently employs 6,789 people and has a revenue of €1.45 billion. As a mid-sized company in the logistics industry, HHLA is looking to train internal teams to prepare for AI initiatives.\n\n## What to focus on\nThe key focus for HHLA is on equipping your teams with the necessary skills to manage and leverage AI effectively. This involves understanding the foundational aspects of data quality, compute capacity planning, and governance.\n\n## Where to start in the guide\nTo begin, read Chapter 4, \"Skills and operating model\" to understand how to train your internal teams. This will provide a comprehensive approach to building the capabilities needed for AI readiness.\n\nChapter 4, Skills and operating model",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "112 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2292,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHHLA, a German logistics and transportations company founded in 1885, currently employs 6,789 people and has a revenue of €1.45 billion. As a mid-sized company in the logistics industry, HHLA is looking to train internal teams to prepare for AI initiatives.\n\n## What to focus on\nThe key focus for HHLA is on equipping your teams with the necessary skills to manage and leverage AI effectively. This involves understanding the foundational aspects of data quality, compute capacity planning, and governance.\n\n## Where to start in the guide\nTo begin, read Chapter 4, \"Skills and operating model\" to understand how to train your internal teams. This will provide a comprehensive approach to building the capabilities needed for AI readiness.\n\nChapter 4, Skills and operating model",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "112 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2292,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:09.237Z"
+}

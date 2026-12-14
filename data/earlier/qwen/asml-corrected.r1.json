@@ -1,0 +1,215 @@
+{
+  "caseId": "asml-corrected",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nASML, a Dutch semiconductor industry leader founded in 1984, employs 43,520 individuals and generates €32.7 billion in annual revenue. ASML is well-positioned in the market and aims to leverage AI to drive innovation and efficiency in its operations.\n\n## What to focus on\nASML needs a comprehensive approach to prepare its data for AI applications. Key areas include data quality, compute capacity planning, and skills development. Ensuring data lineage, access, and quality is crucial, as ASML aims to implement AI across its vast operations.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluate the financial and operational benefits of AI readiness for ASML. Chapter 12, Pilot scoping checklist: Develop a structured plan for your first AI project, covering all necessary steps from data access to success metrics.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "120 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "number not on the facts sheet: 2",
+          "spans": [
+            "2"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "unapproved claim word: industry leader",
+          "spans": [
+            "industry leader"
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2496,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "\"\"\"\n## Where you stand\nASML, a Dutch company founded in 1984, employs 43,520 individuals and generates €32.7 billion in annual revenue. ASML is a leader in the semiconductor industry and aims to leverage AI to drive innovation and efficiency in its operations.\n\n## What to focus on\nASML needs a comprehensive approach to prepare its data for AI applications. Key areas include data quality, compute capacity planning, and skills development. Ensuring data lineage, access, and quality is crucial, as ASML aims to implement AI across its vast operations.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluate the financial and operational benefits of AI readiness for ASML. Chapter 3, Compute capacity planning: Explore how to size GPU needs based on model size, request volume, and latency target.\n\"\"\"",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": false,
+          "detail": "text before the first heading",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2503,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nASML, a Dutch company founded in 1984 and employing 43,520 individuals, is a leading supplier of photolithography systems in the semiconductor industry. With annual revenue of €32.7 billion, ASML aims to leverage AI to enhance operations and innovation.\n\n## What to focus on\nASML needs to ensure its data is ready for AI applications, focusing on data quality, compute capacity planning, and skills development. Ensuring data lineage, access, and quality is critical for ASML's AI initiatives.\n\n## Where to start in the guide\nChapter 5, Building the business case: Evaluate the financial and operational benefits of AI readiness for ASML. Chapter 3, Compute capacity planning: Explore how to size GPU needs based on model size, request volume, and latency target.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "108 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "unapproved claim word: a leading",
+          "spans": [
+            "a leading"
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2407,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nASML is based in Netherlands. It was founded in 1984. Public records list its industry as semiconductor industry. It reported revenue of €32.7 billion in 2025. It had 43,520 employees in 2026.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for ASML is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 6, Pilot scoping checklist, then Chapter 5, Building the business case. Together they cover how to scope a first project and make the case for it.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "114 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7406,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:29.541Z"
+}

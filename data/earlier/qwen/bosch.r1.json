@@ -1,0 +1,107 @@
+{
+  "caseId": "bosch",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nBosch, a German manufacturing giant with over 413,000 employees and a revenue of €91 billion, has a robust presence in the semiconductor industry. Founded in 1886, Bosch is now at the stage of exploring how AI can enhance its operations. With a focus on getting data ready for AI, Bosch is looking to understand the foundational steps required to prepare its data and infrastructure.\n\n## What to focus on\nGiven your extensive scale and resources, the key focus areas should be on data foundations and governance. You need to ensure that your data is clean, accessible, and of high quality, which will form the bedrock for any AI initiatives. Additionally, establishing robust governance practices will be crucial to align with regulatory requirements and ensure data privacy.\n\n## Where to start in the guide\nTo get started, read Chapter 1, \"Data foundations: exploring, evaluating, deciding\" to understand how to explore and evaluate your current data landscape. This will help you decide on the necessary steps to make your data ready for AI.\n\nChapter 1, Data foundations: exploring, evaluating, deciding",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "166 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, employees, revenue, founded, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 3073,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nBosch, a German manufacturing giant with over 413,000 employees and a revenue of €91 billion, has a robust presence in the semiconductor industry. Founded in 1886, Bosch is now at the stage of exploring how AI can enhance its operations. With a focus on getting data ready for AI, Bosch is looking to understand the foundational steps required to prepare its data and infrastructure.\n\n## What to focus on\nGiven your extensive scale and resources, the key focus areas should be on data foundations and governance. You need to ensure that your data is clean, accessible, and of high quality, which will form the bedrock for any AI initiatives. Additionally, establishing robust governance practices will be crucial to align with regulatory requirements and ensure data privacy.\n\n## Where to start in the guide\nTo get started, read Chapter 1, \"Data foundations: exploring, evaluating, deciding\" to understand how to explore and evaluate your current data landscape. This will help you decide on the necessary steps to make your data ready for AI.\n\nChapter 1, Data foundations: exploring, evaluating, deciding",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "166 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, employees, revenue, founded, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 3073,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:52.969Z"
+}

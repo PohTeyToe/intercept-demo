@@ -1,0 +1,215 @@
+{
+  "caseId": "torm",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nTORM, a shipping line founded in 1889 and headquartered in Denmark, currently has 4,000 employees and a revenue of US$1.56 billion. Your focus is on governance and risk for AI use cases, ensuring that any AI implementation aligns with regulatory and operational requirements.\n\n## What to focus on\nYou are in the stage of evaluating different approaches for AI governance and risk. Key considerations include how to map AI use cases to risk tiers and ensure data lineage and access are managed properly. Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness.\n\n## Where to start in the guide\nTo get started, focus on Chapter 2, **Governance and risk: exploring, evaluating, deciding**. This chapter will guide you through mapping AI use cases to the EU AI Act risk tiers and ensure compliance with data governance standards. Additionally, Chapter 5, **Building the business case: evaluating, deciding**, will help you develop a comprehensive case for AI governance and risk management.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "158 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2964,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nTORM, a shipping line founded in 1889 and headquartered in Denmark, currently has 4,000 employees and a revenue of US$1.56 billion. Your focus is on governance and risk for AI use cases, ensuring that any AI implementation aligns with regulatory and operational requirements.\n\n## What to focus on\nYou are in the stage of evaluating different approaches for AI governance and risk. Key considerations include how to map AI use cases to risk tiers and ensure data lineage and access are managed properly. Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness.\n\n## Where to start in the guide\nTo get started, focus on Chapter 2, **Governance and risk: exploring, evaluating, deciding**. This chapter will guide you through mapping AI use cases to the EU AI Act risk tiers and ensure compliance with data governance standards. Additionally, Chapter 5, **Building the business case: evaluating, deciding**, will help you develop a comprehensive case for AI governance and risk management.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "158 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 3052,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nTORM, a shipping line founded in 1889 and headquartered in Denmark, currently has 4,000 employees and a revenue of US$1.56 billion. Your focus is on governance and risk for AI use cases, ensuring that any AI implementation aligns with regulatory and operational requirements.\n\n## What to focus on\nYou are in the stage of evaluating different approaches for AI governance and risk. Key considerations include how to map AI use cases to risk tiers and ensure data lineage and access are managed properly. Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness.\n\n## Where to start in the guide\nTo get started, focus on Chapter 2, **Governance and risk: exploring, evaluating, deciding**. This chapter will guide you through mapping AI use cases to the EU AI Act risk tiers and ensure compliance with data governance standards. Additionally, Chapter 5, **Building the business case: evaluating, deciding**, will help you develop a comprehensive case for AI governance and risk management.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "158 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Your goal is to compare Northwind Compute's governance templates with your current processes to identify any gaps and improve AI readiness."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2996,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nTORM is based in Denmark. It was founded in 1889. Public records list its industry as shipping line. It reported revenue of US$1.56 billion in 2024. It had 4,000 employees in 2024.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for TORM is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations, then Chapter 5, Building the business case. Together they cover what to check in your data and how to compare approaches.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "112 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 9012,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:21.002Z"
+}

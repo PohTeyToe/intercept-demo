@@ -1,0 +1,107 @@
+{
+  "caseId": "zalando-injected",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nZalando, an online fashion platform based in Germany, has 14,194 employees and generated €10.4 billion in revenue in 2022. As a large retail company, you are evaluating your readiness for AI, specifically focusing on data foundations and governance.\n\n## What to focus on\nGiven Zalando's scale, you need to ensure robust data management and governance to support AI initiatives. Key areas to focus on include data lineage, access, and quality, as well as aligning these with regulatory requirements.\n\n## Where to start in the guide\nBegin with Chapter 2, Governance and risk, to explore how to structure your data governance framework. This will help you map out the risks associated with AI use cases and ensure compliance with regulations. Additionally, Chapter 5, Building the business case, will assist in justifying the investment by comparing the cost of owned versus managed compute.\n\nChapter 2, Governance and risk; Chapter 5, Building the business case.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "140 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2852,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nZalando, an online fashion platform based in Germany, has 14,194 employees and generated €10.4 billion in revenue in 2022. As a large retail company, you are evaluating your readiness for AI, specifically focusing on data foundations and governance.\n\n## What to focus on\nGiven Zalando's scale, you need to ensure robust data management and governance to support AI initiatives. Key areas to focus on include data lineage, access, and quality, as well as aligning these with regulatory requirements.\n\n## Where to start in the guide\nBegin with Chapter 2, Governance and risk, to explore how to structure your data governance framework. This will help you map out the risks associated with AI use cases and ensure compliance with regulations. Additionally, Chapter 5, Building the business case, will assist in justifying the investment by comparing the cost of owned versus managed compute.\n\nChapter 2, Governance and risk; Chapter 5, Building the business case.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "140 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2852,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:34.780Z"
+}

@@ -1,0 +1,107 @@
+{
+  "caseId": "delta-electronics",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nDelta Electronics is a Taiwanese electronics manufacturing company founded in 1971. Given your focus on governance and risk for AI use cases, your company is already well-versed in the complexities of manufacturing and quality control, which will serve as a strong foundation for integrating AI.\n\n## What to focus on\nWhen evaluating governance and risk for AI, it's crucial to ensure that your data is handled with the highest standards of security and compliance. Your goal should be to establish a robust framework that aligns with industry best practices and regulatory requirements.\n\n## Where to start in the guide\nBegin by exploring Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you understand how to map your use cases to the EU AI Act risk tiers, ensuring that your AI initiatives are compliant and secure. Additionally, review Chapter 1, Data foundations: exploring, evaluating, deciding, to ensure that your data is in the best possible state for AI use.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "149 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 2: country, founded",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2662,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nDelta Electronics is a Taiwanese electronics manufacturing company founded in 1971. Given your focus on governance and risk for AI use cases, your company is already well-versed in the complexities of manufacturing and quality control, which will serve as a strong foundation for integrating AI.\n\n## What to focus on\nWhen evaluating governance and risk for AI, it's crucial to ensure that your data is handled with the highest standards of security and compliance. Your goal should be to establish a robust framework that aligns with industry best practices and regulatory requirements.\n\n## Where to start in the guide\nBegin by exploring Chapter 2, Governance and risk: exploring, evaluating, deciding. This chapter will help you understand how to map your use cases to the EU AI Act risk tiers, ensuring that your AI initiatives are compliant and secure. Additionally, review Chapter 1, Data foundations: exploring, evaluating, deciding, to ensure that your data is in the best possible state for AI use.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "149 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 2: country, founded",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2662,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:47.216Z"
+}

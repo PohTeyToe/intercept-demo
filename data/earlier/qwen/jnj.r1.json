@@ -1,0 +1,215 @@
+{
+  "caseId": "jnj",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nJohnson & Johnson, an U.S. multinational manufacturer in the pharmaceutical industry, has 138,200 employees and a revenue of US$88.8 billion. With such scale, you are in the XL size band, focusing on complex and large-scale operations.\n\n## What to focus on\nAs you decide on your first AI project, the key focus is on compute capacity planning. Ensuring that your initial workload has the right compute resources is crucial for success.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will help you size your GPU needs accurately based on 3 inputs: model size, request volume, and latency target.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "93 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "number not on the facts sheet: 3",
+          "spans": [
+            "3"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2014,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nJohnson & Johnson, an U.S. multinational manufacturer in the pharmaceutical industry, has 138,200 employees and a revenue of US$88.8 billion. With such scale, you are in the XL size band, focusing on complex and large-scale operations.\n\n## What to focus on\nAs you decide on your first AI project, the key focus is on compute capacity planning. Ensuring that your initial workload has the right compute resources is crucial for success.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will help you size your GPU needs accurately based on 3 inputs: model size, request volume, and latency target.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "93 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "number not on the facts sheet: 3",
+          "spans": [
+            "3"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2050,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nJohnson & Johnson, an U.S. multinational manufacturer in the pharmaceutical industry, has 138,200 employees and a revenue of US$88.8 billion. With such scale, you are in the XL size band, focusing on complex and large-scale operations.\n\n## What to focus on\nAs you decide on your first AI project, the key focus is on compute capacity planning. Ensuring that your initial workload has the right compute resources is crucial for success.\n\n## Where to start in the guide\nStart with **Chapter 3, Compute capacity planning**. This chapter will help you size your GPU needs accurately based on 3 inputs: model size, request volume, and latency target.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "93 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": false,
+          "detail": "number not on the facts sheet: 3",
+          "spans": [
+            "3"
+          ]
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 1997,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nJohnson & Johnson is based in United States. It was founded in 1886. Public records list its industry as pharmaceutical industry. It reported revenue of US$88.8 billion in 2024. It had 138,200 employees in 2026.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for Johnson & Johnson is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 6, Pilot scoping checklist, then Chapter 5, Building the business case. Together they cover how to scope a first project and make the case for it.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "117 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 6061,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:05.017Z"
+}

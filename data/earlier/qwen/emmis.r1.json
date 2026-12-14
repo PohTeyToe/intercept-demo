@@ -1,0 +1,107 @@
+{
+  "caseId": "emmis",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nEmmis Communications, an American media conglomerate founded in 1980, has 350 employees and generates US$114 million in revenue. As a mid-sized company in the broadcasting industry, Emmis is exploring ways to leverage AI for its operations.\n\n## What to focus on\nWhen exploring AI readiness, Emmis should focus on understanding the compute requirements for its first AI workload. This involves evaluating the data needs, model size, and performance targets to ensure the right compute resources are in place.\n\n## Where to start in the guide\nTo begin, read **Chapter 3, Compute capacity planning**. This chapter will help you explore and decide on the appropriate GPU capacity for your first AI project, based on key inputs such as model size, request volume, and latency targets.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "112 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2258,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nEmmis Communications, an American media conglomerate founded in 1980, has 350 employees and generates US$114 million in revenue. As a mid-sized company in the broadcasting industry, Emmis is exploring ways to leverage AI for its operations.\n\n## What to focus on\nWhen exploring AI readiness, Emmis should focus on understanding the compute requirements for its first AI workload. This involves evaluating the data needs, model size, and performance targets to ensure the right compute resources are in place.\n\n## Where to start in the guide\nTo begin, read **Chapter 3, Compute capacity planning**. This chapter will help you explore and decide on the appropriate GPU capacity for your first AI project, based on key inputs such as model size, request volume, and latency targets.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "112 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2258,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:51.745Z"
+}

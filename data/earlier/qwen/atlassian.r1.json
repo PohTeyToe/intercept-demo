@@ -1,0 +1,107 @@
+{
+  "caseId": "atlassian",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAtlassian, an Australian enterprise software company founded in 2002, currently stands at 13,301 employees. With a substantial workforce, Atlassian is in the process of determining the right compute capacity for its first AI project.\n\n## What to focus on\nThe key focus for Atlassian is ensuring that the compute capacity is appropriately sized to support the initial AI workload. Given Atlassian's size and the complexity of enterprise-level deployments, accurate sizing is crucial to avoid both underutilization and potential bottlenecks.\n\n## Where to start in the guide\nTo get started, Atlassian should review Chapter 3, **Compute Capacity Planning**: exploring, evaluating, deciding. This chapter will help in understanding the inputs needed—model size, request volume, and latency target—to accurately size the GPU needs for the first AI project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "113 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2379,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAtlassian, an Australian enterprise software company founded in 2002, currently stands at 13,301 employees. With a substantial workforce, Atlassian is in the process of determining the right compute capacity for its first AI project.\n\n## What to focus on\nThe key focus for Atlassian is ensuring that the compute capacity is appropriately sized to support the initial AI workload. Given Atlassian's size and the complexity of enterprise-level deployments, accurate sizing is crucial to avoid both underutilization and potential bottlenecks.\n\n## Where to start in the guide\nTo get started, Atlassian should review Chapter 3, **Compute Capacity Planning**: exploring, evaluating, deciding. This chapter will help in understanding the inputs needed—model size, request volume, and latency target—to accurately size the GPU needs for the first AI project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "113 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2379,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:31.923Z"
+}

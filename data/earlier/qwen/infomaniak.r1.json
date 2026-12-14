@@ -1,0 +1,107 @@
+{
+  "caseId": "infomaniak",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nInfomaniak, a Swiss web hosting service provider founded in 1994, currently employs 337 people and generates CHF 55.9 million in revenue annually. As a mid-sized company, Infomaniak is well-positioned to explore and adopt AI technologies to enhance its services.\n\n## What to focus on\nWhen considering AI, governance and risk are critical. Infomaniak must ensure that AI solutions are implemented securely and in compliance with relevant regulations, such as the EU AI Act. This involves establishing clear guidelines and risk assessments to safeguard customer data and maintain trust.\n\n## Where to start in the guide\nChapter 2, **Governance and risk: exploring, evaluating, deciding**. This chapter will help Infomaniak assess the risks associated with AI and develop a governance framework that aligns with regulatory requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "112 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2392,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nInfomaniak, a Swiss web hosting service provider founded in 1994, currently employs 337 people and generates CHF 55.9 million in revenue annually. As a mid-sized company, Infomaniak is well-positioned to explore and adopt AI technologies to enhance its services.\n\n## What to focus on\nWhen considering AI, governance and risk are critical. Infomaniak must ensure that AI solutions are implemented securely and in compliance with relevant regulations, such as the EU AI Act. This involves establishing clear guidelines and risk assessments to safeguard customer data and maintain trust.\n\n## Where to start in the guide\nChapter 2, **Governance and risk: exploring, evaluating, deciding**. This chapter will help Infomaniak assess the risks associated with AI and develop a governance framework that aligns with regulatory requirements.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "112 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2392,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:49.480Z"
+}

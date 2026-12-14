@@ -1,0 +1,107 @@
+{
+  "caseId": "asml",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nASML, a Dutch company in the semiconductor industry, was founded in 1984 and currently employs 43,520 people. With annual revenue of €18.6 billion, ASML is well-positioned to explore AI technologies to enhance its operations.\n\n## What to focus on\nGiven ASML's size and industry, the key focus areas are ensuring robust data foundations and building a strong business case for AI adoption. Data quality and access are critical, given the complexity of the semiconductor manufacturing process.\n\n## Where to start in the guide\nTo get started, read Chapter 5, Building the business case. This chapter will help you evaluate the potential return on investment and align AI initiatives with ASML's strategic goals. Additionally, review Chapter 3, Compute capacity planning, to ensure you have the right infrastructure to support your AI projects.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "119 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2421,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nASML, a Dutch company in the semiconductor industry, was founded in 1984 and currently employs 43,520 people. With annual revenue of €18.6 billion, ASML is well-positioned to explore AI technologies to enhance its operations.\n\n## What to focus on\nGiven ASML's size and industry, the key focus areas are ensuring robust data foundations and building a strong business case for AI adoption. Data quality and access are critical, given the complexity of the semiconductor manufacturing process.\n\n## Where to start in the guide\nTo get started, read Chapter 5, Building the business case. This chapter will help you evaluate the potential return on investment and align AI initiatives with ASML's strategic goals. Additionally, review Chapter 3, Compute capacity planning, to ensure you have the right infrastructure to support your AI projects.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "119 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2421,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:38.602Z"
+}

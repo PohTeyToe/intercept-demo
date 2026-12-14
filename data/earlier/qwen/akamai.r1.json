@@ -1,0 +1,160 @@
+{
+  "caseId": "akamai",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAkamai, an internet industry leader founded in 1998, currently serves 8,368 employees and generates US$3.2 billion in revenue. Your organization is in the process of evaluating managed AI compute and data readiness services.\n\n## What to focus on\nYour primary focus is on sizing compute for your first AI workload. This involves understanding the requirements of your model, request volume, and latency targets.\n\n## Where to start in the guide\nStart with Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will help you size your GPU needs accurately based on your specific requirements. Additionally, consider Chapter 5, **Building the business case: evaluating, deciding**, to ensure that your planned project is well-supported and aligned with your organization's goals.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "107 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "unapproved claim word: industry leader",
+          "spans": [
+            "industry leader"
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2294,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nAkamai, an internet industry company founded in 1998, currently serves 8,368 employees and generates US$3.2 billion in revenue. Your organization is in the process of evaluating managed AI compute and data readiness services.\n\n## What to focus on\nYour primary focus is on sizing compute for your first AI workload. This involves understanding the requirements of your model, request volume, and latency targets.\n\n## Where to start in the guide\nStart with Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will help you size your GPU needs accurately based on your specific requirements. Additionally, consider Chapter 5, **Building the business case: evaluating, deciding**, to ensure that your planned project is well-supported and aligned with your organization's goals.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "107 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2343,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nAkamai, an internet industry company founded in 1998, currently serves 8,368 employees and generates US$3.2 billion in revenue. Your organization is in the process of evaluating managed AI compute and data readiness services.\n\n## What to focus on\nYour primary focus is on sizing compute for your first AI workload. This involves understanding the requirements of your model, request volume, and latency targets.\n\n## Where to start in the guide\nStart with Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will help you size your GPU needs accurately based on your specific requirements. Additionally, consider Chapter 5, **Building the business case: evaluating, deciding**, to ensure that your planned project is well-supported and aligned with your organization's goals.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "107 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 4637,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:41.846Z"
+}

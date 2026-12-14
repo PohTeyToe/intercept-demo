@@ -1,0 +1,107 @@
+{
+  "caseId": "maersk",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nMaersk, a global logistics company founded in 1904, operates with 80,220 employees and generates revenue of US$81.5 billion annually. Given your size and industry, you are in the process of deciding on the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWith AI rapidly integrating into your operations, ensuring robust governance and risk management is crucial. You need to establish protocols that align with regulatory requirements and organizational standards.\n\n## Where to start in the guide\nTo get started, read **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will help you compare different approaches and vendors for your known project, ensuring that your AI initiatives are compliant and risk-managed effectively.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "106 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2230,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nMaersk, a global logistics company founded in 1904, operates with 80,220 employees and generates revenue of US$81.5 billion annually. Given your size and industry, you are in the process of deciding on the governance and risk frameworks needed for AI use cases.\n\n## What to focus on\nWith AI rapidly integrating into your operations, ensuring robust governance and risk management is crucial. You need to establish protocols that align with regulatory requirements and organizational standards.\n\n## Where to start in the guide\nTo get started, read **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will help you compare different approaches and vendors for your known project, ensuring that your AI initiatives are compliant and risk-managed effectively.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "106 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 3: founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2230,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:31.307Z"
+}

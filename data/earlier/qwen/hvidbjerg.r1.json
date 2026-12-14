@@ -1,0 +1,107 @@
+{
+  "caseId": "hvidbjerg",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nHvidbjerg Bank, a Danish financial services institution founded in 1912, currently employs 67 people and generates DKK 127 million in annual revenue. As a smaller organization, Hvidbjerg Bank is at an early stage of exploring AI readiness.\n\n## What to focus on\nGiven your focus on governance and risk for AI use cases, you need to ensure that any AI projects are handled securely and ethically. This involves understanding the regulatory landscape and implementing robust governance frameworks.\n\n## Where to start in the guide\nStart by reading **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will help you assess your current practices and prepare a solid foundation for integrating AI responsibly.\n\nChapter 2 will guide you through the necessary steps to ensure that your AI projects align with regulatory requirements and best practices in governance.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "125 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2419,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nHvidbjerg Bank, a Danish financial services institution founded in 1912, currently employs 67 people and generates DKK 127 million in annual revenue. As a smaller organization, Hvidbjerg Bank is at an early stage of exploring AI readiness.\n\n## What to focus on\nGiven your focus on governance and risk for AI use cases, you need to ensure that any AI projects are handled securely and ethically. This involves understanding the regulatory landscape and implementing robust governance frameworks.\n\n## Where to start in the guide\nStart by reading **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter will help you assess your current practices and prepare a solid foundation for integrating AI responsibly.\n\nChapter 2 will guide you through the necessary steps to ensure that your AI projects align with regulatory requirements and best practices in governance.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "125 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2419,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:37.203Z"
+}

@@ -1,0 +1,107 @@
+{
+  "caseId": "logitech",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLogitech, a Swiss global provider of peripherals with 7,300 employees and US$4.55 billion in revenue, is exploring governance and risk management for AI use cases. As a mid-sized company in the computer hardware industry, Logitech seeks to ensure robust data readiness and secure AI implementations.\n\n## What to focus on\nWhen it comes to governance and risk, Logitech needs to address data lineage, access, and quality to build a secure foundation for AI projects. The company should also consider the potential risks associated with AI deployments and ensure compliance with relevant regulations.\n\n## Where to start in the guide\nTo get started, Logitech should read **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter provides a comprehensive framework for assessing and managing AI-related risks, ensuring that Logitech can proceed with confidence in its AI initiatives.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "124 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2458,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nLogitech, a Swiss global provider of peripherals with 7,300 employees and US$4.55 billion in revenue, is exploring governance and risk management for AI use cases. As a mid-sized company in the computer hardware industry, Logitech seeks to ensure robust data readiness and secure AI implementations.\n\n## What to focus on\nWhen it comes to governance and risk, Logitech needs to address data lineage, access, and quality to build a secure foundation for AI projects. The company should also consider the potential risks associated with AI deployments and ensure compliance with relevant regulations.\n\n## Where to start in the guide\nTo get started, Logitech should read **Chapter 2, Governance and risk: exploring, evaluating, deciding**. This chapter provides a comprehensive framework for assessing and managing AI-related risks, ensuring that Logitech can proceed with confidence in its AI initiatives.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "124 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2458,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:18:59.867Z"
+}

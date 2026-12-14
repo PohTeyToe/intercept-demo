@@ -1,0 +1,160 @@
+{
+  "caseId": "lufthansa-early",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 2,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nLufthansa, the flag-carrier and largest airline in Germany, has 100,290 employees and a revenue of €37.6 billion. Your extensive scale and international presence underscore the critical need for robust AI readiness to optimize operations, enhance passenger experience, and drive efficiency.\n\n## What to focus on\nGiven your size, you need a comprehensive approach to AI readiness that addresses large-scale data management, complex governance, and high-performance compute. Focus on ensuring data quality and lineage, as these are critical first steps.\n\n## Where to start in the guide\nTo get started, read Chapter 1, Data foundations: exploring, evaluating, deciding. This chapter will help you understand the current state of your data and identify areas for improvement. Additionally, Chapter 5, Building the business case: evaluating, deciding, will guide you in quantifying the value of AI initiatives and aligning them with your strategic goals.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "128 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 5 (Building the business case) is not for the exploring stage",
+          "spans": [
+            "Building the business case"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2593,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nLufthansa, the flag-carrier and largest airline in Germany, has 100,290 employees and a revenue of €37.6 billion. Your extensive scale and international presence underscore the critical need for robust AI readiness to optimize operations, enhance passenger experience, and drive efficiency.\n\n## What to focus on\nGiven your size, you need a comprehensive approach to AI readiness that addresses large-scale data management, complex governance, and high-performance compute. Focus on ensuring data quality and lineage, as these are critical first steps.\n\n## Where to start in the guide\nTo get started, read Chapter 1, Data foundations: exploring, evaluating, deciding. This chapter will help you understand the current state of your data and identify areas for improvement.\n\nChapter 3, Compute capacity planning: exploring, evaluating, deciding, will also be valuable as it helps you size your GPU needs based on your specific requirements.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "127 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 3: country, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2689,
+      "costUsd": null
+    }
+  ],
+  "outcome": "after-retry",
+  "shown": "## Where you stand\nLufthansa, the flag-carrier and largest airline in Germany, has 100,290 employees and a revenue of €37.6 billion. Your extensive scale and international presence underscore the critical need for robust AI readiness to optimize operations, enhance passenger experience, and drive efficiency.\n\n## What to focus on\nGiven your size, you need a comprehensive approach to AI readiness that addresses large-scale data management, complex governance, and high-performance compute. Focus on ensuring data quality and lineage, as these are critical first steps.\n\n## Where to start in the guide\nTo get started, read Chapter 1, Data foundations: exploring, evaluating, deciding. This chapter will help you understand the current state of your data and identify areas for improvement.\n\nChapter 3, Compute capacity planning: exploring, evaluating, deciding, will also be valuable as it helps you size your GPU needs based on your specific requirements.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "127 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 3: country, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 5282,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:21:28.044Z"
+}

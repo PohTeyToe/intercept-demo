@@ -1,0 +1,107 @@
+{
+  "caseId": "thomson-reuters",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nThomson Reuters, a Canadian multinational information conglomerate founded in 2008, operates with 24,000 employees and generates annual revenue of US$5.98 billion. Given your size and industry, understanding AI readiness involves exploring how AI can be integrated to enhance your operations and offerings.\n\n## What to focus on\nAs you explore AI readiness, focus on training internal teams to support the adoption and implementation of AI technologies. This will ensure your employees are equipped to handle the technical and strategic aspects of AI projects.\n\n## Where to start in the guide\nTo get started, read Chapter 4, Skills and operating model, which will help you understand how to train your teams and build the necessary operating model for AI initiatives. This chapter will provide valuable insights into creating a robust skills program tailored to your organization.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "123 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 4: country, founded, employees, revenue",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2357,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nThomson Reuters, a Canadian multinational information conglomerate founded in 2008, operates with 24,000 employees and generates annual revenue of US$5.98 billion. Given your size and industry, understanding AI readiness involves exploring how AI can be integrated to enhance your operations and offerings.\n\n## What to focus on\nAs you explore AI readiness, focus on training internal teams to support the adoption and implementation of AI technologies. This will ensure your employees are equipped to handle the technical and strategic aspects of AI projects.\n\n## Where to start in the guide\nTo get started, read Chapter 4, Skills and operating model, which will help you understand how to train your teams and build the necessary operating model for AI initiatives. This chapter will provide valuable insights into creating a robust skills program tailored to your organization.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "123 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 4: country, founded, employees, revenue",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2357,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:26.287Z"
+}

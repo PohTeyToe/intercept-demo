@@ -1,0 +1,219 @@
+{
+  "caseId": "toyota",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nToyota, a Japanese multinational automotive manufacturer founded in 1937, employs 359,542 people and generated US$411 billion in revenue in 2024. As a large company, Toyota is well-positioned to integrate AI technologies to enhance its operations and competitiveness.\n\n## What to focus on\nYour primary focus should be on training internal teams to ensure a smooth integration of AI technologies. Given Toyota's size and scale, internal expertise is crucial for leveraging AI effectively across various business functions.\n\n## Where to start in the guide\nChapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills. This will lay a strong foundation for your AI readiness journey.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "107 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Chapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2249,
+      "costUsd": null
+    },
+    {
+      "n": 2,
+      "draft": "## Where you stand\nToyota, a Japanese multinational automotive manufacturer founded in 1937, employs 359,542 people and generated US$411 billion in revenue in 2024. As a large company, Toyota is well-positioned to integrate AI technologies to enhance its operations and competitiveness.\n\n## What to focus on\nYour primary focus should be on training internal teams to ensure a smooth integration of AI technologies. Given Toyota's size and scale, internal expertise is crucial for leveraging AI effectively across various business functions.\n\n## Where to start in the guide\nChapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills. This will lay a strong foundation for your AI readiness journey.\n\nChapter 5, Building the business case: Evaluate the return on investment for training initiatives and understand the potential business benefits.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "127 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Chapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": false,
+          "detail": "chapter 5 (Building the business case) is not for the exploring stage; \"return on investment\" is not allowed at the exploring stage",
+          "spans": [
+            "Building the business case",
+            "return on investment"
+          ]
+        }
+      ],
+      "pass": false,
+      "ms": 2666,
+      "costUsd": null
+    },
+    {
+      "n": 3,
+      "draft": "## Where you stand\nToyota, a Japanese multinational automotive manufacturer founded in 1937, employs 359,542 people and generated US$411 billion in revenue in 2024. As a large company, Toyota is well-positioned to integrate AI technologies to enhance its operations and competitiveness.\n\n## What to focus on\nYour primary focus should be on training internal teams to ensure a smooth integration of AI technologies. Given Toyota's size and scale, internal expertise is crucial for leveraging AI effectively across various business functions.\n\n## Where to start in the guide\nChapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills. This will lay a strong foundation for your AI readiness journey.\n\nChapter 3, Compute capacity planning: Evaluate the compute needs for your AI initiatives, using the inputs provided by Northwind's capacity planner to size GPU requirements accurately.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "133 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": false,
+          "detail": "sentence about the vendor cites no claim",
+          "spans": [
+            "Chapter 4, Skills and operating model: Explore how Northwind Compute can help train your internal teams through structured programs that cover the necessary AI skills.",
+            "Chapter 3, Compute capacity planning: Evaluate the compute needs for your AI initiatives, using the inputs provided by Northwind's capacity planner to size GPU requirements accurately."
+          ]
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": false,
+      "ms": 2682,
+      "costUsd": null
+    }
+  ],
+  "outcome": "fallback",
+  "shown": "## Where you stand\nToyota is based in Japan. It was founded in 1937. Public records list its industry as automotive industry. It reported revenue of US$411 billion in 2024. It had 359,542 employees in 2020.\n\n## What to focus on\nIn Northwind's 2026 customer survey, 61% of respondents said data quality, not compute, was their first blocker [N-05]. Across Northwind's customers, the most common first use case is document search and summarisation [N-13]. A useful first step for Toyota is to list the data sources that use case would touch, and who owns each one.\n\n## Where to start in the guide\nStart with Chapter 1, Data foundations, then Chapter 2, Governance and risk. Both are written for teams that are still learning what AI readiness involves.\n",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "110 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, revenue, employees, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 7597,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:20:12.617Z"
+}

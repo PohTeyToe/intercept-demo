@@ -1,0 +1,107 @@
+{
+  "caseId": "adidas",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nAdidas, a German multinational corporation in the textile industry with 59,030 employees and €21.4 billion in revenue, is evaluating ways to get its data ready for AI applications. Founded in 1924, Adidas is well-established in its sector and is now looking to leverage AI to drive further growth and innovation.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring data lineage, quality, and access are robust. Given your size and industry, the complexity of your data management will be significant. Proper governance and risk management are critical to align with regulatory requirements and maintain data integrity.\n\n## Where to start in the guide\nTo get started, read **Chapter 3, Compute Capacity Planning** to understand how to size your GPU needs effectively. Additionally, review **Chapter 2, Governance and Risk** to ensure you have a solid framework for data governance and risk management.\n\nChapter 3, Compute Capacity Planning  \nChapter 2, Governance and Risk",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "144 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, employees, revenue, founded, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2781,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nAdidas, a German multinational corporation in the textile industry with 59,030 employees and €21.4 billion in revenue, is evaluating ways to get its data ready for AI applications. Founded in 1924, Adidas is well-established in its sector and is now looking to leverage AI to drive further growth and innovation.\n\n## What to focus on\nWhen preparing your data for AI, focus on ensuring data lineage, quality, and access are robust. Given your size and industry, the complexity of your data management will be significant. Proper governance and risk management are critical to align with regulatory requirements and maintain data integrity.\n\n## Where to start in the guide\nTo get started, read **Chapter 3, Compute Capacity Planning** to understand how to size your GPU needs effectively. Additionally, review **Chapter 2, Governance and Risk** to ensure you have a solid framework for data governance and risk management.\n\nChapter 3, Compute Capacity Planning  \nChapter 2, Governance and Risk",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "144 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, employees, revenue, founded, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2781,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:29.073Z"
+}

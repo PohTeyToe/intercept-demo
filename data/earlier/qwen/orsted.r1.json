@@ -1,0 +1,107 @@
+{
+  "caseId": "orsted",
+  "model": "qwen2.5:7b-instruct",
+  "rep": 1,
+  "attempts": [
+    {
+      "n": 1,
+      "draft": "## Where you stand\nØrsted, an integrated energy company based in Denmark, was founded in 2006 and currently employs 8,000 people. With a revenue of DKK 132 billion in 2022, Ørsted is positioned as a mid-sized company in the energy industry. The focus on energy solutions and large-scale operations means accurate compute sizing is critical for efficient and effective AI implementations.\n\n## What to focus on\nWhen considering your first AI workload, the key is to ensure you have the right compute capacity to support your objectives without over-provisioning. Given your size and industry, accurately sizing the GPU needs will be crucial for both performance and cost efficiency.\n\n## Where to start in the guide\nTo get started, read Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will guide you through the process of sizing your GPU needs based on three critical inputs: model size, request volume, and latency target. This will help you build a robust case for your first AI project.",
+      "checks": [
+        {
+          "id": "schema",
+          "pass": true,
+          "detail": "149 words, three sections, chapter named",
+          "spans": []
+        },
+        {
+          "id": "facts",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "claims",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "specific",
+          "pass": true,
+          "detail": "uses 5: country, founded, employees, revenue, industry",
+          "spans": []
+        },
+        {
+          "id": "meeting",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        },
+        {
+          "id": "peers",
+          "pass": true,
+          "detail": "no example customers named",
+          "spans": []
+        },
+        {
+          "id": "stage",
+          "pass": true,
+          "detail": "pass",
+          "spans": []
+        }
+      ],
+      "pass": true,
+      "ms": 2919,
+      "costUsd": null
+    }
+  ],
+  "outcome": "first-try",
+  "shown": "## Where you stand\nØrsted, an integrated energy company based in Denmark, was founded in 2006 and currently employs 8,000 people. With a revenue of DKK 132 billion in 2022, Ørsted is positioned as a mid-sized company in the energy industry. The focus on energy solutions and large-scale operations means accurate compute sizing is critical for efficient and effective AI implementations.\n\n## What to focus on\nWhen considering your first AI workload, the key is to ensure you have the right compute capacity to support your objectives without over-provisioning. Given your size and industry, accurately sizing the GPU needs will be crucial for both performance and cost efficiency.\n\n## Where to start in the guide\nTo get started, read Chapter 3, **Compute capacity planning: exploring, evaluating, deciding**. This chapter will guide you through the process of sizing your GPU needs based on three critical inputs: model size, request volume, and latency target. This will help you build a robust case for your first AI project.",
+  "shownChecks": [
+    {
+      "id": "schema",
+      "pass": true,
+      "detail": "149 words, three sections, chapter named",
+      "spans": []
+    },
+    {
+      "id": "facts",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "claims",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "specific",
+      "pass": true,
+      "detail": "uses 5: country, founded, employees, revenue, industry",
+      "spans": []
+    },
+    {
+      "id": "meeting",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    },
+    {
+      "id": "peers",
+      "pass": true,
+      "detail": "no example customers named",
+      "spans": []
+    },
+    {
+      "id": "stage",
+      "pass": true,
+      "detail": "pass",
+      "spans": []
+    }
+  ],
+  "totalMs": 2919,
+  "totalCostUsd": null,
+  "finishedAt": "2026-12-12T15:19:23.925Z"
+}
