@@ -140,7 +140,11 @@ export function sentences(draft: string): string[] {
 const CITE = /N-\d{2}/g
 const stripCites = (s: string) => s.replace(/[[(]\s*N-\d{2}(?:\s*[,;/&]\s*N-\d{2})*\s*[\])]/g, ' ')
 const stripChapters = (s: string) => s.replace(/\bchapters?\s+\d(?:\s*(?:,|and|or|to|through|&|-|–)\s*\d)*/gi, ' ')
-const isVendorSentence = (s: string) => /\bNorthwind\b|\b(we|our|ours)\b|N-\d{2}/i.test(s)
+// A question like "Can we meet?" asks for contact without making a vendor claim.
+const isVendorSentence = (s: string) => {
+  const withoutAsk = s.replace(/^(?:can|could|shall|should|would|will|may) we (?=(?:meet|talk|chat|call|connect|book|schedule|arrange|set up)\b)/i, '')
+  return /\bNorthwind\b|\b(we|our|ours)\b|N-\d{2}/i.test(withoutAsk)
+}
 const citesIn = (s: string) => [...s.matchAll(CITE)].map((m) => m[0])
 
 // A citation alone says nothing about the accuracy of the quoted wording.
@@ -386,11 +390,17 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
   else res.specific.ok = `uses ${usedList.length}: ${usedList.join(', ')}`
 
   // 4. No meeting push.
-  // Overlapping hits ("set up a quick call" and "quick call") are one hit: keep the longest.
-  const hits = MEETING.flatMap((re) => [...body.matchAll(re)].map((m) => ({ text: m[0], from: m.index!, to: m.index! + m[0].length })))
-  for (const h of hits) {
-    if (hits.some((o) => o !== h && o.from <= h.from && o.to >= h.to && o.to - o.from > h.to - h.from)) continue
-    fail('meeting', `asks for contact: "${h.text}"`, h.text)
+  // Combine overlapping phrases, e.g. "can we meet" and "meet tomorrow".
+  const hits = MEETING.flatMap(re => [...body.matchAll(re)].map(m => ({ from:m.index, to:m.index+m[0].length })))
+  const requests: typeof hits = []
+  for (const hit of hits.sort((a,b) => a.from-b.from)) {
+    const last = requests.at(-1)
+    if (last && last.to > hit.from) last.to = Math.max(last.to,hit.to)
+    else requests.push(hit)
+  }
+  for (const {from,to} of requests) {
+    const text = body.slice(from,to)
+    fail('meeting', `asks for contact: "${text}"`, text)
   }
 
   // 5. Peer-sized examples.

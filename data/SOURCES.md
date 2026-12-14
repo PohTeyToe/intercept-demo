@@ -38,7 +38,7 @@ Intercept's public pages, quoted or linked on the page (checked 2026-12-12):
 
 ## Made up (mock)
 
-- `vendor.json`: Northwind Compute, its guide and chapters, the stage rules, the 23-claim library, the eight example customers and the size bands. Labelled "mock vendor" and "Made-up vendor and claims" on the page.
+- `vendor.json`: Northwind Compute, its guide and chapters, the stage rules, the 23-claim library, the eight example customers and the size bands. The book labels the mock peers. The editor labels the mock guide, customers and answers. The shelf labels the mock claim library.
 - Reader answers in `cases.json` (buying stage, what they want): assigned in a fixed rotation by `scripts/build-cases.ts`. Labelled "mock" on the page.
 - `acceptance.json`: the acceptance bars and deployment cases, written by me on 2026-12-12 and committed before the first model run.
 - The approved fallback template, `src/lib/fallback.ts`.
@@ -57,4 +57,10 @@ Times are local wall time per attempt, measured by `scripts/run.ts`. They say no
 Run history: the checks changed four times and the prompt twice. The first two Claude runs exposed false failures (a citation after the full stop; a country written as an adjective; the size band's own numbers). A two-case open-weight pilot then showed misses ("a leading player", which the prompt bans; a "click here" link), so the prompt gained "No links." A rule that flagged claim wording reused without an id was tried and dropped because it failed 13 good Claude drafts. Review round 1 (2026-12-12) then found three holes, fixed in checks v5 and prompt v3: a valid claim id on made-up text passed (now a cited sentence must be the claim word for word, and models write `{{N-05}}` for code to fill in); a number passed if it matched any field (now it must match the field its clause names); names like Xiaomi or Blackstone passed (now a capitalised name mid-sentence must be on the sheet or in the vendor file). Each time, all saved runs were deleted and every model was rerun from scratch. Only the final run (prompt v3, checks v5) is kept. In that final run the first Qwen call took 173 s because it loaded the model onto the GPU; that one case (qt-group) was rerun once the model was loaded.
 
 
-2026-12-13: the Qwen 2.5 7B runs were removed from `data/runs/` and the page. It was a 2024 model chosen to fit an 8 GB GPU, so it said little about current open-weight models. The runner keeps an Ollama path (`--model open`, `OPEN_MODEL=<tag>`).
+The earlier Qwen 2.5 7B Instruct recordings live in `earlier/qwen/`. The model table uses the grades in those files. It also counts how many previously accepted drafts would trigger the current rules. The interactive shelf and the saved-run recheck use only `runs/`. Hardware and quantization come from `earlier/qwen/meta.json`.
+
+## Book and editor
+
+The first spread uses the Nestlé case in `cases.json`, both attempts in `runs/opus/nestle.r1.json`, and the named examples in `vendor.json`. The buildings illustrate the comparison. Their dimensions do not encode staff counts. The linked tablet image belongs to Intercept and loads from the public AMD page's image URL.
+
+The figures in `watchtower.json` are transcribed from the Intelligent Content chart linked above. The mapping to local checks is my interpretation. The wording and contact checks now catch altered citations and more ways of requesting a meeting. The same saved Claude attempts still produce their original results.

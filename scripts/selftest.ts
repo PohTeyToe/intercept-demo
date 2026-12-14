@@ -144,8 +144,15 @@ expect('empty results never pass', !allPass([]))
 expect('missing rule never passes', !allPass(recorded.shownChecks.slice(1)))
 expect('duplicate rule cannot cover a missing one', !allPass([...recorded.shownChecks.slice(1),recorded.shownChecks[1]]))
 
+const invite = runChecks(siemens, base+'\nCan we meet tomorrow?').filter(ch=>!ch.pass)
+expect('one meeting request receives one explanation',invite.length===1&&invite[0].id==='meeting'&&invite[0].spans.join('|')==='Can we meet tomorrow')
+failsOnly('vendor in an invitation still needs evidence',base+'\nCan we meet to talk about Northwind?', 'claims')
 for (const phrase of ['Can we meet?', 'Let’s meet.', 'Join me for a meeting.', 'Let’s schedule time to talk.']) {
   failsOnly('typed request: ' + phrase, base + '\n' + phrase, 'meeting')
+}
+for(const c of cases) {
+  const edited = BREAKS[1].apply(fallback(c),c)
+  expect('revenue edit is rejected even without a reported figure '+c.id,runChecks(c,edited).some(ch=>ch.id==='facts'&&!ch.pass))
 }
 const kinds = ['meeting','facts','claims','facts','facts']
 for (const [i,action] of BREAKS.entries()) {
@@ -162,7 +169,7 @@ for(const bad of [approved.sentence.replace('61%', '96%'),approved.sentence.repl
 const withdrawn=runChecks(nestle,recorded.shown,{pulled:['N-05']})
 expect('withdrawn wording is no longer approved',ledger(nestle,recorded.shown,withdrawn).some(l=>l.sentence===approved.sentence&&l.backing==='rejected'))
 expect('wrong field in a sentence is flagged',ledger(siemens,base.replace('founded in 1847','founded in 2023')).some(l=>l.backing==='rejected'))
-const single=stats([recorded])
+const single=stats([{...recorded,totalCostUsd:0.0481945}])
 expect('reader estimate scales before rounding',estimate(single,10000)==='$482')
 expect('no saved output produces no estimate',estimate(stats([]),1000)==='Unavailable')
 expect('missing checks count against the safety bar',stats([{...recorded,shownChecks:[]}]).failedShown===1)

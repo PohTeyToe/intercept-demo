@@ -1,77 +1,53 @@
-# One-of-one snapshots, checked by code
+# One-of-One Snapshots, Checked by Code
 
-[![CI](https://github.com/PohTeyToe/intercept-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/PohTeyToe/intercept-demo/actions/workflows/ci.yml) Live: https://intercept-demo.vercel.app
+[Live demo](https://intercept-demo.vercel.app) · [CI](https://github.com/PohTeyToe/intercept-demo/actions/workflows/ci.yml) · [Abdallah Safi](https://github.com/PohTeyToe)
 
-A small working version of the snapshot engine in Intercept's AMD case study: confirm the reader's company facts, write a short tailored snapshot, run six checks in plain code, retry twice with the failed checks fed back, then fall back to approved copy. The page opens on a real recorded run where a check catches a sentence and the retry fixes it. Then you change the rules (pull a claim from the library, change the reader's buying stage) or write your own version, and the same checks rerun in your browser on the page and on all 76 recorded snapshots. Lower down: which of two current Claude models to ship, and an operating handoff.
+The first draft of a guide for Nestlé cited Calder Instruments as a customer example. The company sheet puts Nestlé at 270,000 employees. The mock library gives Calder 7,500. The size rule rejected the draft. The next attempt dropped Calder and kept Oakridge, a larger customer already in the first draft. [Read both attempts](data/runs/opus/nestle.r1.json).
 
-Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe). Code: [github.com/PohTeyToe/intercept-demo](https://github.com/PohTeyToe/intercept-demo).
+This is an independent experiment based on [Intercept’s public AMD e-book](https://interceptgroup.com/our-work/one-of-one/). Intercept had no role in it. The case study describes the review process but leaves the rules, model and fallback rate unspecified. I wrote the checks and measured the models here.
 
-The design it follows is Intercept's public AMD case study (https://interceptgroup.com/our-work/one-of-one/). The six checks are my reading of it, since that page names six checks but doesn't list them. Intercept didn't ask for this and isn't involved.
+## Try it
 
-## Run it
+- **Open the book.** Pause the replay or switch drafts. The first headline shows the difference in staff. The retry shows Oakridge’s headcount. Pick another mock customer to run just the size rule.
+- **Break it.** Type a meeting request in the editor. Open the marked draft, then reset the text and try inventing a past event. The sentence strip distinguishes an exact claim from a reference to a fact, a guide chapter, unsupported prose or a flagged line.
+- **Pull a claim.** Removing the survey figure blocks 72 of the 76 saved Claude drafts. Each spine opens a draft. Changing a buying stage affects that company across both models. Typed edits apply to the editor alone.
+- **Model table.** Change the audience size or where the data can go. Open a model for its original results. The slider scales recorded means before rounding.
+- **Handoff.** Review the design, reproduction commands and limits. The e-book illustration is original. The tablet photo loads from Intercept’s linked public case study.
 
+## Run locally
+
+Use Node 24 and npm. The site uses React, TypeScript and Vite. Vercel builds the static site in `dist/`. The browser keeps edits in memory and makes no model requests. The commands below require no model account or API key.
+
+```sh
+npm ci
+npm test
+npm run lint
+npm run build
+npm run preview
 ```
-npm install
-npm run dev          # http://localhost:5173
-npm run build        # static site in dist/, no server, no keys
-npx vite preview     # serve dist/
-npm test             # check tests and saved-run recheck, no model calls (CI runs these and the build on every push)
-```
 
-Every model output was recorded beforehand and is replayed. The page makes no model calls. It deploys to any static host as is.
+For development use `npm run dev`. CI runs the self-tests, the recording recheck, TypeScript and the production build. The self-tests exercise the fallback, meeting requests, altered citations, incomplete checks, revenue edits across every company, the illustrated comparison and price estimates. The recheck compares every saved Claude attempt and final result with the current rules.
 
-## What's in it
+## Evidence and limits
 
-| Path | What |
-|-|-|
-| `src/lib/checks.ts` | The schema gate and the six checks, plus the one rule the visitor can change (pulled claims). The same file runs in the batch runner and live in the browser. |
-| `src/lib/ledger.ts` | What backs each sentence: a library claim, a confirmed fact or reader answer, a chapter, or plain prose nothing checks. Shown as the strip under the checks. |
-| `src/engine/` | The first screen: the recorded run replayed, the QA loop panel, rule changes, your own version. |
-| `src/sections/Suite.tsx` | All 76 recorded snapshots rechecked against the visitor's rules. |
-| `src/lib/prompt.ts` | The prompt every model gets, and the retry message. |
-| `src/lib/fallback.ts` | The approved fallback: fixed wording, two library claims in their approved text, and the confirmed facts. It drops any claim legal has pulled. The runner stops if it ever fails a check. |
-| `src/lib/summary.ts` | Every number on the page is computed here from the saved runs. |
-| `scripts/fetch-wikidata.ts` | Fetches company facts from Wikidata once. |
-| `scripts/build-cases.ts` | Builds the 38 cases (30 real companies, 8 hard cases). |
-| `scripts/run.ts` | The runner: write, check, retry, fall back, save. Resumable. |
-| `scripts/selftest.ts` | Tests the checks: every fallback passes (also with its claims pulled, at every stage), known-bad edits fail the right check. |
-| `scripts/recheck.ts` | Reruns the current checks on every saved attempt and fails if any result differs. |
-| `scripts/summary.ts` | Prints the model table from the saved runs. |
-| `data/` | Cases, made-up vendor, acceptance bars, recorded runs. `data/SOURCES.md` lists every source. |
+[Company records](data/cases.json) come from Wikidata under CC0. Dates matter. For example the Nestlé headcount is from 2023. The test cases include staged inputs such as an older ASML revenue figure, a hostile instruction in a company description and a competitor flag. [Sources](data/SOURCES.md) identifies each one. The buyer research shown beside individual checks comes from [Intercept Watchtower](https://interceptgroup.com/insights/intelligent-content/) and covers finance and travel and expense buyers.
 
-To rerun the suite after a prompt change: bump `PROMPT_VERSION`, delete `data/runs/`, then `node scripts/run.ts --model opus|sonnet` (Claude through a signed-in Claude Code CLI). `--model open` runs any open-weight model Ollama serves (`OPEN_MODEL=<tag>`, Ollama at `OLLAMA_URL`); no open-weight run is in `data/runs/`. The Handoff section on the page has the full steps.
+[Northwind Compute](data/vendor.json), the guide, customers, claims, size bands, buyer answers and approved template are mock. No buyer received an email. The model drafts, run times and Claude list-price estimates are recorded. Costs are projections, and timings include local machine and network overhead.
 
-## Results (recorded 2026-12-12, prompt v3, checks v5)
+The [runner](scripts/run.ts) prompts the model with the confirmed sheet and reader answers. A format gate and [six rules](src/lib/checks.ts) inspect the draft. The runner returns failed checks to the model for up to two more attempts. If all attempts fail, it checks [approved copy](src/lib/fallback.ts) before returning it. Browser edits skip generation and can preview the checked template directly. Neither the rules nor the [sentence strip](src/lib/ledger.ts) can establish the truth of arbitrary prose. Opening names, unnamed customers, tone and copied instructions still need human judgment.
 
-| Model | First-try pass | Fallback | Median time | Per 1,000 |
-|-|-|-|-|-|
-| Claude Opus 5.5 | 35/38 | 0/38 | 9.7 s | $29 (list-price estimate) |
-| Claude Sonnet 5.5 | 38/38 | 0/38 | 6.8 s | $13 (list-price estimate) |
-| Qwen 2.5 7B Instruct (Q4_K_M), earlier run | 25/38 | 6/38 (16%) | 2.8 s | no API cost, about 1.1 GPU-hours |
+## Recorded comparison
 
-No failed draft reached a reader for either model. Pick: Sonnet 5.5 (met every bar at under half Opus's cost). A retry saved all 3 of Opus's first-try failures. On ten cases run twice, both models ended the same way every time. Pull claim N-05 (the survey figure) and 72 of the 76 recorded snapshots fail check 2.
+I set the [acceptance bars](data/acceptance.json) before running the models. Across 38 cases, no rejected draft could reach the simulated reader, at most 10% could use the template, and median elapsed time had to stay at or below 60 seconds.
 
-The Qwen row is an earlier run (2026-12-12, same prompt v3 and checks v5) on one 8 GB RTX 3070 through Ollama, kept in `data/earlier/qwen/` and shown only in the model table. It misses the 10% fallback bar, and none of its 32 passing drafts cites a claim (it passes by leaving the vendor out), so no tested model is the pick yet for data that must stay in the client's cloud. Its runs were graded by the Dec 12 checks and are not in `data/runs/`, so `scripts/recheck.ts` and the suite skip them; the tighter checks of Dec 13 fail 3 of its shown drafts, and the page says so.
+- Claude Sonnet 5.5 passed all 38 on the first attempt, with no fallbacks. It took a median 6.8 seconds and cost an estimated $13 per 1,000 snapshots. It is the hosted pick.
+- Claude Opus 5.5 passed 35 initially. Retries rescued the remaining three. The median was 9.7 seconds and the estimate was $29 per 1,000. Both Claude models repeated their outcomes on all ten repeated cases. Wording varied.
+- [Earlier Qwen 2.5 7B Instruct run](data/earlier/qwen/meta.json) used Ollama and one 8 GB RTX 3070. It passed 25 initially, used the template on six and cited no vendor claims in its 32 passing drafts. Original grades are retained. Three of the accepted drafts fail today’s stricter rules. Qwen is excluded from the Claude recheck and interactive shelf.
 
-## Real and mock
+Every model kept failing drafts out under the rules used at recording time. I have no recommendation yet for processing confined to the client’s account. A newer open-weight model and Claude via Bedrock or Vertex AI still need the same evaluation.
 
-- Real: company facts (Wikidata, CC0, fetched 2026-12-12, QID on every fact), Intercept's published design and Watchtower figures (linked), every model output, times and cost estimates.
-- Replayed: the first screen streams a recorded Opus 5.5 run at reading speed. The page makes no model calls; when a rule change makes a draft fail, it goes straight to approved copy (live, it would get two more tries first). The page says this beside the draft.
-- Staged on real data, labelled on the page: a stale revenue figure (ASML), an injected instruction in a description (Zalando), a competitor flag (Akamai), an early-stage reader who asks about cost (Lufthansa), names to never mention (Delta Electronics vs Delta Air Lines).
-- Made up, labelled on the page: the vendor (Northwind Compute), its guide, claims library, example customers, the reader answers, the fallback template.
+## After a prompt change
 
-Times are local wall time (Claude through the CLI from a home desktop, 4 cases at a time) and say nothing about a hosted deployment.
+Use the **Handoff → Rerun** commands on the page. They list the exact repeat cases. Save the previous results outside `data/runs/` before recording a new set because the runner resumes existing files. A fresh Claude run requires a signed-in Claude Code CLI and consumes model usage. The optional Ollama runner takes `--model open`, `OPEN_MODEL` and `OLLAMA_URL`.
 
-## Changes and cuts
-
-- 2026-12-13 rebuild: the first screen is now the engine working (a recorded run, the checks lighting, the retry), with rules the visitor can change and a box for their own version. The ratio table and the "what this isn't" box moved off it.
-- 2026-12-13: the open-weight comparison is gone. It used Qwen 2.5 7B, a 2024 model, because that was what fit an 8 GB GPU; it was a floor, not a fair test of current open-weight models. The page now compares the two current Claude models and names an open-weight model, or Claude through Amazon Bedrock or Google Cloud Vertex AI in the client's account, as the next things to run for a client whose data must stay in its cloud. Neither is tested here. The earlier Qwen run came back the same day as one column of the model table, with its own note.
-- The injection case was meant to show "which models followed it". Neither Claude model did, so check 4 is the backstop when one does.
-- The checks changed four times and the prompt twice, after false failures, misses, and one review round. Each time every model was rerun from scratch; only the final run is kept. The history is in the Handoff section and `data/SOURCES.md`.
-
-## What the checks don't catch
-
-- A made-up past or present fact in ordinary words ("Leica Camera left the camera business"). A made-up plan or announcement about the company ("Leica Camera plans to...") fails check 1 since 2026-12-13.
-- An outside name as the first word of a sentence ("Xiaomi makes..."). Names later in a sentence must be on the facts sheet or in the vendor file.
-- A sentence about the vendor's customers that names neither the vendor nor a customer.
-- Prompt text copied into a draft.
+Use `node scripts/recheck.ts` and `node scripts/summary.ts` to compare the fresh run against the baseline. The book depends on the recorded Nestlé rejection and retry. If the new evidence differs, restore the baseline or select a new supported example and update its tests before publishing. Run `npm test` and `npm run build` before release.

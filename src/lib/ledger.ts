@@ -13,7 +13,8 @@ export const BACKING = {
 }
 export type Backing = keyof typeof BACKING
 
-const has = (s: string, w: string) => new RegExp('(?<![\\p{L}\\p{N}])'+w.replace(/[.*+?^{}()|[\]\\]/g, '\\$&')+'(?![\\p{L}\\p{N}])', 'iu').test(s)
+const has = (s: string, w: string) =>
+  new RegExp('(?<![\\p{L}\\p{N}])' + w.replace(/[.*+?^{}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'iu').test(s)
 
 export function ledger(c: Case, draft: string, checks: CheckResult[] = runChecks(c, draft)) {
   const s = c.sheet
@@ -26,14 +27,14 @@ export function ledger(c: Case, draft: string, checks: CheckResult[] = runChecks
     s.revenue && fmtMoney(s.revenue),
     c.reader.priority,
   ].filter((x): x is string => !!x)
-  const flags = checks.filter(r => !r.pass).flatMap(r => r.spans)
+  const flags = checks.filter((r) => !r.pass).flatMap((r) => r.spans)
   function backing(line: string): Backing {
-    if (flags.some(span => line.includes(span))) return 'rejected'
+    if (flags.some((span) => line.includes(span))) return 'rejected'
     if (approvedWording(line)) return 'claim'
     if (/N-\d+/i.test(line)) return 'prose'
-    if (values.some(v => has(line, v))) return 'sheet'
-    if (vendor.chapters.some(ch => has(line, 'Chapter ' + ch.n))) return 'guide'
+    if (values.some((v) => has(line, v))) return 'sheet'
+    if (vendor.chapters.some((ch) => has(line, 'Chapter ' + ch.n))) return 'guide'
     return 'prose'
   }
-  return sentences(draft).map(sentence => ({ sentence, backing: backing(sentence) }))
+  return sentences(draft).map((sentence) => ({ sentence, backing: backing(sentence) }))
 }

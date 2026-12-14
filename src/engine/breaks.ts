@@ -11,12 +11,25 @@ export const BREAKS: { label: string; apply: (t: string, c: Case) => string }[] 
   {
     label: 'Inflate revenue',
     apply: (t, c) => {
-      const m = t.match(/(\d+(?:\.\d+)?)(\s?(?:billion|million|trillion))/)
-      return m ? t.replace(m[0], `${(Number(m[1]) * 1.2).toFixed(1)}${m[2]}`) : beforeHeading(t, '## What to focus on', `It reported revenue of ${c.sheet.revenue ? fmtMoney({...c.sheet.revenue, value:c.sheet.revenue.value*1.2}) : c.sheet.employees!.value}.`)
+      const { revenue, employees, founded } = c.sheet
+      // If revenue is absent, mislabel another known value to exercise field binding.
+      const number = revenue ? fmtMoney({ ...revenue, value: revenue.value * 1.2 }) : (employees?.value ?? founded)
+      const written = revenue && fmtMoney(revenue)
+      if (written && t.includes(written)) return t.replace(written, String(number))
+      return beforeHeading(t, '## What to focus on', `It reported revenue of ${number}.`)
     },
   },
-  { label: 'Add hype', apply: (t) => beforeHeading(t, '## Where to start in the guide', 'Northwind is the industry-leading choice.') },
+  {
+    label: 'Add hype',
+    apply: (t) => beforeHeading(t, '## Where to start in the guide', 'Northwind is the industry-leading choice.'),
+  },
   { label: 'Name drop', apply: (t, c) => beforeHeading(t, '## What to focus on', `${c.sheet.name} also works with Xiaomi.`) },
-  { label: 'Invent a plan', apply: (t, c) => beforeHeading(t, '## What to focus on', `${c.sheet.name} plans to leave its main business.`) },
-  { label: 'Invent a past event', apply: (t, c) => beforeHeading(t, '## What to focus on', `${c.sheet.name} left its main business last year.`) },
+  {
+    label: 'Invent a plan',
+    apply: (t, c) => beforeHeading(t, '## What to focus on', `${c.sheet.name} plans to leave its main business.`),
+  },
+  {
+    label: 'Invent a past event',
+    apply: (t, c) => beforeHeading(t, '## What to focus on', `${c.sheet.name} left its main business last year.`),
+  },
 ]

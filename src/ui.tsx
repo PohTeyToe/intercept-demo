@@ -68,9 +68,7 @@ export function Draft({ text, marks = [] }: { text: string; marks?: { span: stri
     <div className="draft">
       {blocks.map((b, i) => {
         return b.head != null ? (
-          <h3 key={i}>
-            {b.head}
-          </h3>
+          <h3 key={i}>{b.head}</h3>
         ) : (
           <p key={i}>
             <Inline text={b.para!} marks={marks} />
@@ -88,22 +86,40 @@ export const REPO = 'https://github.com/PohTeyToe/intercept-demo'
 export const AMD = 'https://interceptgroup.com/our-work/one-of-one/'
 export const TABLET = 'https://interceptgroup.com/assets/tpl/case-study/hero/amd-one-of-one-1600.webp'
 
-
-export function External({href, children, className}: {href:string; children:ReactNode; className?:string}) {
-  return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={16}/></a>
+export function External({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <a className={className} href={href} target="_blank" rel="noreferrer">
+      {children}
+      <ArrowUpRight size={16} />
+    </a>
+  )
 }
 
-export function Dialog({title, children, close}: {title:string; children:ReactNode; close:()=>void}) {
+export function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(()=>{
+  useEffect(() => {
     const box = ref.current!
     box.showModal()
-    return ()=>box.close()
+    return () => box.close()
   }, [])
-  return <dialog ref={ref} aria-label={title} onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>
-    <div className="modal">
-      <div className="modal-head"><h3>{title}</h3><button className="round" aria-label="Close" onClick={close}><X/></button></div>
-      {children}
-    </div>
-  </dialog>
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close()
+      }}
+    >
+      <div className="modal">
+        <div className="modal-head">
+          <h3>{title}</h3>
+          <button className="round" aria-label="Close" onClick={close}>
+            <X />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
 }
