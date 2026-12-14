@@ -23,15 +23,38 @@ export function Sentence({ line }: { line: Line }) {
   )
 }
 
-export function ReviewNote({ review }: { review: Ledger }) {
+export function ReviewNote({ review, share }: { review: Ledger; share?: number }) {
   const count = review.unverified
-  if (!review.lines.length) return null
-  return (
-    <p className="review-note">
+  const result = (
+    <>
       {count} {count === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.
-      {count > 0 && ' Underlines show matched values. The code hasn’t verified the rest. A person must read it.'}
-      {review.lines.some((l) => l.recorded && l.values.length > 0) && ' Unchanged lines keep their original highlights.'}
-    </p>
+    </>
+  )
+  const explanation = (
+    <>
+      Underlines show matched values. The code hasn’t verified the rest. A person must read it.
+      {review.lines.some((l) => l.recorded && l.values.length > 0) &&
+        ' Unchanged lines keep their original highlights.'}
+    </>
+  )
+  if (share === undefined)
+    return (
+      <p className="review-note">
+        {result} {count > 0 && explanation}
+      </p>
+    )
+  const held = review.checks.some((check) => !check.pass)
+  return (
+    <details className="review-note">
+      <summary>
+        <span>
+          <b>{held ? 'Held back' : 'No rule triggered'}</b>
+          {review.lines.length > 0 && <> · {result}</>}
+        </span>
+      </summary>
+      <p>{explanation}</p>
+      <p>Across accepted Claude drafts, {share}% of sentences need review.</p>
+    </details>
   )
 }
 

@@ -1,5 +1,10 @@
 export const HEADINGS = ['## Where you stand', '## What to focus on', '## Where to start in the guide']
 
+// Strip a single balanced pair before normalizing apostrophes in the text.
+export function unquote(text: string) {
+  return text.replace(/^(?:“(.+)”|"(.+)"|‘(.+)’|'(.+)')$/, '$1$2$3$4')
+}
+
 export type Unit = {
   sentence: string
   heading: boolean
@@ -29,7 +34,15 @@ export function parseDraft(draft: string): Unit[] {
       if (part) add(part)
       start = end
     }
-    for (const match of text.matchAll(boundary)) emit(match.index + match[0].length)
+    for (const match of text.matchAll(boundary)) {
+      if (
+        match[0] === '.' &&
+        /\b(?:Dr|Mr|Ms|Mrs|Mx)$/.test(text.slice(start, match.index)) &&
+        /^\s+\p{Lu}\p{Ll}/u.test(text.slice(match.index + 1))
+      )
+        continue
+      emit(match.index + match[0].length)
+    }
     emit(text.length)
   }
   for (const raw of draft.split('\n')) {

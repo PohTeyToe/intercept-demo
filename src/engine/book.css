@@ -389,9 +389,16 @@
     padding: 1px;
   }
   .lede .kicker {
-    min-height: 34px;
+    min-height: 3.6em;
     max-width: calc(100% - 78px);
-    text-wrap: balance;
+    margin-bottom: 7px;
+    font-size: 13px;
+  }
+  .origin {
+    display: block;
+  }
+  .origin > span {
+    display: none;
   }
   .signal {
     flex: none;

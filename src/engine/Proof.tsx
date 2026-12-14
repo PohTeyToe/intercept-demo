@@ -90,7 +90,12 @@ export function Proof() {
         <div>
           <p className="kicker">
             <span className="signal" />
-            <span>{custom ? 'Your comparison' : index ? retryLabel : 'Recorded first draft'}</span>
+            <span>
+              <span className="origin">
+                Based on Intercept’s AMD e-book<span> · </span>
+              </span>
+              {custom ? 'Your comparison' : index ? retryLabel : 'Recorded first draft'}
+            </span>
           </p>
           <h1>
             {custom ? (

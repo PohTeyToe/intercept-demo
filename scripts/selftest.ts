@@ -3,6 +3,7 @@
 import { reviewCases, adversarialCases, reference } from './editor-cases.ts'
 import { reviewInputs } from './review-inputs.ts'
 import { invitations, scoreInvitations } from './invitations.ts'
+import { checkProse } from './prose.ts'
 import { nonContact } from './non-contact.ts'
 import { reviewSentences } from './review-sentences.ts'
 import { mutations, matrix } from './metamorphic.ts'
@@ -379,6 +380,7 @@ for (const invitation of [
   expect(invitation, hits.length === 1 && hits[0].id === 'meeting')
 }
 reviewSentences(nestle, expect)
+checkProse(nestle, expect)
 const beforeGenerated = tests
 nonContact(cases, expect)
 mutations(cases, expect)

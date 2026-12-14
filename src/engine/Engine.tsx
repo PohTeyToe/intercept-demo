@@ -77,7 +77,11 @@ function Rules({ checks }: { checks: CheckResult[] }) {
       {checks.map((ch) => (
         <details key={ch.id} className={ch.pass ? '' : 'caught'}>
           <summary>
-            {ch.pass ? <ScanLine size={17} /> : <X size={17} />} {ch.id === 'schema' ? 'Format' : checkInfo(ch.id).name}
+            {ch.pass ? <ScanLine size={17} /> : <X size={17} />}
+            <span>
+              {ch.id === 'schema' ? 'Format' : checkInfo(ch.id).name}
+              {!ch.pass && <span className="reason">{ch.detail}</span>}
+            </span>
           </summary>
           <p>{checkInfo(ch.id).why}</p>
           {research.reasons
@@ -88,7 +92,7 @@ function Rules({ checks }: { checks: CheckResult[] }) {
                 conversations mentioned {r.reason}. <External href={research.url}>Intercept Watchtower</External>
               </p>
             ))}
-          {ch.detail !== 'pass' && <p>{ch.detail}</p>}
+          {ch.pass && ch.detail !== 'pass' && <p>{ch.detail}</p>}
         </details>
       ))}
     </div>
@@ -221,14 +225,12 @@ export function Engine({ base, run, model, stage, pulled, onPick, onStage, onPul
           <div className={'feedback ' + (issues.length ? 'bad' : unverified ? 'review' : '')} role="status">
             {issues.length || unverified ? <CircleAlert /> : <CircleCheck />}
             <div>
-              <b>{issues.length ? 'Held back' : 'No rule triggered'}</b>
+              <ReviewNote review={review} share={share} />
               {issues.map((r) => (
                 <p key={r.id}>
-                  {checkInfo(r.id).short} · {r.detail}
+                  <strong>{checkInfo(r.id).short}</strong> · {r.detail}
                 </p>
               ))}
-              <ReviewNote review={review} />
-              <small>Across accepted Claude drafts, {share}% of sentences need review.</small>
               {invented && <p className="missed">The checks missed the invented past event.</p>}
             </div>
           </div>

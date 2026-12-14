@@ -4,7 +4,7 @@ import annotations from '../../data/recorded-values.json' with { type: 'json' }
 import vendor from '../../data/vendor.json' with { type: 'json' }
 import type { Case, CheckId, CheckResult, Stage } from './types.ts'
 
-import { HEADINGS, parseDraft, type Unit } from './sentences.ts'
+import { HEADINGS, parseDraft, unquote, type Unit } from './sentences.ts'
 import { COUNTRIES } from './countries.ts'
 import { meetingAsk } from './meeting.ts'
 export { HEADINGS, COUNTRIES }
@@ -34,7 +34,7 @@ export function render(draft: string): string {
   })
 }
 const normClaim = (s: string) =>
-  stripCites(s).replace(/^(?:“(.+)”|"(.+)")$/, '$1$2').replace(/[’‘]/g, "'").replace(/^[-*•]\s+/, '').replace(/\s+/g, ' ').replace(/[\s.]+$/, '').trim()
+  unquote(stripCites(s).trim()).replace(/[’‘]/g, "'").replace(/^[-*•]\s+/, '').replace(/\s+/g, ' ').replace(/[\s.]+$/, '').trim()
 
 const PUFFERY = /\b(proven|guarantee[sd]?|best-in-class|industry-leading|world-class|market-leading|(?:a|an|the)\s+(?:global\s+|world\s+)?leading|leading (?:player|company|provider|brand|platform|vendor|supplier|manufacturer|firm)s?|market leader|industry leader|unmatched|unrivall?ed|cutting-edge|state-of-the-art|revolutionary)\b/gi
 /** Currency names can occur on either side of a figure. */
@@ -201,10 +201,19 @@ const locationWord = new RegExp(
 // temporary evidence and commit nothing until every part has been consumed.
 // # is a number, ~ the industry, @ a country and % a country adjective.
 // Only the tokenizer can produce these slots in the relevant expressions.
-const headcount =
-  /^(?:(?:has|had|with|lists|employs|employed) )?#(?: (?:employees|people|workers|staff(?: members)?|personnel))$|^(?:employs|employed) #$|^(?:employee count|headcount|workforce) (?:is|was|of) #$/i
-const income =
-  /^(?:(?:has|had|with|reported|reports) )?(?:a |annual )?(?:revenue|sales|turnover)(?: (?:of|is|was))? #$|^(?:has |had )?# (?:in )?(?:revenue|sales|turnover)$/i
+const staffCount = /^(?:(?:has|had|with|lists|employs|employed) )?# (?:employees|people|workers|staff(?: members)?|personnel)$/i
+const workforce = /^(?:(?:has|had|with) (?:an? )?)?(?:employee count|headcount|workforce|staff) (?:is|was|of|stands at|stood at|totals?|totalled|totaled) #(?: (?:people|employees|workers))?$/i
+const sales = /^(?:(?:has|had|with|reported|reports|recorded|posted|generated|generates) )?(?:an? )?(?:annual |yearly )?(?:revenues?|sales|turnover)(?: (?:of|is|was|were|stands at|stood at|came to|reached|totals?|totalled|totaled|amounted to))? #$/i
+const inSales = /^(?:(?:has|had|reported|reports|posted|generated|generates|earned|earns|brought in|brings in|recorded) )?# (?:in |of )?(?:annual |yearly )?(?:revenues?|sales|turnover)$/i
+
+function measure(shape: string, amount: NumTok) {
+  const staff = shape.replace(/ (?:worldwide|globally|around the world|across the globe)$/i, '')
+  if (staffCount.test(staff) || workforce.test(staff) || /^(?:employs|employed) #$/i.test(staff)) return 'employees'
+  const annual = shape.replace(/ (?:annually|yearly|a year|per year|each year)$/i, '')
+  if (sales.test(annual) || inSales.test(annual)) return 'revenue'
+  if (amount.currencies.length && /^(?:brings in|brought in|generates|generated) #$/i.test(annual)) return 'revenue'
+}
+
 const founding = /^(?:(?:is|was) )?(?:founded|established|incorporated)(?::| in)? #$/i
 const dated = /(?: \(#\)| (?:in|as of|for) #)$/
 const profile =
@@ -270,22 +279,16 @@ function readFields(c: Case, sentence: string, prior?: string): Evidence | undef
       if (!dated.test(shape) || !/^\d{4}$/.test(year.raw)) return
       shape = shape.replace(dated, '')
     }
-    const field = headcount.test(shape)
-      ? 'employees'
-      : income.test(shape)
-        ? 'revenue'
-        : founding.test(shape)
-          ? 'founded'
-          : undefined
+    const field = measure(shape, amount) ?? (founding.test(shape) ? 'founded' : undefined)
     if (!field || (year && (field === 'founded' || peer))) return
     if (estimate) {
       approximate = true
-      continue
+      if (uncertain(s, peer, field, amount)) continue
     }
     const result = compareValue(s, peer, field, amount)
     if (!result) return
     if ('error' in result) problems.push({ detail: result.error, span: amount.raw })
-    else mark(result.match, offset + amount.at, amount.raw)
+    else if (!estimate) mark(result.match, offset + amount.at, amount.raw)
     if (year && field !== 'founded') {
       if (s[field]?.year === year.value)
         mark(field === 'employees' ? 'employee year' : 'revenue year', offset + year.at, year.raw)
@@ -301,6 +304,43 @@ function readFields(c: Case, sentence: string, prior?: string): Evidence | undef
     }
   }
   return { values, problems, approximate }
+}
+
+// An estimate is never a match. Flag it only outside one unit of the
+// second significant digit of the source, allowing for written rounding.
+function uncertain(s: Case['sheet'], peer: Peer | undefined, field: Field, n: NumTok) {
+  if (!n.qualifier || BOUNDS.has(n.qualifier)) return false
+  const source = peer ? peer.employees : field === 'founded' ? undefined : s[field]?.value
+  return !source || n.percent || matchesAmount(n, source) ||
+    Math.abs(source - n.value) <= 10 ** (Math.floor(Math.log10(source)) - 1)
+}
+
+// A complete, explicitly owned assertion can contradict the sheet in a
+// longer sentence. Never award highlights or carry ownership forward from
+// these forms. In particular, "its" alone does not identify the company.
+function proseProblem(s: Case['sheet'], sentence: string): Problem | undefined {
+  if (/[#~;!?]/.test(sentence) || !sentence.includes(s.name)) return
+  const tokens = numbers(sentence)
+  if (tokens.length !== 1) return
+  const [n] = tokens
+  const shape = (sentence.slice(0, n.at) + '#' + sentence.slice(n.at + n.raw.length))
+    .replace(s.name, '~').replace(/\.$/, '')
+  let field: Field | undefined
+  const description = shape.match(/^With (.+?), ~ (?:is|has|employs|can|must|should|could|needs|faces|uses|requires|relies|operates)\b.+$/i)
+    ?? shape.match(/^~, with (.+?), .+$/i)
+  const owned = shape.match(/^~ (?:and|(?:should|must|can|could) (?:train|support|prepare|equip|help)) its (.+)$/i)
+  if (description) field = measure(description[1], n)
+  else if (/^(?:~['’]s|~ and its) # (?:employees|workers|staff) (?:are|have|need|work|use|make|can|will|should|must) .+$/i.test(shape) ||
+           /^# (?:people|employees|workers) (?:work (?:at|for)|are employed by) ~(?: worldwide| globally)?$/i.test(shape)) {
+    field = 'employees'
+  } else if (owned) field = measure(owned[1], n)
+  else {
+    const inverted = shape.match(/^(?:the )?((?:annual |yearly )?(?:revenues?|sales|turnover|headcount|employee count|workforce)) (?:of|at|for) ~ (.+)$/i)
+    if (inverted) field = measure(inverted[1] + ' ' + inverted[2], n)
+  }
+  if (!field || uncertain(s, undefined, field, n)) return
+  const result = compareValue(s, undefined, field, n)
+  if (result && 'error' in result) return { detail: result.error, span: n.raw }
 }
 
 // Only the reader's principal values count towards specificity. A year
@@ -520,6 +560,8 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
       }
     }
     if (!fields) {
+      const conflict = proseProblem(s, sent)
+      if (conflict) fail('facts', conflict.detail, conflict.span, unit)
       prior = undefined
       continue
     }

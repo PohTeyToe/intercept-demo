@@ -337,8 +337,6 @@ textarea {
   overflow-wrap: anywhere;
   font-size: 15px;
   color: var(--ink);
-  max-height: 115px;
-  overflow: auto;
 }
 .feedback.bad,
 .caught,
@@ -758,9 +756,34 @@ dialog::backdrop {
   border-radius: 12px;
   padding: 12px;
 }
+.feedback > div {
+  min-width: 0;
+  flex: 1;
+}
 .feedback .review-note {
-  max-height: none;
-  overflow: visible;
+  border: 0;
+}
+.feedback summary {
+  padding: 0;
+  font-weight: 480;
+  line-height: 1.35;
+}
+.feedback summary b {
+  font-weight: 700;
+}
+.feedback p,
+.reason {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 450;
+}
+.caught summary {
+  align-items: baseline;
+}
+.caught summary > span {
+  min-width: 0;
 }
 .cite {
   font-size: 13px;
