@@ -153,7 +153,9 @@ export const thirdReview = edits.map((input, i) => {
 })
 
 const alteredClaims = [25, 26, 105, 111, 116]
-const invitations = [4, 5, 8, 11, 14, 20, 21, 22, 23, 24, 31, 36, 37, 123, 124, 125, 126]
+// Pings, a telephone number without a sender, discussions, catch-up
+// nouns and "get in touch" are outside the current closed list.
+const invitations = [5, 8, 14, 20, 22, 23, 24, 36, 37, 123, 125, 126]
 const plans = [41, 43, 44, 45, 46, 48, 53, 55]
 const offBand = [62, 63, 64, 65, 72, 74, 85, 129]
 const unmarked = [

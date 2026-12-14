@@ -1,121 +1,53 @@
 import { unquote } from './sentences.ts'
 import { COUNTRIES } from './countries.ts'
 
-// Parse a request from the left. A purpose may be open-ended, but only
-// after a complete contact action. No search for keywords inside prose.
+// Each match consumes a complete phrase from the left. Only the final
+// topic may end the parse early, and it must match through the last word.
 const either = (...parts: string[]) => '(?:' + parts.join('|') + ')'
-const start = (phrase: string) => new RegExp('^' + phrase + '(?= |$)', 'iu')
+const start = (...parts: string[]) => new RegExp('^' + either(...parts) + '(?= |$)', 'iu')
 
-const person = either(
-  'me|us|you|northwind(?: experts)?',
-  /(?:dr|professor|ms|mrs|mr|mx)\.? \p{L}+(?:-\p{L}+)?/u.source,
-  /(?:an?|the|our|your|my) (?:(?:technical|product|sales|solutions|security|support|engineering|reference) )?(?:team|colleagues?|specialist|lead|engineer|consultant|customer|manager|advisor|representative)/
-    .source,
+const role =
+  /(?:(?:technical|product|sales|solutions|security|support|engineering|reference) )?(?:team|people|colleagues?|specialist|lead|engineer|consultant|customer|manager|advisor|representative)/
+    .source
+const writer = either(
+  'me|us|northwind(?: experts)?',
+  "(?:our|my|northwind[’']s) " + role,
+  'an? (?:engineer|specialist)',
 )
+const other = either('you|(?:your|the) ' + role, /(?:dr|professor|ms|mrs|mr|mx)\.? \p{L}+(?:-\p{L}+)?/u.source)
+const person = either(writer, other)
+const fromWriter = start(writer)
+const partner = start('(?:with|for) ' + person)
+const subject = start(
+  /let(?:['’]s| us)|why don['’]t we|(?:i|we)(?: would| could| can| will|['’]d|['’]ll)(?: (?:love|like|be happy) to)?/
+    .source,
+  /(?:i['’]m )?happy to|(?:do you )?want to|would you like to|would you mind|is it possible to/.source,
+  /(?:are|would) you (?:be )?(?:free|available|willing) to|please|have you got/.source,
+  /(?:when )?(?:can|could|shall|may|would|will|should|might|do) (?:we|i|our (?:team|engineer)|you|your team)/.source,
+  /(?:take a look at|check) (?:my|our) (?:calendar|diary) and/.source,
+)
+const sender = /\b(?:we|i|us|our|my)\b|let['’]s/i
+
 const number = /(?:a few|five|ten|fifteen|twenty|thirty|sixty|\d{1,3})/.source
 const duration = either(number + ' (?:short )?minutes?', 'half an hour', 'an hour', 'a quarter of an hour')
-const modifier = either(
-  'short|quick|free|brief|introductory|planning|live|informal|discovery|phone|video|technical|private|personal|complimentary',
+const adjective = either(
+  'short|quick|free|brief|introductory|planning|live|informal|discovery|phone|video|technical|private|personal|product',
   'one-on-one|one-to-one|follow-up|small group|' + number + '-minute',
 )
 const event =
   '(?:an? |the |our |your )?(?:' +
-  modifier +
-  ' ){0,2}' +
-  either(
-    'meeting|call|chat|talk|conversation|discussion|demo|demonstration|introduction|consultation|session|walkthrough|appointment|sync|catch-up|check-in',
-    'coffee|chance to (?:meet|get together)',
-  )
+  adjective +
+  ' ){0,2}(?:meeting|call|chat|demo|demonstration|walkthrough|coffee|chance to meet)'
 const calendar = 'on (?:my|our|your|the) calendar'
 const slot = either(
   duration + '(?: of (?:your|my|our) time)?',
-  '(?:some |a short |a little )?time together|a (?:short )?calendar slot',
-  '(?:(?:some )?time|a slot|a spot) ' + calendar,
+  '(?:some |a short |a little )?time (?:together|' + calendar + ')',
+  'a (?:short )?(?:(?:calendar|meeting|time) )?slot|a spot ' + calendar,
 )
 const object = either(event, slot)
-const companion = '(?:with|for) ' + person
-const medium = /(?:(?:over|via|by|on) (?:zoom|teams|google meet|phone|video|the phone|a (?:video )?call)|in person)/
-  .source
-
-// Modifiers are consumed one at a time so "next Tuesday at ten over Zoom"
-// works in different orders without guessing how long the purpose is.
-const weekday = '(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)'
-const month = '(?:january|february|march|april|may|june|july|august|september|october|november|december)'
-const day = /\d{1,2}(?:st|nd|rd|th)?/.source
-const date = either(month + ' ' + day, day + ' (?:of )?' + month, /\d{4}-\d\d?-\d\d?|\d\d?\/\d\d?(?:\/\d{2,4})?/.source)
-const time = either(
-  'now|today|tomorrow|tonight|later|soon|then|morning|afternoon|evening|at your convenience',
-  '(?:this|next) (?:week|month|quarter|year|weekend|morning|afternoon|evening|' + weekday + ')',
-  '(?:on )?(?:' + weekday + '|' + date + ')(?:,? [0-9]{4})?',
-  /(?:at )?(?:\d{1,2}(?::\d\d)? ?[ap]m)/.source,
-  /at (?:noon|midnight|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2}(?::\d\d)?)/.source,
-  '(?:in|for) ' + duration,
-  /in (?:a|one|two|three|four|five|six|a few|\d+) (?:hours?|days?|weeks?|months?)/.source,
-  '(?:before|after|during|over) (?:' +
-    weekday +
-    '|breakfast|lunch|dinner|launch|you read this|reading chapter [0-9]+|(?:the|your|our) (?:next )?(?:visit|appointment|holidays|event|trade show|workshop|conference|panel))',
-)
-const location = either(
-  'in (?:' + Object.keys(COUNTRIES).join('|') + ')',
-  'at (?:your|our) office|at the (?:event|conference|workshop)|by the (?:registration|front) desk',
-)
-const telephone = /\+\d(?:[ -]?\d){7,14}/.source
-const when = start(either('(?:for )?' + time, medium, 'with ' + person, 'together'))
-const beneficiary = start('for ' + person)
-const place = start(location)
-
-// Only an established participant or event licenses an open-ended purpose.
-// In particular "on" must be part of a date, medium or telephone number.
-// It cannot turn a resource ("call on research") into a telephone call.
-const purpose = /^(?:to|about|regarding|so|when|whenever|once) .+/i
-const intent =
-  /^to (?:discuss|talk|review|compare|explore|go over|plan|see|look at|walk through|cover|decide|clarify|share|answer|learn|hear|show|check|catch up)\b/i
-// Bare topics accept a noun phrase, not an additional clause or a
-// description of where to write something ("in the report").
-const noun = /(?:[\p{L}’'-]+ ){0,2}[\p{L}’'-]+/u.source
-const topic = new RegExp('^(?:about|regarding) ' + noun + '(?: (?:to|of|for|and) ' + noun + ')?$', 'iu')
-const occasion = /^(?:when|whenever|once|so) (?:i|we|you) .+/i
-const phoneNumber = new RegExp('^on ' + telephone + '$')
-
-function complete(tail: string, verb = '') {
-  let established = !verb
-  while (tail) {
-    const part = when.exec(tail) ?? (!verb && beneficiary.exec(tail))
-    const modifier = part || (!/^(?:call|connect|sync)$/.test(verb) && place.exec(tail))
-    if (modifier) {
-      tail = tail.slice(modifier[0].length).trimStart()
-      established = true
-      continue
-    }
-    if (!verb) return purpose.test(tail) || phoneNumber.test(tail)
-    if (established) return /^to /i.test(tail) ? intent.test(tail) : purpose.test(tail)
-    if (verb === 'call') return occasion.test(tail)
-    return topic.test(tail) || occasion.test(tail) || (verb !== 'sync' && verb !== 'connect' && intent.test(tail))
-  }
-  return true
-}
-
-const request = start(
-  either(
-    /(?:take a look at|check) (?:my|our) (?:calendar|diary) and/.source,
-    /why don['’]t we|when (?:can|could|shall) we|would you mind|have you got/.source,
-    /let(?:['’]s| us)|please|(?:do you )?want to|would you like to|is it possible to/.source,
-    /(?:i|we)(?: would| could| can| will|['’]d|['’]ll)(?: (?:love|like|be happy) to)?|(?:i['’]m )?happy to/.source,
-    /(?:are|would) you (?:be )?(?:free|available|willing) to/.source,
-    /(?:can|could|shall|may|would|will|should|might|do) (?:we|i|you|your team|our engineer)/.source,
-  ),
-)
-const proposal = start(
-  either(
-    /(?:are|would) you (?:be )?(?:free for|available for|open to|interested in)|would you like|how about|what about/
-      .source,
-    /would you be up for|fancy|any interest in|interested in|time for|when (?:would be|is) a good time for/.source,
-  ),
-)
-const contact = '(?:meet|talk|speak|chat|connect|sync|catch up|get together|get in touch)'
+const contact = '(?:meet|talk|speak|chat|connect|sync|catch up)'
 const booking =
   '(?:book|schedule|set up|arrange|reserve|join|attend|have|spare|take|grab|offer|host|make room for|set aside)'
-const bare = start(contact)
 const availability = either(
   '(?:send|share|suggest|reply with) (?:me |us )?(?:your availability|a time|a date|(?:two|three|several|a few|[2-9]) (?:dates|times|slots))' +
     '(?: that work)? for (?:' +
@@ -123,70 +55,142 @@ const availability = either(
     '|us to ' +
     contact +
     ')',
-  '(?:pick|select|choose) a (?:meeting |time )?slot(?: in (?:my|our) diary| ' + calendar + '| for ' + event + '|(?=$))',
-  'pencil (?:me|us|you) in(?: for ' + event + ')?',
-  'pencil in ' + event,
+  '(?:send|share) (?:me |us )?your availability',
+  '(?:pick|select|choose) a (?:meeting |time )?slot(?: in (?:my|our) diary| ' + calendar + '| for ' + event + ')?',
+  'pencil (?:me|us|you) in(?: for ' + event + ')?|pencil in ' + event,
+  'let me know when you can spare time for us to ' + contact,
 )
 const action = start(
-  either(
-    availability,
-    'give ' + person + ' a (?:call|ring)',
-    'meet ' + person,
-    '(?:talk|speak) to ' + person,
-    '(?:call|message|email|contact|ping|phone|reach out to) ' + person + '(?: back)?',
-    'call ' + telephone + '(?: for ' + event + ')?',
-    '(?:have )?a moment for ' + event,
-    '(?:hop|jump) on (?:a |the )?(?:quick |video )?call',
-    '(?:join|joining) ' + person + ' for ' + event,
-    booking + ' ' + object,
-    'put (?:some time|' + object + ') ' + calendar,
-    // Bare "time" needs explicit contact, unlike a stated duration.
-    '(?:' +
-      booking +
-      '|find) (?:a |some |a little )?(?:time|date)(?: ' +
-      location +
-      ')?' +
-      either(
-        ' ' + companion,
-        '(?= to (?:' + contact + '|discuss|compare notes)(?: |$))',
-        ' for (?:introductions|' + event + ')',
-      ),
-  ),
+  availability,
+  '(?:hop|jump) on (?:a |the )?(?:quick |video )?call',
+  '(?:have )?a moment for ' + event,
+  'put (?:some time|' + object + ') ' + calendar,
+  booking + ' ' + object,
+  '(?:' + booking + '|find) (?:a |some |a little )?(?:time|date) to ' + contact,
+  '(?:reserve|schedule|book|set aside) (?:some )?time(?= to discuss )',
 )
-const invitation = start(either(object, 'getting together'))
-const offerTime = new RegExp('^(?:would|could|does) (?:' + time + ')(?: ' + time + ')? work for (.+)$', 'i')
-const predicate =
-  /^(?:is|would|could) (.+?) (?:possible|work(?: for you)?|suit (?:you|your team)|be helpful|be possible)(?: (.+))?$/i
-const nextStep = start(
-  '(?:the |our )?next step(?: ' + either(location, 'for (?:your|our) (?:team|department)') + ')? is',
+const personal = start(
+  '(?:meet|call|(?:talk|speak|chat) to) (' + person + ')(?: back)?',
+  '(?:join|joining) (' + person + ') for ' + event,
 )
-const recommendation = /^(.+?) (?:would|could|should) be (?:our |the )?next step$/i
-const agenda = /^put (.+) on the agenda$/i
+const verb = start(contact, 'call')
+const country = 'in (?:' + Object.keys(COUNTRIES).join('|') + ')'
+const proposal = start(
+  /(?:are|would) you (?:be )?(?:free for|available for|open to|interested in)|would you like(?! to )|how about|what about/
+    .source,
+  /would you be up for|fancy|any interest in|interested in|time for|when (?:would be|is) a good time for/.source,
+  '(?:the |our )?next step(?: ' + either(country, 'for (?:your|our) (?:team|department)') + ')? is',
+)
+const invite = start(object)
 
-function invited(eventPhrase: string) {
-  const match = invitation.exec(eventPhrase)
-  return !!match && complete(eventPhrase.slice(match[0].length).trimStart())
-}
+// Only known times, in-person settings and media can modify the act.
+// A recurrence is not a single appointment.
+const weekday = '(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)'
+const month = '(?:january|february|march|april|may|june|july|august|september|october|november|december)'
+const day = /\d{1,2}(?:st|nd|rd|th)?/.source
+const date = either(month + ' ' + day, day + ' (?:of )?' + month, /\d{4}-\d\d?-\d\d?|\d\d?\/\d\d?(?:\/\d{2,4})?/.source)
+const time = either(
+  'now|today|tomorrow|tonight|later|soon|morning|afternoon|evening|at your convenience',
+  '(?:this|next) (?:week|month|quarter|year|weekend|morning|afternoon|evening|' + weekday + ')',
+  '(?:on )?(?:' + weekday + '|' + date + ')(?:,? [0-9]{4})?',
+  /(?:at )?\d{1,2}(?::\d\d)? ?[ap]m|at (?:noon|midnight|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2}(?::\d\d)?)/
+    .source,
+  '(?:in|for) ' + duration,
+  /in (?:a|one|two|three|four|five|six|a few|\d+) (?:hours?|days?|weeks?|months?)/.source,
+  '(?:before|after|during|over) (?:' +
+    weekday +
+    '|breakfast|lunch|dinner|launch|you read this|(?:the|your|our) (?:next )?(?:visit|appointment|holidays|event|trade show|workshop|conference|panel))',
+  'when you (?:have a moment|finish reading|are free)|once the pilot ends',
+)
+const modifier = start(
+  '(?:for )?' + time,
+  /(?:over|via|by|on) (?:zoom|teams|google meet|phone|video|the phone|a (?:video )?call)|in person|together/.source,
+  /on \+\d(?:[ -]?\d){7,14}/.source,
+)
+const venue = start(
+  country,
+  'at (?:your|our) office|at the (?:event|conference|workshop)|by the (?:registration|front) desk',
+)
+const offer = start('(?:would|could|does) ' + time + '(?: ' + time + ')? (?:work|suit you) for')
+const question = start('(?:is|would|could)')
+const ending = start('possible|work(?: for you)?|suit (?:you|your team)|be helpful|be possible')
+
+// Openers are not evidence by themselves. Even the last noun phrase
+// has a finite vocabulary, so an object, second clause or recurrence
+// cannot hide behind an otherwise valid invitation.
+const topic = either(
+  'pricing|costs?|budget|timing|scope|access|training|options|risk|next steps|requirements|needs|questions|goals',
+  'pilot|rollout|proposal|draft|project|review|plan|roadmap|strategy|timeline|product|results|findings|manuscript|timetable',
+)
+const phrase = '(?:(?:the|your|our|this) )?(?:ai |project |training |bus |product )?' + topic
+const purpose = new RegExp(
+  '^(?:to (?:discuss|talk about|talk through|go over|review|walk through|show you)|about|regarding|on) ' +
+    '(?:changes to )?' +
+    phrase +
+    '(?: and ' +
+    phrase +
+    ')?$',
+  'i',
+)
 
 export function meetingAsk(sentence: string): string | undefined {
   const raw = unquote(sentence)
   const text = raw.replace(/[.?!]+$/, '')
-  const words = text.replace(/ \[N-\d{2}\]$/, '')
-  const question = raw.endsWith('?')
-  const offer = offerTime.exec(words)
-  if (offer && invited(offer[1])) return text
-  const prefix = proposal.exec(words) ?? nextStep.exec(words)
-  if (prefix && invited(words.slice(prefix[0].length + 1))) return text
-  if (question && /^an? /i.test(words) && invited(words)) return text
-  const eventTest = predicate.exec(words) ?? recommendation.exec(words) ?? agenda.exec(words)
-  if (eventTest && invited(eventTest[1]) && complete(eventTest[2] ?? '')) return text
+  let rest = text.replace(/ \[N-\d{2}\]$/, '')
+  function take(pattern: RegExp) {
+    const hit = pattern.exec(rest)
+    if (hit) rest = rest.slice(hit[0].length).trimStart()
+    return hit
+  }
 
-  const frame = request.exec(words)
-  const body = frame ? words.slice(frame[0].length + 1) : words
-  const explicit = action.exec(body)
-  if (explicit && complete(body.slice(explicit[0].length).trimStart())) return text
-  const core = bare.exec(body) ?? (frame && /^call\b/i.exec(body))
-  if (!core) return
-  const tail = body.slice(core[0].length).trimStart()
-  if (complete(tail, core[0].toLowerCase())) return text
+  // Track parties only in parsed positions. A "we" in an unrelated
+  // clause or a "your" in the topic cannot decide who will attend.
+  const proposed = take(proposal) ?? take(offer)
+  const frame = !proposed && take(subject)
+  const predicate = !proposed && !frame && take(question)
+  const agenda = !proposed && !predicate && !frame && / on the agenda$/i.test(rest) && take(/^put /i)
+  let writerPresent = !!frame && sender.test(frame[0])
+  let anotherParty = !!frame && /\byour team$/i.test(frame[0])
+  const participant = (who: string) => {
+    if (fromWriter.test(who)) writerPresent = true
+    else anotherParty = true
+  }
+  const nominal = proposed || predicate || agenda || (!frame && raw.endsWith('?') && /^an? /i.test(rest))
+  let bare = ''
+  if (nominal) {
+    if (!take(invite)) return
+  } else {
+    const direct = take(personal)
+    if (direct) participant(direct[1] ?? direct[2])
+    else {
+      const eventAction = take(action)
+      if (eventAction) writerPresent ||= sender.test(eventAction[0])
+      else {
+        bare = take(verb)?.[0].toLowerCase() ?? ''
+        if (!bare || (bare === 'call' && !frame)) return
+      }
+    }
+  }
+
+  let needsEnding = !!predicate || !!agenda
+  while (rest) {
+    if (needsEnding && take(agenda ? /^on the agenda$/i : ending)) {
+      needsEnding = false
+      continue
+    }
+    const who = take(partner)
+    if (who) {
+      participant(who[0].replace(/^(?:with|for) /i, ''))
+      continue
+    }
+    if (take(modifier)) continue
+    if (!['call', 'connect', 'sync'].includes(bare) && take(venue)) continue
+    // A bare verb can govern “on” itself (meet on budget, call on
+    // research). Only explicit participants or events license "on" as
+    // a topic opener. Dates and media have already been consumed.
+    if (bare && /^on /i.test(rest)) return
+    if (!purpose.test(rest) && !(bare === 'meet' && rest.toLowerCase() === 'to discuss')) return
+    rest = ''
+  }
+  if (!needsEnding && (writerPresent || !anotherParty)) return text
 }

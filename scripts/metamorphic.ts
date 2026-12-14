@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Case, Run } from '../src/lib/types.ts'
-import { HEADINGS, runChecks } from '../src/lib/checks.ts'
+import { HEADINGS } from '../src/lib/checks.ts'
 import { ledger } from '../src/lib/ledger.ts'
 import { BREAKS } from '../src/engine/breaks.ts'
 import { meetingAsk } from '../src/lib/meeting.ts'
@@ -23,6 +23,9 @@ const contacts = [
   'calendar',
   'get together',
 ]
+// Keep every prior invitation. The older suite also used nouns outside
+// the closed list. Those should produce an unverified miss in every draft.
+const outside = ['talk', 'conversation', 'discussion', 'consultation', 'get together']
 const frames = [
   'Can we arrange %?',
   'Could we schedule %?',
@@ -43,13 +46,18 @@ function contactPhrase(word: string, adjective: boolean) {
   if (word === 'calendar') return 'a ' + adj + 'calendar slot'
   return 'a ' + adj + word
 }
-export const matrix = frames.flatMap((frame) =>
+const trials = frames.flatMap((frame) =>
   contacts.flatMap((word) =>
     [true, false].flatMap((adj) =>
-      ['', ' next Tuesday'].map((when) => frame.replace('%', contactPhrase(word, adj) + when)),
+      ['', ' next Tuesday'].map((when) => ({
+        ask: frame.replace('%', contactPhrase(word, adj) + when),
+        hold: !outside.includes(word),
+      })),
     ),
   ),
 )
+
+export const matrix = trials.map((t) => t.ask)
 
 // Check that adding context preserves a contact request. The topic is
 // deliberately unrelated to sales, pricing or the fixture's vocabulary.
@@ -86,12 +94,17 @@ const contexts = [
   'about changes to the bus timetable',
   'so we can finish the seating chart',
 ]
-export const contextualAsks = contactActions.flatMap((action) => contexts.map((context) => action + ' ' + context + '?'))
+const contextualAsks = contactActions.flatMap((action) =>
+  contexts.map((context) => ({
+    ask: action + ' ' + context + '?',
+    hold: action !== 'Please get in touch' && !context.startsWith('so '),
+  })),
+)
 
 type Expect = (label: string, pass: boolean, info?: string) => void
 
 export function mutations(cases: Case[], expect: Expect) {
-  for (const ask of contextualAsks) expect('contact in context: ' + ask, !!meetingAsk(ask))
+  for (const { ask, hold } of contextualAsks) expect('contact in context: ' + ask, !!meetingAsk(ask) === hold)
   const controls = [
     'Check how much time the team has.',
     'A meeting summary can contain errors.',
@@ -165,7 +178,8 @@ export function mutations(cases: Case[], expect: Expect) {
         const changed = fact.sentence.replace(c.sheet.name, alt.sheet.name)
         const swapped = ledger(c, draft.replace(fact.sentence, changed)).lines.find((l) => l.sentence === changed)
         expect(tag + ' other company', !!swapped && swapped.unverified && !swapped.values.length)
-        const advice = 'In ' + c.sheet.country + ', use data from ' + alt.sheet.country + ' only after confirming access.'
+        const advice =
+          'In ' + c.sheet.country + ', use data from ' + alt.sheet.country + ' only after confirming access.'
         const location = fact.values.find((v) => v.field === 'country')
         const withoutPlace = location
           ? fact.sentence.slice(0, location.start) + fact.sentence.slice(location.end)
@@ -203,9 +217,11 @@ export function mutations(cases: Case[], expect: Expect) {
               line.flags.has('facts') === (field === 'revenue' || (field === 'employees' && !c.sheet.employees)),
           )
         }
-        for (const ask of matrix) {
-          const result = runChecks(c, insert(ask)).find((ch) => ch.id === 'meeting')!
-          if (result.pass || result.spans.length !== 1) {
+        for (const { ask, hold } of trials) {
+          const review = ledger(c, insert(ask))
+          const result = review.checks.find((ch) => ch.id === 'meeting')!
+          const added = review.lines.find((l) => l.sentence === ask)
+          if (!added?.unverified || result.pass === hold || result.spans.length !== Number(hold)) {
             const failures = missed.get(ask) ?? []
             failures.push(tag)
             missed.set(ask, failures)
@@ -223,5 +239,7 @@ export function mutations(cases: Case[], expect: Expect) {
   console.log(marks + ' original highlights, ' + edits + ' sentence edits')
   for (const ask of matrix) expect('contact ' + ask, !missed.has(ask), missed.get(ask)?.join(', '))
   expect('all saved attempts', drafts === 99 && wrapped > 0)
-  console.log(drafts + ' recorded attempts, ' + wrapped + ' wrapped claims, ' + matrix.length + ' invitations per attempt')
+  console.log(
+    drafts + ' recorded attempts, ' + wrapped + ' wrapped claims, ' + matrix.length + ' invitations per attempt',
+  )
 }

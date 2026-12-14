@@ -66,7 +66,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const CURRENCY = Object.keys(CURRENCY_OF).map(escapeRe).join('|') + '|' + CURRENCY_NAME.source
 const AMOUNT = /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s*(%|(?:percent|per cent|trillion|billion|million|thousand|bn|mn|m|k)\b))?/
 const NUM = new RegExp(String.raw`(?<![\w.-])(?:(${CURRENCY})\s*)?${AMOUNT.source}(?:\s*(${CURRENCY})(?!\w))?`, 'gi')
-const QUALIFIER = /\b(over|above|more than|under|below|less than|fewer than|about|roughly|approximately|around|nearly|almost|circa|close to)\s*$/i
+const QUALIFIER = /\b(over|above|more than|under|below|less than|fewer than|about|roughly|approximately|around|some|nearly|almost|circa|close to)\s*$/i
 
 interface NumTok {
   raw: string
@@ -315,29 +315,47 @@ function uncertain(s: Case['sheet'], peer: Peer | undefined, field: Field, n: Nu
     Math.abs(source - n.value) <= 10 ** (Math.floor(Math.log10(source)) - 1)
 }
 
-// A complete, explicitly owned assertion can contradict the sheet in a
-// longer sentence. Never award highlights or carry ownership forward from
-// these forms. In particular, "its" alone does not identify the company.
+// Only detach a new clause or a reporting adjunct from an already complete
+// assertion. Scope changes such as "including contractors" or "in Europe"
+// are not statements of the company's total headcount.
+const adjunct = /(?:,? (?:while|because|although|which|where|so it|as it|(?:and|but) (?:it|the company|is|has|will|can|needs|continues|operates|invests|plans|expects|reports|remains|runs|employs)) |, (?:making|giving|reflecting|representing|exceeding|surpassing|putting|leaving|according to|up from|down from|compared with) ).+$/i
+const reportDate = / (?:in (?:its|the) (?:latest|annual|most recent) (?:report|filing|accounts)|(?:in|as of|for) \d{4}|\(\d{4}\))$/i
+
+function principal(shape: string, amount: NumTok) {
+  // Normalize only field modifiers. Never remove a company, owner or verb
+  // to make an otherwise unrecognised statement fit.
+  const clause = shape
+    .replace(adjunct, '')
+    .replace(reportDate, '')
+    .replace(/\b(?:now|currently|today)\b/gi, '')
+    .replace(/\b(?:total|global|worldwide) (?=workforce|headcount|employee count|staff|annual |sales|revenue|turnover)/gi, '')
+    .replace(/\ba total of (?=#)/i, '')
+    .replace(/\s+/g, ' ').trim()
+  return measure(clause, amount)
+}
+
+// A principal assertion can contradict the sheet even when the full sentence
+// is too complex to underline. Only the selected company can own the slot ~.
+// Never carry ownership forward from these forms or award a highlight.
 function proseProblem(s: Case['sheet'], sentence: string): Problem | undefined {
-  if (/[#~;!?]/.test(sentence) || !sentence.includes(s.name)) return
-  const tokens = numbers(sentence)
-  if (tokens.length !== 1) return
-  const [n] = tokens
+  if (/[#~!?]/.test(sentence) || !sentence.includes(s.name)) return
+  const [n] = numbers(sentence)
+  if (!n || n.percent) return
   const shape = (sentence.slice(0, n.at) + '#' + sentence.slice(n.at + n.raw.length))
-    .replace(s.name, '~').replace(/\.$/, '')
-  let field: Field | undefined
+    .replace(s.name, '~').replace(/\.$/, '').replace(/^(?:today|currently|now),? /i, '')
   const description = shape.match(/^With (.+?), ~ (?:is|has|employs|can|must|should|could|needs|faces|uses|requires|relies|operates)\b.+$/i)
     ?? shape.match(/^~, with (.+?), .+$/i)
   const owned = shape.match(/^~ (?:and|(?:should|must|can|could) (?:train|support|prepare|equip|help)) its (.+)$/i)
-  if (description) field = measure(description[1], n)
+  const inverted = shape.match(/^(?:the )?((?:(?:annual|yearly|total|global) )?(?:revenues?|sales|turnover|headcount|employee count|workforce)) (?:of|at|for) ~ (.+)$/i)
+  const direct = shape.match(/^~(?:['’]s)? (.+)$/)
+  let field: Field | undefined
+  if (description) field = principal(description[1], n)
   else if (/^(?:~['’]s|~ and its) # (?:employees|workers|staff) (?:are|have|need|work|use|make|can|will|should|must) .+$/i.test(shape) ||
            /^# (?:people|employees|workers) (?:work (?:at|for)|are employed by) ~(?: worldwide| globally)?$/i.test(shape)) {
     field = 'employees'
-  } else if (owned) field = measure(owned[1], n)
-  else {
-    const inverted = shape.match(/^(?:the )?((?:annual |yearly )?(?:revenues?|sales|turnover|headcount|employee count|workforce)) (?:of|at|for) ~ (.+)$/i)
-    if (inverted) field = measure(inverted[1] + ' ' + inverted[2], n)
-  }
+  } else if (owned) field = principal(owned[1], n)
+  else if (inverted) field = principal(inverted[1] + ' ' + inverted[2], n)
+  else if (direct) field = principal(direct[1], n)
   if (!field || uncertain(s, undefined, field, n)) return
   const result = compareValue(s, undefined, field, n)
   if (result && 'error' in result) return { detail: result.error, span: n.raw }
