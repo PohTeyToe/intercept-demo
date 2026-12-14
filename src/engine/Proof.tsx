@@ -1,0 +1,96 @@
+import { useState, useEffect } from 'react'
+import { ArrowDown, ArrowRight, Check, ChevronDown, Pause, Play, Undo2, BookOpen, StepForward } from 'lucide-react'
+import { cases, runFor, vendor, MODELS } from '../data.ts'
+import { compareAttempts, testPeer, type Peer } from '../lib/peers.ts'
+import { AMD, TABLET, REPO, External, Dialog, Draft, marksOf } from '../ui.tsx'
+import { Book } from './Book.tsx'
+
+const nestle = cases.find(c=>c.id==='nestle')!
+const run = runFor('opus',nestle.id)!
+const {reader, removed, retained, difference} = compareAttempts(nestle,run)!
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+export function Proof() {
+  const [still, setStill] = useState(reduced.matches)
+  const [playing,setPlaying] = useState(!reduced.matches)
+  const [index,setIndex] = useState(0)
+  const [custom,setCustom] = useState<Peer>()
+  const [detail,setDetail] = useState(false)
+  const attempt = run.attempts[index]
+  const peer = custom ?? (index ? retained : removed)
+  const gap=reader.employees-peer.employees
+  const {match,line,result} = testPeer(nestle,peer)!
+
+  useEffect(()=>{
+    const stop = ()=>{ setStill(reduced.matches); if (reduced.matches) setPlaying(false) }
+    reduced.addEventListener('change',stop)
+    return ()=>reduced.removeEventListener('change',stop)
+  },[])
+  function select(i:number, choice?:Peer) {
+    setPlaying(false)
+    setIndex(i)
+    setCustom(choice)
+  }
+
+  return <section className={'proof panel '+(playing?'playing':'paused')} aria-label="Recorded e-book example">
+    <div className="lede">
+      <div>
+        <p className="kicker"><span className="signal"/>{custom?'Your comparison':index?'Recorded retry':'Recorded e-book draft'} <span>/</span> Mock peer</p>
+        <h1>{custom?'This peer has':index?'The closer peer had':'Nestlé’s “peer” had'}<br/>{' '}
+          <em>{custom?Math.abs(gap).toLocaleString('en-US')+(gap>=0?' fewer':' more'):index?peer.employees.toLocaleString('en-US'):difference.toLocaleString('en-US')} employees.</em>
+        </h1>
+      </div>
+      <External className="case-link" href={AMD}>
+        <img src={TABLET} alt="AMD's personalized e-book on a tablet"/>
+        <span>Intercept’s AMD<br/> case study</span>
+      </External>
+    </div>
+
+    <Book reader={reader} match={match} peer={peer}/>
+    <div className="verdict" aria-live={playing?'off':'polite'}>
+      {match?<Check/>:<Undo2/>}
+      {custom ? (match?'This example fits Nestlé’s size range.':'Outside Nestlé’s size range.') :
+        index ? 'Retry kept Oakridge and cut Calder.' : 'The size check sent this draft back.'}
+      <button className="link" onClick={()=>{setPlaying(false);setDetail(true)}}>{custom?'See why':'Read draft'} <ArrowRight size={16}/></button>
+    </div>
+    <div className="replay">
+      {still?<button className="round" aria-label="Next draft" onClick={()=>select(1-index)}><StepForward size={18}/></button>:
+      <button className="round" aria-label={playing?'Pause replay':'Play replay'} onClick={()=>{setCustom(undefined);setPlaying(!playing)}}>
+        {playing?<Pause fill="currentColor" size={16}/>:<Play fill="currentColor" size={16}/>}
+      </button>}
+      <div className="segment">
+        {['First draft','Retry'].map((label,i)=><button key={label} aria-pressed={!custom&&i===index} onClick={()=>select(i)}>
+          {!custom && !still && index===i && <i className="timer" aria-hidden onAnimationEnd={()=>{if(playing)setIndex(1-index)}}/>}
+          {label}
+        </button>)}
+      </div>
+      <label className="peer-select">
+        <span>Try another peer</span> <ChevronDown size={18}/>
+        <select aria-label="Try another peer" value={custom?.name ?? ''} onChange={e=>select(index,vendor.customers.find(p=>p.name===e.target.value))}>
+          <option value="" disabled>Choose a mock peer</option>
+          {vendor.customers.map(p=><option key={p.name}>{p.name}</option>)}
+        </select>
+      </label>
+      <a className="primary" href="#break">Break it <ArrowDown size={18}/></a>
+    </div>
+    {detail && <Dialog title={custom?'Test a mock peer':MODELS[0].label+' · Draft '+attempt.n} close={()=>setDetail(false)}>
+      <div className="explain">
+        <b>{custom?'Size check only':index?'Retry kept the larger peer':'Try '+attempt.n+' fails Peer-sized examples. Sending it back.'}</b>
+        <p>{match?peer.name+' and '+reader.name+' are both in the '+reader.band+' size band.':result.detail}</p>
+        <p>The original gap was {reader.employees.toLocaleString('en-US')} minus {removed.employees.toLocaleString('en-US')}, or {difference.toLocaleString('en-US')} employees.</p>
+        <p>The recorded draft named {removed.name} and {retained.name}. Only {retained.name} stayed in the retry.</p>
+        <p className="small">Nestlé headcount in {nestle.sheet.employees!.year} · Mock vendor, customers and guide · {vendor.vendor.name}</p>
+        <div className="links">
+          <External href={'https://www.wikidata.org/wiki/'+nestle.sheet.qid}>Wikidata</External>
+          <External href={REPO+'/blob/master/data/vendor.json'}>Peer data</External>
+          <External href={REPO+'/blob/master/data/runs/opus/nestle.r1.json'}>Recording</External>
+        </div>
+      </div>
+      {custom?<blockquote>{line}</blockquote>:<Draft text={attempt.draft} marks={marksOf(attempt.checks)}/>}
+    </Dialog>}
+  </section>
+}
+
+export function Brand(){
+  return <span className="brand"><BookOpen strokeWidth={2.6}/> One-of-One</span>
+}

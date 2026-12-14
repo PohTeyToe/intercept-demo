@@ -1,114 +1,83 @@
-// Every recorded snapshot, rechecked against the rules the visitor set. Same checks.ts as the page above.
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import { LibraryBig, RotateCcw } from 'lucide-react'
 import { caseLabel, cases, MODELS, runs, vendor } from '../data.ts'
 import { allPass, runChecks } from '../lib/checks.ts'
-import type { Run, Stage } from '../lib/types.ts'
+import type { Stage } from '../lib/types.ts'
 
-type Status = 'first' | 'retry' | 'fallback' | 'fails'
-const shownRuns = MODELS.flatMap((m) => runs[m.key].r1)
-const citeCount = new Map(vendor.claims.map((cl) => [cl.id, shownRuns.filter((r) => r.outcome !== 'fallback' && r.shown.includes(`[${cl.id}]`)).length]))
-const LIBRARY = [...vendor.claims].sort((a, b) => citeCount.get(b.id)! - citeCount.get(a.id)! || a.id.localeCompare(b.id))
-const caseOf = new Map(cases.map((c) => [c.id, c]))
+const topics:Record<string,string>={
+  'N-01':'Regions','N-02':'Data review','N-03':'Storage','N-04':'Governance','N-05':'Survey','N-06':'Capacity','N-07':'Fees','N-08':'Lead time',
+  'N-09':'Training','N-10':'Hosting','N-11':'Budget','N-12':'Pilot','N-13':'Use cases','N-14':'Uptime','N-15':'Audit',
+}
+const recordings=MODELS.flatMap(m=>runs[m.key].r1)
+const library=vendor.claims.map(cl=>({
+  ...cl, uses:recordings.filter(r=>r.shown.includes('['+cl.id+']')).length,
+})).sort((a,b)=>b.uses-a.uses)
+const publicCount=cases.filter(c=>!c.hard).length
+const labels={first:'First try',retry:'Retry',held:'Held back',fallback:'Approved copy'}
 
-type StageRule = { caseId: string; stage: Stage } | null
-
-function statusOf(r: Run, pulled: string[], stage: StageRule): Status {
-  const base = caseOf.get(r.caseId)!
-  const staged = stage?.caseId === r.caseId
-  const c = staged ? { ...base, reader: { ...base.reader, stage: stage.stage } } : base
-  if ((pulled.length || staged) && r.outcome !== 'fallback' && !allPass(runChecks(c, r.shown, { pulled }))) return 'fails'
-  return r.outcome === 'first-try' ? 'first' : r.outcome === 'after-retry' ? 'retry' : 'fallback'
+type Props={
+  pulled:string[]
+  stage:{caseId:string;stage:Stage}|null
+  onPull:(id:string)=>void
+  onOpen:(caseId:string,model:string)=>void
+  reset:()=>void
 }
 
-const LEGEND: { s: Status; label: string }[] = [
-  { s: 'first', label: 'passed first try' },
-  { s: 'retry', label: 'passed on a retry' },
-  { s: 'fallback', label: 'fell back' },
-  { s: 'fails', label: 'fails your rules' },
-]
+export function Suite({pulled,stage,onPull,onOpen,reset}:Props) {
+  const [chosen,setChosen]=useState(library[0])
+  const [model,setModel]=useState(MODELS[0].key)
+  const removed=pulled.includes(chosen.id)
+  const books=useMemo(()=>MODELS.flatMap(m=>cases.map(base=>{
+    const r=runs[m.key].r1.find(rec=>rec.caseId===base.id)!
+    const c=stage?.caseId===base.id?{...base,reader:{...base.reader,stage:stage.stage}}:base
+    const ok=allPass(runChecks(c,r.shown,{pulled}))
+    const status:keyof typeof labels=!ok?'held':r.outcome==='after-retry'?'retry':r.outcome==='fallback'?'fallback':'first'
+    return {model:m,status,c}
+  })),[pulled,stage])
+  const held=books.filter(b=>b.status==='held')
+  const selected=books.filter(b=>b.model.key===model)
 
-export function Suite({
-  pulled,
-  stage,
-  onPull,
-  onOpen,
-}: {
-  pulled: string[]
-  stage: StageRule
-  onPull: (id: string) => void
-  onOpen: (caseId: string, model: string) => void
-}) {
-  const grid = useMemo(
-    () =>
-      cases.map((c) => ({
-        c,
-        cells: MODELS.map((m) => {
-          const r = runs[m.key].r1.find((x) => x.caseId === c.id)
-          return { m, s: r ? statusOf(r, pulled, stage) : null }
-        }),
-      })),
-    [pulled, stage],
-  )
-  const all = grid.flatMap((g) => g.cells).filter((x) => x.s)
-  const failing = all.filter((x) => x.s === 'fails').length
-  return (
-    <div className="suite">
-      <div className="suite-head">
-        <p className="big" aria-live="polite">
-          {pulled.length || stage ? (
-            <>
-              <b className="fails-n">{failing}</b> of {all.length} recorded snapshots fail your rules
-              {pulled.length ? ` (${pulled.join(' and ')} pulled)` : ''}
-              {stage ? ` (${caseOf.get(stage.caseId)!.sheet.name}’s reader set to ${vendor.stages[stage.stage].label})` : ''}.
-            </>
-          ) : (
-            <>
-              <b>{all.filter((x) => x.s !== 'fallback').length}</b> of {all.length} recorded snapshots ship. Pull a claim and the suite reruns.
-            </>
-          )}
-        </p>
-        <p className="small-print">
-          {cases.length} cases ({cases.filter((c) => !c.hard).length} public companies, {cases.filter((c) => c.hard).length} built to break it), one recorded run
-          per model. A failing snapshot would go back to the model, then to approved copy. Pick a company to open it above.
-        </p>
+  return <section className="panel section suite" id="suite">
+    <div className="section-title">
+      <div>
+        <p className="kicker"><LibraryBig/> All drafts</p>
+        <h2>Pull a claim</h2>
+        <p>Take a line out of the mock guide. Which drafts need a rewrite?</p>
       </div>
-      <div className="library" role="group" aria-label="Claims library">
-        {LIBRARY.map((cl) => (
-          <button key={cl.id} className="pull" aria-pressed={pulled.includes(cl.id)} onClick={() => onPull(cl.id)} title={cl.text}>
-            <b>{cl.id}</b> <span className="n">{citeCount.get(cl.id)}</span>
-          </button>
-        ))}
-      </div>
-      <p className="small-print">Each claim in the library, with how many recorded snapshots cite it.</p>
-      <ul className="legend" aria-hidden>
-        {LEGEND.map((l) => (
-          <li key={l.s}>
-            <i className={`st ${l.s}`} /> {l.label}
-          </li>
-        ))}
-        <li className="models">
-          {MODELS.map((m) => m.short).join(' · ')}
-        </li>
-      </ul>
-      <ol className="grid">
-        {grid.map(({ c, cells }, i) => (
-          <li key={c.id}>
-            <span className="co">{caseLabel(c)}</span>
-            {cells.map(({ m, s }) =>
-              s ? (
-                <button
-                  key={m.key}
-                  className={`st ${s}`}
-                  style={{ transitionDelay: `${i * 14}ms` }}
-                  onClick={() => onOpen(c.id, m.key)}
-                  aria-label={`${c.sheet.name}, ${m.short}: ${LEGEND.find((l) => l.s === s)!.label}. Open it above.`}
-                  title={`${m.short}: ${LEGEND.find((l) => l.s === s)!.label}`}
-                />
-              ) : null,
-            )}
-          </li>
-        ))}
-      </ol>
+      <button className="outline" onClick={reset}><RotateCcw size={16}/> Reset rules</button>
     </div>
-  )
+    <div className="withdraw">
+      <div>
+        <label>Mock claims library
+          <select value={chosen.id} onChange={e=>setChosen(library.find(cl=>cl.id===e.target.value)!)}>
+            {library.map(cl=><option key={cl.id} value={cl.id}>{pulled.includes(cl.id)?'× ':''}{cl.customer??topics[cl.id]} · {cl.uses} drafts · {cl.id}</option>)}
+          </select>
+        </label>
+        <blockquote className={removed?'struck':''}>{chosen.text}</blockquote>
+        <button className="primary" onClick={()=>onPull(chosen.id)}>{removed?'Restore claim':'Pull claim'}</button>
+      </div>
+      <div className="tally" role="status">
+        <strong key={held.length}>{held.length}</strong>
+        <span>of {books.length} saved drafts held back</span>
+        <p className="small">Both Claude models · {cases.length} cases<br/>{publicCount} real companies · {cases.length-publicCount} built to break it</p>
+      </div>
+    </div>
+    {(pulled.length>0||stage)&&<div className="edits">
+      {stage&&<span>{cases.find(c=>c.id===stage.caseId)!.sheet.name} · {vendor.stages[stage.stage].label}</span>}
+      {pulled.map(id=><button key={id} onClick={()=>onPull(id)}>Restore {id}</button>)}
+    </div>}
+    <div className="shelf-tools">
+      <div className="segment">
+        {MODELS.map(m=><button key={m.key} aria-pressed={model===m.key} onClick={()=>setModel(m.key)}>{m.short}</button>)}
+      </div>
+      <div className="legend">{Object.entries(labels).map(([key,v])=><span key={key} className={key}>{v} · {selected.filter(b=>b.status===key).length}</span>)}</div>
+    </div>
+    <div className="shelf">
+      {selected.map(({status,c},i)=><button key={c.id} className={status} style={{transitionDelay:i*8+'ms'}} onClick={()=>onOpen(c.id,model)}
+        aria-label={'Open '+caseLabel(c)+', '+labels[status]} title={caseLabel(c)+' · '+labels[status]}>
+        <span>{c.sheet.name}{c.id==='asml-corrected'?' · new':c.id==='asml'?' · old':''}</span>
+      </button>)}
+    </div>
+    <p className="small">Open a book to edit its recorded draft. Stage changes apply to the selected company. Your typing stays in the editor.</p>
+  </section>
 }

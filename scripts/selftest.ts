@@ -1,8 +1,13 @@
 // Tests for the checks themselves: every fallback passes, and known-bad edits fail
 // the check they should. Run: node scripts/selftest.ts
 import { readFileSync } from 'node:fs'
-import type { Case, CheckId } from '../src/lib/types.ts'
-import { render, runChecks } from '../src/lib/checks.ts'
+import type { Case, CheckId, Run } from '../src/lib/types.ts'
+import { ledger } from '../src/lib/ledger.ts'
+import { compareAttempts, testPeer } from '../src/lib/peers.ts'
+import { estimate, stats } from '../src/lib/summary.ts'
+import { BREAKS } from '../src/engine/breaks.ts'
+import vendor from '../data/vendor.json' with { type:'json' }
+import { allPass, render, runChecks } from '../src/lib/checks.ts'
 import { fallback } from '../src/lib/fallback.ts'
 
 const { cases } = JSON.parse(readFileSync('data/cases.json', 'utf8')) as { cases: Case[] }
@@ -119,6 +124,45 @@ failsOnly('facts: denying a confirmed fact', base.replace('Siemens is based in G
 const pulledRes = runChecks(siemens, base, { pulled: ['N-05'] }).find((x) => x.id === 'claims')!
 expect('pulled claim fails check 2', !pulledRes.pass && pulledRes.detail.includes('N-05 was pulled'), pulledRes.detail)
 expect('pulling an uncited claim changes nothing', runChecks(siemens, base, { pulled: ['N-22'] }).every((x) => x.pass))
+
+// The book must show a real removal and a surviving example, not an invented swap.
+const recorded: Run = JSON.parse(readFileSync('data/runs/opus/nestle.r1.json', 'utf8'))
+const comparison = compareAttempts(nestle, recorded)
+expect('removed customer was rejected for size', comparison?.removed.name === 'Calder Instruments')
+expect('retained example existed in both drafts', comparison?.retained.name === 'Oakridge Energy Group')
+expect('gap comes from the two headcounts', comparison?.difference === 262500)
+expect('no retry evidence means no comparison', compareAttempts(nestle,{...recorded, attempts:recorded.attempts.slice(0,1)}) === null)
+expect('wrong reader cannot borrow this finding', compareAttempts(siemens, recorded) === null)
+for(const peer of vendor.customers) {
+  expect(peer.name + ' matches both bands or fails', testPeer(nestle, peer)?.match === (peer.band === nestle.band))
+  expect('no comparison without size',testPeer(delta, peer)?.match === false)
+}
+expect('empty results never pass', !allPass([]))
+expect('missing rule never passes', !allPass(recorded.shownChecks.slice(1)))
+expect('duplicate rule cannot cover a missing one', !allPass([...recorded.shownChecks.slice(1),recorded.shownChecks[1]]))
+
+for (const phrase of ['Can we meet?', 'Let’s meet.', 'Join me for a meeting.', 'Let’s schedule time to talk.']) {
+  failsOnly('typed request: ' + phrase, base + '\n' + phrase, 'meeting')
+}
+const kinds = ['meeting','facts','claims','facts','facts']
+for (const [i,action] of BREAKS.entries()) {
+  const draft=action.apply(recorded.shown,nestle)
+  const checks=runChecks(nestle,draft)
+  expect(action.label, kinds[i] ? checks.some(ch=>ch.id===kinds[i]&&!ch.pass)
+    : allPass(checks)&&ledger(nestle,draft,checks).some(l=>l.sentence.includes('left its main business')&&l.backing==='prose'))
+}
+const approved = ledger(nestle,recorded.shown).find(l=>l.sentence.includes('[N-05]'))!
+expect('exact wording matches',approved.backing==='claim')
+for(const bad of [approved.sentence.replace('61%', '96%'),approved.sentence.replace('N-05','N-99'), 'A made-up line [N-05].']){
+  expect('a citation alone cannot give a line approval',ledger(nestle,bad)[0].backing!=='claim')
+}
+const withdrawn=runChecks(nestle,recorded.shown,{pulled:['N-05']})
+expect('withdrawn wording is no longer approved',ledger(nestle,recorded.shown,withdrawn).some(l=>l.sentence===approved.sentence&&l.backing==='rejected'))
+expect('wrong field in a sentence is flagged',ledger(siemens,base.replace('founded in 1847','founded in 2023')).some(l=>l.backing==='rejected'))
+const single=stats([recorded])
+expect('reader estimate scales before rounding',estimate(single,10000)==='$482')
+expect('no saved output produces no estimate',estimate(stats([]),1000)==='Unavailable')
+expect('missing checks count against the safety bar',stats([{...recorded,shownChecks:[]}]).failedShown===1)
 
 console.log(failures ?`${failures} failures` : 'all selftests pass')
 process.exit(failures ? 1 : 0)

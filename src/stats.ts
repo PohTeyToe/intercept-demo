@@ -1,5 +1,5 @@
 import { acceptance, MODELS, runs } from './data.ts'
-import { stats, topFails, type ModelStats } from './lib/summary.ts'
+import { stats, type ModelStats } from './lib/summary.ts'
 
 export const S: Record<string, ModelStats> = Object.fromEntries(MODELS.map((m) => [m.key, stats(runs[m.key].r1)]))
 
@@ -15,14 +15,6 @@ export function barResults(s: ModelStats) {
 }
 
 export const meetsAll = (key: string) => barResults(S[key]).every((b) => b.met)
-
-export function costPer1000(key: string): string {
-  const s = S[key]
-  if (!s.n) return 'n/a'
-  return s.meanCostUsd == null ? 'n/a' : `$${(s.meanCostUsd * 1000).toFixed(0)}`
-}
-
-export const fails = (key: string) => topFails(S[key])
 
 /** The cheapest model that met every acceptance bar; if none did, the one with the fewest fallbacks. */
 export const pick = (() => {

@@ -1,4 +1,5 @@
 // Every number on the page is computed here from the saved run files.
+import { allPass } from './checks.ts'
 import type { CheckId, Run } from './types.ts'
 
 export interface ModelInfo {
@@ -50,7 +51,7 @@ export function stats(runs: Run[]): ModelStats {
     afterRetry: runs.filter((r) => r.outcome === 'after-retry').length,
     fallback: runs.filter((r) => r.outcome === 'fallback').length,
     citing: runs.filter((r) => r.outcome !== 'fallback' && /\[N-\d{2}\]/.test(r.shown)).length,
-    failedShown: runs.filter((r) => r.shownChecks.some((c) => !c.pass)).length,
+    failedShown: runs.filter((r) => !allPass(r.shownChecks)).length,
     medianSec: median(runs.map((r) => r.totalMs / 1000)),
     meanSec: runs.reduce((s, r) => s + r.totalMs, 0) / 1000 / (runs.length || 1),
     meanCostUsd: costs.length ? costs.reduce((s, x) => s + x, 0) / costs.length : null,
@@ -101,4 +102,12 @@ export function reruns(r1: Run[], r2: Run[]): RerunRow[] {
       b,
     }
   })
+}
+
+/** Linear estimate from measured per-snapshot cost or GPU time, before rounding. */
+export function estimate(s: ModelStats, volume: number) {
+  if (!s.n || !Number.isFinite(volume) || volume < 0) return 'Unavailable'
+  return s.meanCostUsd == null
+    ? ((s.meanSec * volume) / 3600).toFixed(1) + ' GPU-hours'
+    : '$' + Math.round(s.meanCostUsd * volume).toLocaleString('en-US')
 }

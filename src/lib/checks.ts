@@ -45,10 +45,12 @@ const CURRENCY_WORDS = /\b(Swiss francs?|Danish kron(?:e|er)|Swedish kronor|Swed
 
 const PUFFERY = /\b(proven|guarantee[sd]?|best-in-class|industry-leading|world-class|market-leading|(?:a|an|the)\s+(?:global\s+|world\s+)?leading|leading (?:player|company|provider|brand|platform|vendor|supplier|manufacturer|firm)s?|market leader|industry leader|unmatched|unrivall?ed|cutting-edge|state-of-the-art|revolutionary)\b/gi
 const MEETING = [
-  /\b(book|schedule|set up|arrange|request|hop on|jump on|grab)\b[^.\n]{0,40}?\b(call|meeting|demo|chat|session|consultation|walkthrough)\b/gi,
+  /\b(can|could|shall|should|would|will|may)\s+(we|i|you)\b[^.?!\n]{0,35}?\b(meet|talk|chat|connect|call|meeting)\b/gi,
+  /\b(meet (us|me|tomorrow|today|next|on|at)|let['’]?s (have a |set a )?(meeting|call|talk|chat|connect|meet)|available (for|to) (a )?(call|meet|meeting))\b/gi,
+  /\b(book|schedule|set up|arrange|request|hop on|jump on|grab|join (me|us) for)\b[^.\n]{0,40}?\b(call|meeting|demo|chat|session|consultation|walkthrough|time to (meet|talk|chat))\b/gi,
   /\b(free|quick|short|brief|\d+-minute|introductory|discovery|no-obligation)\s+(call|meeting|demo|chat|consultation|session|assessment)\b/gi,
   /\b(consultations?|demos?)\b/gi,
-  /\b(get in touch|reach out|contact (us|our|northwind)|talk to (us|our|a|an|northwind)|speak (with|to) (us|our|an?|northwind)|let'?s (talk|chat|connect|meet)|meet with)\b/gi,
+  /\b(get in touch|reach out|contact (us|our|northwind)|talk to (us|our|a|an|northwind)|speak (with|to) (us|our|an?|northwind)|meet with)\b/gi,
   /\b(on a call|a call with|call us)\b/gi,
   /\b(attend|join|have|hold|plan|request|set up)\s+(?:a|an|the)?\s*(?:\w+\s+)?(meeting|call|session)\b/gi,
   /\b(e-?mail|call|phone|message|contact|ping|reply to|write to|text)\s+(me|us|our team|the team)\b/gi,
@@ -141,6 +143,15 @@ const stripChapters = (s: string) => s.replace(/\bchapters?\s+\d(?:\s*(?:,|and|o
 const isVendorSentence = (s: string) => /\bNorthwind\b|\b(we|our|ours)\b|N-\d{2}/i.test(s)
 const citesIn = (s: string) => [...s.matchAll(CITE)].map((m) => m[0])
 
+// A citation alone says nothing about the accuracy of the quoted wording.
+export function approvedWording(sentence: string, pulled: readonly string[] = []) {
+  const ids = [...new Set(citesIn(sentence))]
+  const claim = CLAIMS.get(ids[0])
+  return ids.length === 1 && claim && !pulled.includes(claim.id) && normClaim(sentence) === normClaim(claim.text)
+    ? claim
+    : undefined
+}
+
 // Clauses, so a number binds to the field named next to it, not one further along.
 const CLAUSE = /,\s+|;\s*|\s+(?:and|while|with|but|whereas|after|before)\s+|\s+[–—-]\s+/i
 type Field = 'founded' | 'revenue' | 'employees'
@@ -173,7 +184,7 @@ const BASE_VOCAB = new Set([
   ...wordsOf(GENERIC),
   ...wordsOf(HEADINGS.join(' ')),
   ...wordsOf(Object.entries(COUNTRIES).flat(2).join(' ')),
-  ...['us', 'usd', 'eur', 'dkk', 'chf', 'sek', 'nok', 'xs', 's', 'm', 'l', 'xl'],
+  'us', 'usd', 'eur', 'dkk', 'chf', 'sek', 'nok', 'xs', 's', 'm', 'l', 'xl',
 ])
 function vocabulary(c: Case): Set<string> {
   const s = c.sheet
@@ -352,7 +363,7 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
     // A cited sentence is the approved claim, word for word, so it can add nothing.
     const known = [...new Set(cites)].filter((id) => CLAIMS.has(id))
     if (known.length > 1) fail('claims', `one claim per sentence: ${known.join(', ')} share a sentence`, sent)
-    else if (known.length === 1 && normClaim(sent) !== normClaim(CLAIMS.get(known[0])!.text)) {
+    else if (known.length === 1 && !approvedWording(sent)) {
       fail('claims', `${known[0]} is not in its approved wording`, sent)
     }
     for (const cust of customersIn(sent)) {
@@ -418,5 +429,6 @@ export function runChecks(c: Case, draft: string, rules: Rules = {}): CheckResul
   return out
 }
 
-export const allPass = (r: CheckResult[]) => r.every((x) => x.pass)
+export const allPass = (r: CheckResult[]) =>
+  r.length === CHECKS.length && CHECKS.every(({ id }) => r.some((result) => result.id === id && result.pass === true))
 export const failedNames = (r: CheckResult[]) => r.filter((x) => !x.pass).map((x) => CHECKS.find((c) => c.id === x.id)!.name)
