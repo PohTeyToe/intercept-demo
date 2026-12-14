@@ -3,6 +3,7 @@ export const HEADINGS = ['## Where you stand', '## What to focus on', '## Where 
 export type Unit = {
   sentence: string
   heading: boolean
+  recorded?: boolean
   values: { field: string; start: number; end: number }[]
   flags: Set<string>
 }
@@ -17,18 +18,19 @@ export function parseDraft(draft: string): Unit[] {
   let paragraph: string[] = []
   function flush() {
     if (!paragraph.length) return
-    const text = paragraph.join(' ').replace(/\s+/g, ' ')
+    const text = paragraph.map((line) => line.replace(/\s+/g, ' ')).join('\n')
     paragraph = []
-    // A citation after a full stop belongs to the previous sentence.
-    for (let part of text.split(/(?<=[.!?])\s+/)) {
-      const cite = part.match(/^(?:[[(]\s*N-\d{2}(?:\s*[,;/&]\s*N-\d{2})*\s*[\])]\s*)+/)
-      const last = units.at(-1)
-      if (cite && last && !last.heading) {
-        last.sentence += ' ' + cite[0].trim()
-        part = part.slice(cite[0].length)
-      }
+    // Attach a post-period citation only on the same physical line.
+    // A leading citation on a new line starts the next claim.
+    const boundary = /[.!?][”"’']?(?: +[[(]N-\d{2}[\])])*(?=\s|$)/g
+    let start = 0
+    function emit(end: number) {
+      const part = text.slice(start, end).trim().replace(/\s+/g, ' ')
       if (part) add(part)
+      start = end
     }
+    for (const match of text.matchAll(boundary)) emit(match.index + match[0].length)
+    emit(text.length)
   }
   for (const raw of draft.split('\n')) {
     const line = raw.trim()

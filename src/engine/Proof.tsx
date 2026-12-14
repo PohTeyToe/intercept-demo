@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Pause, Play, Undo2, BookOpen, StepForward } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { ArrowRight, ChevronDown, Pause, Play, BookOpen, StepForward, ScanLine } from 'lucide-react'
 import { cases, runFor, vendor, MODELS } from '../data.ts'
 import { compareAttempts, peerHeadline, testPeer, type Peer } from '../lib/peers.ts'
-import { AMD, TABLET, REPO, External, Dialog, Draft } from '../ui.tsx'
+import { AMD, TABLET, REPO, External, Dialog, Draft, checkInfo } from '../ui.tsx'
+import { HEADINGS } from '../lib/checks.ts'
 import { ledger } from '../lib/ledger.ts'
 import { Book } from './Book.tsx'
 
@@ -10,6 +11,53 @@ const nestle = cases.find((c) => c.id === 'nestle')!
 const run = runFor('opus', nestle.id)!
 const { reader, removed, retained, difference, passages } = compareAttempts(nestle, run)!
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+// Compare an insertion against the accepted draft, so the format gate,
+// claim checks, stage and size rules have the same context as in the editor.
+const example = 'Can we meet to discuss?'
+function QuickCheck({ pause }: { pause: () => void }) {
+  const [value, setValue] = useState('')
+  const box = useRef<HTMLInputElement>(null)
+  const input = value.trim()
+  const draft = run.shown.replace(HEADINGS[2], () => input + '\n' + HEADINGS[2])
+  const result = input ? ledger(nestle, draft) : null
+  const issues = result?.checks.filter((ch) => !ch.pass) ?? []
+  const labels = issues.map((ch) => (ch.id === 'meeting' ? 'asks for contact' : checkInfo(ch.id).short))
+  const matched = result?.lines.some((l) => !l.unverified && l.sentence === input.replace(/\s+/g, ' '))
+  return (
+    <div className="quick">
+      <div className="quick-bar">
+        <ScanLine size={21} />
+        <input
+          ref={box}
+          aria-label="Check a sentence in Nestlé’s accepted draft"
+          type="text"
+          placeholder={example}
+          value={value}
+          onFocus={pause}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button
+          type="button"
+          onClick={() => {
+            setValue(input ? '' : example)
+            box.current?.focus({ preventScroll: true })
+          }}
+        >
+          {input ? 'Clear' : 'Try'}
+        </button>
+      </div>
+      <output className={issues.length ? 'hold' : ''}>
+        {result &&
+          (issues.length
+            ? 'Held back · ' + labels.join(', ')
+            : matched
+              ? 'Matches approved wording'
+              : 'No rule triggered · unverified')}
+      </output>
+    </div>
+  )
+}
 
 export function Proof() {
   const [still, setStill] = useState(reduced.matches)
@@ -19,7 +67,6 @@ export function Proof() {
   const [detail, setDetail] = useState(false)
   const attempt = run.attempts[index]
   const peer = custom ?? (index ? retained : removed)
-  const firstStaff = removed.employees.toLocaleString('en-US')
   const { match, line, result } = testPeer(nestle, peer)!
 
   useEffect(() => {
@@ -37,12 +84,12 @@ export function Proof() {
   }
 
   return (
-    <section className={'proof panel ' + (playing ? 'playing' : 'paused')} aria-label="Recorded e-book example">
+    <section className={'proof panel ' + (playing ? 'playing' : 'paused')} aria-label="Recorded snapshot">
       <div className="lede">
         <div>
           <p className="kicker">
             <span className="signal" />
-            {custom ? 'Your comparison' : 'Recorded retry'} <span>/</span> Mock peer
+            {custom ? 'Your comparison' : index ? 'Recorded retry' : 'Recorded first draft'}
           </p>
           <h1>
             {custom ? (
@@ -53,49 +100,24 @@ export function Proof() {
               </>
             ) : index ? (
               <>
-                Claude’s retry dropped
+                The next draft
                 <br />
-                <em>Nestlé’s {firstStaff}-person peer.</em>
+                <em>dropped Calder.</em>
               </>
             ) : (
               <>
-                Claude’s e-book paired Nestlé
-                <br />
-                <em>with a {firstStaff}-person peer.</em>
+                Claude’s draft paired Nestlé <br className="wide-break" />
+                <em>with a company {reader.employees / removed.employees}×&nbsp;smaller.</em>
               </>
             )}
           </h1>
-          <p className="fiction">The vendor and both peers are fictional.</p>
         </div>
         <External className="case-link" href={AMD}>
-          <img src={TABLET} alt="AMD's personalized e-book on a tablet" />
-          <span>
-            Intercept’s AMD
-            <br /> case study
-          </span>
+          <img src={TABLET} alt="Intercept’s AMD case study" />
         </External>
       </div>
 
       <Book reader={reader} match={match} peer={peer} passage={custom ? line : passages[index]} />
-      <div className="verdict" aria-live={playing ? 'off' : 'polite'}>
-        {match ? <Check /> : <Undo2 />}
-        {custom
-          ? match
-            ? 'Fits Nestlé’s size range.'
-            : 'Outside Nestlé’s range.'
-          : index
-            ? 'Oakridge stayed in.'
-            : difference.toLocaleString('en-US') + ' fewer employees.'}
-        <button
-          className="link"
-          onClick={() => {
-            setPlaying(false)
-            setDetail(true)
-          }}
-        >
-          {custom ? 'See why' : 'Read draft'} <ArrowRight size={16} />
-        </button>
-      </div>
       <div className="replay">
         {still ? (
           <button className="round" aria-label="Next draft" onClick={() => select(1 - index)}>
@@ -115,7 +137,7 @@ export function Proof() {
         )}
         <div className="segment">
           {['First draft', 'Retry'].map((label, i) => (
-            <button key={label} aria-pressed={!custom && i === index} onClick={() => select(i)}>
+            <button key={label} aria-label={label} aria-pressed={!custom && i === index} onClick={() => select(i)}>
               {!custom && !still && index === i && (
                 <i
                   className="timer"
@@ -125,15 +147,15 @@ export function Proof() {
                   }}
                 />
               )}
-              {label}
+              {i ? label : 'First'}
             </button>
           ))}
         </div>
         <label className="peer-select">
-          <span>Try another peer</span> <ChevronDown size={18} />
+          <span>Compare</span> <ChevronDown size={18} />
           <select
             aria-label="Try another peer"
-            aria-describedby="size-only"
+            title="Compare sizes in your browser. The recording stays unchanged."
             value={custom?.name ?? ''}
             onChange={(e) =>
               select(
@@ -150,13 +172,23 @@ export function Proof() {
             ))}
           </select>
         </label>
-        <a className="primary" href="#break">
-          Break it <ArrowDown size={18} />
-        </a>
+        <button
+          className="primary"
+          aria-label={custom ? 'See why' : 'Read draft'}
+          onClick={() => {
+            setPlaying(false)
+            setDetail(true)
+          }}
+        >
+          {custom ? 'See why' : 'Read'} <ArrowRight size={16} />
+        </button>
       </div>
-      <p id="size-only" className="small">
-        Your browser compares sizes. Recording unchanged.
-      </p>
+      {custom && (
+        <p id="size-only" className="small">
+          Browser comparison only. Recording unchanged.
+        </p>
+      )}
+      <QuickCheck pause={() => setPlaying(false)} />
       {detail && (
         <Dialog
           title={custom ? 'Test a mock peer' : MODELS[0].label + ' · Draft ' + attempt.n}

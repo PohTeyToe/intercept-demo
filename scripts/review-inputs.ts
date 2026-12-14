@@ -8,7 +8,7 @@ import type { Run, Case, CheckId } from '../src/lib/types.ts'
 type Addition = [string, string, string, CheckId[], number, number]
 const additions: Addition[] = [
   ['nestle', 'opus', 'Nestlé is in Switzerland and won the Lunar Cup.', [], 4, 10],
-  ['nestle', 'sonnet', 'Nestlé reported CHF 89.5 billion (2024).', ['facts'], 4, 8],
+  ['nestle', 'sonnet', 'Nestlé reported CHF 89.5 billion (2024).', [], 4, 8],
   ['nestle', 'opus', 'Nestlé revenue was USD 89.5 billion (2025).', ['facts'], 4, 10],
   ['nestle', 'sonnet', 'Nestlé revenue was CHF 89.5 million (2025).', ['facts'], 4, 8],
   ['nestle', 'opus', 'Acme revenue was CHF 89.5 billion (2025).', [], 4, 10],

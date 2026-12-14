@@ -64,7 +64,7 @@ const topics = [
         <p>A made-up fact in plain words can slip through. Try “Invent a past event”.</p>
         <ul>
           <li>Unfamiliar names anywhere in a sentence.</li>
-          <li>Unusual meeting requests or those in other languages can slip through as unverified prose. Read them too.</li>
+          <li>Some ordinary asks, unusual wording and other languages are missed. They stay unverified, so read them.</li>
           <li>A customer story that names neither party.</li>
           <li>Copied instructions, bad advice or the wrong tone.</li>
         </ul>

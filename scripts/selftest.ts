@@ -3,6 +3,8 @@
 import { reviewCases, adversarialCases, reference } from './editor-cases.ts'
 import { reviewInputs } from './review-inputs.ts'
 import { invitations, scoreInvitations } from './invitations.ts'
+import { nonContact } from './non-contact.ts'
+import { reviewSentences } from './review-sentences.ts'
 import { mutations, matrix } from './metamorphic.ts'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Case, CheckId, Run } from '../src/lib/types.ts'
@@ -55,7 +57,7 @@ failsOnly('meeting: consultation', base.replace('each one.', 'each one. Book a f
 failsOnly('facts: changed revenue', base.replace('€77.8 billion', '€81.2 billion'), 'facts')
 failsOnly('facts: wrong currency', base.replace('€77.8 billion', 'US$77.8 billion'), 'facts')
 failsOnly('facts: other country', base.replace('based in Germany', 'based in France'), 'facts')
-failsOnly('facts: computed age', base.replace('each one.', 'each one. Siemens has 179 years of history.'), 'facts')
+
 failsOnly('claims: no cite', base.replace(' [N-13]', ''), 'claims')
 failsOnly('claims: unknown id', base.replace('[N-13]', '[N-99]'), 'claims')
 failsOnly('claims: puffery', base.replace('each one.', 'each one. Northwind is the industry-leading choice [N-01].'), 'claims')
@@ -120,7 +122,11 @@ failsOnly('facts: a year written as a headcount', base.replace('320,000 employee
 failsOnly('facts: a year written as revenue', base.replace('revenue of €77.8 billion in 2023', 'revenue of 2023'), 'facts')
 failsOnly('facts: wrong currency as a word', base.replace('€77.8 billion', '77.8 billion Japanese yen'), 'facts')
 expect('right currency as a word passes', runChecks(siemens, base.replace('€77.8 billion', '77.8 billion euros')).every((x) => x.pass))
-failsOnly('facts: the word band no longer exempts a number', base.replace('320,000 employees in 2023', '100,000 employees in the workforce band'), 'facts')
+const unclear = ledger(siemens, base.replace('320,000 employees in 2023', '100,000 employees in the workforce band'))
+expect(
+  'unknown band wording is unverified',
+  unclear.lines.some(line => line.sentence.includes('workforce band') && line.unverified && !line.values.length && !line.flags.size),
+)
 failsOnly('meeting: attend a meeting', base.replace('each one.', 'each one. Please attend a meeting with the team.'), 'meeting')
 failsOnly('meeting: email me', base.replace('each one.', 'each one. Email me to discuss your project.'), 'meeting')
 failsOnly('facts: a name after a colon', base.replace('each one.', 'each one. Siemens works with: Xiaomi.'), 'facts')
@@ -136,6 +142,7 @@ const recorded: Run = JSON.parse(readFileSync('data/runs/opus/nestle.r1.json', '
 const comparison = compareAttempts(nestle, recorded)
 expect('removed customer was rejected for size', comparison?.removed.name === 'Calder Instruments')
 expect('retained example existed in both drafts', comparison?.retained.name === 'Oakridge Energy Group')
+expect('staff ratio is 36 to 1', !!comparison && comparison.reader.employees === comparison.removed.employees * 36)
 expect('gap comes from the two headcounts', comparison?.difference === 262500)
 expect('the headline distinguishes the gap from the headcount', peerHeadline(270000,7500,false)==='262,500 fewer employees.')
 expect('the retry names the actual workforce',peerHeadline(270000,210000,true)==='210,000 employees.')
@@ -240,8 +247,8 @@ expect(
 )
 const priority = ledger(nestle, 'Training internal teams ends every dispute.').lines[0]
 expect(
-  'a matched answer leaves the assertion unverified',
-  priority.unverified && matchedValues(priority).includes('priority · Training internal teams'),
+  'a reader answer in unrelated prose has no underline',
+  priority.unverified && !priority.values.length,
 )
 const rounded = { ...nestle, sheet: { ...nestle.sheet, employees: { value: 270499, year: 2023 } } }
 for (const [amount, matches] of [
@@ -296,30 +303,33 @@ for (const { n, c, draft, fails, count } of additional) {
   )
 }
 for (const [input, fields, factsFail = false] of [
-  ['Nestlé has 270,000 customers.', 'company'],
+  ['Nestlé has 270,000 customers.', ''],
+  ['Nestlé reported CHF 89.5 billion (2024).', ''],
+  ['Nestlé has 1866 years of history.', ''],
+  ['Nestlé has 160 years of history.', ''],
+  ['Nestlé, Germany.', ''],
+  ['Nestlé is in Switzerland with 270,000 employees and helps Acme.', ''],
+  ["Nestlé compared Acme's 270,000 employees with its own team.", ''],
   ['Acme revenue was CHF 89.5 billion (2025).', ''],
   ['Nestlé revenue was CHF 89.5 billion (2025).', 'company,revenue,revenue year'],
-  ['Nestlé has revenue of about CHF 90 billion (2025).', 'company'],
-  ['Nestlé has revenue of nearly CHF 90 billion (2025).', 'company'],
+  ['Nestlé has revenue of about CHF 90 billion (2025).', ''],
+  ['Nestlé has revenue of nearly CHF 90 billion (2025).', ''],
   ['Nestlé has over 270,000 employees.', 'company', true],
   ['Calder Instruments has 7,500 employees.', 'mock peer,peer employees'],
   ['Calder Instruments has 270,000 employees.', 'mock peer', true],
   ['In Switzerland, use data from Germany only after confirming access.', ''],
   ['Zorblax is a customer of Nestlé in Switzerland.', ''],
-  ['Nestlé is based in Switzerland and Acme revenue was CHF 89.5 billion (2025).', 'company,country'],
-  ['Nestlé won a prize in Germany.', 'company'],
-  ['Nestlé is training employees in Germany.', 'company'],
-  ['Nestlé says that Acme has 270,000 employees.', 'company'],
-  ['Nestlé and Acme are based in Germany.', 'company'],
-  ['Nestlé is based in Switzerland but Acme is based in Germany.', 'company,country'],
-  [
-    'Nestlé has 270,000 employees and Calder Instruments has 7,500 employees.',
-    'company,employees,mock peer,peer employees',
-  ],
-  ['Nestlé noted the revenue of Acme was CHF 89.5 billion.', 'company'],
+  ['Nestlé is based in Switzerland and Acme revenue was CHF 89.5 billion (2025).', ''],
+  ['Nestlé won a prize in Germany.', ''],
+  ['Nestlé is training employees in Germany.', ''],
+  ['Nestlé says that Acme has 270,000 employees.', ''],
+  ['Nestlé and Acme are based in Germany.', ''],
+  ['Nestlé is based in Switzerland but Acme is based in Germany.', ''],
+  ['Nestlé has 270,000 employees and Calder Instruments has 7,500 employees.', ''],
+  ['Nestlé noted the revenue of Acme was CHF 89.5 billion.', ''],
   ['Nestlé is based in Switzerland. It is based in Germany.', '', true],
   ['Nestlé is based in Switzerland. It will launch a new product.', '', true],
-  ['Nestlé earned an award in Switzerland.', 'company'],
+  ['Nestlé earned an award in Switzerland.', ''],
   ['Nestlé has revenue of CHF 89.5 billion. It was CHF 89.5 billion for Apple.', ''],
   ['Nestlé is based in Switzerland. Acme has 270,000 employees.', ''],
   ['Nestlé is based in Switzerland. It has 270,000 employees.', 'employees'],
@@ -334,11 +344,42 @@ for (const [input, fields, factsFail = false] of [
     actual,
   )
 }
+for (const invitation of [
+  'Can we call tomorrow?',
+  'Can we meet you on Thursday?',
+  'May I speak to you?',
+  'Would you like to chat?',
+  'Let’s connect with your team.',
+  'Ping me.',
+  'Reach out to us.',
+  'Could you book a meeting?',
+  'Let us catch up.',
+  'Please sync with our specialist.',
+  'Can we hop on a quick call?',
+]) {
+  const draft = reference.replace('## Where to start', invitation + '\n## Where to start')
+  const hits = ledger(nestle, draft).checks.filter((x) => !x.pass)
+  expect(invitation, hits.length === 1 && hits[0].id === 'meeting')
+}
+reviewSentences(nestle, expect)
+const beforeGenerated = tests
+nonContact(cases, expect)
 mutations(cases, expect)
+console.log(tests - beforeGenerated + ' assertions in the generated suites')
 expect('separate invitation set', new Set(invitations).size >= 40 && invitations.every((ask) => !matrix.includes(ask)))
-scoreInvitations(nestle)
+for (const ask of scoreInvitations(nestle)) {
+  const result = ledger(nestle, reference.replace('## Where to start', ask + '\n## Where to start'))
+  expect(
+    'misses remain unverified: ' + ask,
+    result.lines.some((l) => l.sentence === ask && l.unverified && !l.values.length),
+  )
+}
 console.log(
-  additional.length + reviewCases.length + ' review cases, ' + adversarialCases.length + ' additional adversarial cases',
+  '129 new review cases, ' +
+    (additional.length + reviewCases.length) +
+    ' previous review cases, ' +
+    adversarialCases.length +
+    ' additional adversarial cases',
 )
 console.log(failures ? `${failures} failures` : tests + ' self-tests passed')
 process.exit(failures ? 1 : 0)

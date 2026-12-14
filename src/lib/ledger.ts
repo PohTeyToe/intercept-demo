@@ -17,7 +17,7 @@ export function ledger(c: Case, draft: string, rules: Rules = {}) {
     const failed = flags.size > 0
     const backing: keyof typeof BACKING = claim ? (failed ? 'restricted' : 'claim') : failed ? 'rejected' : 'prose'
     const values = claim ? [] : unit.values.sort((a, b) => a.start - b.start)
-    return { sentence, heading, flags, backing, values, unverified: !claim && !heading }
+    return { sentence, heading, flags, backing, values, recorded: unit.recorded, unverified: !claim && !heading }
   })
   const lines = blocks.filter((b) => !b.heading)
   return { checks, blocks, lines, unverified: lines.filter((line) => line.unverified).length }

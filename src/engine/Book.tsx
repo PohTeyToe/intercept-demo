@@ -212,8 +212,8 @@ function Scene({ name, size, reader = false }: { name: string; size: string; rea
 function Research() {
   const peers = research.reasons.find((r) => r.check === 'peers')!
   return (
-    <p className="research">
-      {peers.share}% of {research.conversations.toLocaleString('en-US')} buyer conversations flagged {peers.reason}.{' '}
+    <p id="size-reason" className="research">
+      <strong>{peers.share}%</strong> of {research.conversations.toLocaleString('en-US')} buyer conversations flagged {peers.reason}.{' '}
       <a href={research.url + '#why-buyers-ignore-vendor-content'} target="_blank" rel="noreferrer">
         Intercept Watchtower
       </a>
@@ -242,6 +242,7 @@ export function Book({
       {[reader, peer].map((co, i) => (
         <div className={'caption side' + i} key={co.name}>
           <b>{co.name}</b>
+          {i === 1 && <small>Mock peer &amp; vendor</small>}
           <span>
             {co.employees.toLocaleString('en-US')} employees{co.year && ' · ' + co.year}
           </span>
@@ -254,7 +255,10 @@ export function Book({
           )}
         </div>
       ))}
-      <div key={peer.name + '-ink'} className={'ink ' + (match ? 'yes' : 'no')}>
+      <svg className="reason-arrow" viewBox="0 0 180 40" aria-hidden>
+        <path d="M3 6Q67 64 175 9m-14 0h15l-8 13" />
+      </svg>
+      <div aria-describedby="size-reason" key={peer.name + '-ink'} className={'ink ' + (match ? 'yes' : 'no')}>
         {match ? 'Size match' : peer.employees > reader.employees ? 'Too big' : 'Too small'}
         <svg viewBox="0 0 140 60" aria-hidden>
           <path d="M110 5 C50 -3 4 12 4 33S75 65 116 48S133 5 81 10" />

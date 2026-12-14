@@ -1,7 +1,9 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import type { Case, Run } from '../src/lib/types.ts'
 import { HEADINGS, runChecks } from '../src/lib/checks.ts'
 import { ledger } from '../src/lib/ledger.ts'
+import { BREAKS } from '../src/engine/breaks.ts'
 import { meetingAsk } from '../src/lib/meeting.ts'
 
 // Cross each request frame with every contact term. Adjectives and time
@@ -65,17 +67,44 @@ export function mutations(cases: Case[], expect: Expect) {
   for (const advice of controls) expect('clean advice: ' + advice, !meetingAsk(advice))
   expect('distinct request matrix', new Set(matrix).size === 10 * 13 * 4)
   expect('typed meeting ask', !!meetingAsk('Can we meet to discuss?'))
+  // Independently captured with the ledger at 552fb3b. Digest the source
+  // text, label, slice and both endpoints in stable model/file/attempt order.
+  const highlights: Record<string, unknown> = {}
+  let edits = 0,
+    marks = 0
+  const missed = new Map<string, string[]>()
   let drafts = 0,
     wrapped = 0
   for (const model of ['opus', 'sonnet']) {
     const dir = 'data/runs/' + model + '/'
-    for (const file of readdirSync(dir).filter((f) => f.includes('.r'))) {
+    for (const file of readdirSync(dir)
+      .sort()
+      .filter((f) => f.includes('.r'))) {
       const run: Run = JSON.parse(readFileSync(dir + file, 'utf8'))
       const c = cases.find((c) => c.id === run.caseId)!
       for (const { draft, n } of run.attempts) {
         drafts++
         const tag = model + ' ' + file + ' #' + n
         const base = ledger(c, draft)
+        const inflated = BREAKS[1].apply(draft, c)
+        expect(
+          tag + ' inflated revenue',
+          ledger(c, inflated).lines.some(
+            (line) => line.sentence.startsWith(c.sheet.name + ' reported revenue of ') && line.flags.has('facts'),
+          ),
+        )
+        const marked = base.lines.filter((line) => line.values.length)
+        highlights[model + '/' + file + ':' + n] = marked.map((line) => ({
+          s: line.sentence,
+          v: line.values.map((v) => [v.field, line.sentence.slice(v.start, v.end), v.start, v.end]),
+        }))
+        for (const line of marked) {
+          marks += line.values.length
+          const altered = line.sentence.replace(/[.!?]$/, '') + ' according to Cedar Labs.'
+          const edited = ledger(c, draft.replace(line.sentence, altered)).lines.find((l) => l.sentence === altered)
+          expect(tag + ' extra words in ' + line.sentence, !!edited && edited.unverified && !edited.values.length)
+          edits++
+        }
         const grades = (checks: typeof base.checks) => checks.map((ch) => ch.id + '=' + ch.pass).join()
         const insert = (addition: string) => draft.replace(HEADINGS[2], addition + '\n' + HEADINGS[2])
         for (const line of base.lines.filter((l) => !l.unverified)) {
@@ -138,11 +167,23 @@ export function mutations(cases: Case[], expect: Expect) {
         }
         for (const ask of matrix) {
           const result = runChecks(c, insert(ask)).find((ch) => ch.id === 'meeting')!
-          expect(tag + ' ' + ask, !result.pass && result.spans.length === 1)
+          if (result.pass || result.spans.length !== 1) {
+            const failures = missed.get(ask) ?? []
+            failures.push(tag)
+            missed.set(ask, failures)
+          }
         }
       }
     }
   }
+  const digest = createHash('sha256').update(JSON.stringify(highlights)).digest('hex')
+  expect(
+    'all original value spans',
+    marks === 849 && digest === '2ba85b46b6c836441c79b65277ae995445afd5301c3bd3fdbbf0550356e71c08',
+    digest,
+  )
+  console.log(marks + ' original highlights, ' + edits + ' sentence edits')
+  for (const ask of matrix) expect('contact ' + ask, !missed.has(ask), missed.get(ask)?.join(', '))
   expect('all saved attempts', drafts === 99 && wrapped > 0)
   console.log(drafts + ' recorded attempts, ' + wrapped + ' wrapped claims, ' + matrix.length + ' invitations per attempt')
 }

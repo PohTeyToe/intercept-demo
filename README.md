@@ -8,7 +8,7 @@ This is an independent experiment based on [Intercept’s public AMD e-book](htt
 
 ## Try it
 
-- **Open the book.** Pause the replay or switch drafts. The first headline shows the difference in staff. The retry shows Oakridge’s headcount. Pick another mock customer to run just the size rule.
+- **Open the book.** Pause the replay or switch drafts. Nestlé has 36 times as many employees as Calder. Flip to the retry to see which example survived. Type a sentence below the book or click **Try** to check the example in the accepted Nestlé draft. Pick another mock customer to run just the size rule.
 - **Break it.** Type a meeting request in the editor. Open the marked draft, then reset the text and try inventing a past event. Only a complete, cited claim from the active mock library clears the prose warning. The strip and the marked draft share one sentence ledger. Underlines identify the individual values checked. A country, number, reader answer or chapter cannot establish the rest of a sentence.
 - **Pull a claim.** Removing the survey figure blocks 72 of the 76 saved Claude drafts. Each spine opens a draft. Changing a buying stage affects that company across both models. Typed edits apply to the editor alone.
 - **Model table.** Change the audience size or where the data can go. Open a model for its original results. The slider scales recorded means before rounding.
@@ -28,7 +28,9 @@ npm run preview
 
 For development use `npm run dev`. CI runs the self-tests, the recording recheck, TypeScript and the production build. The self-tests include [editor inputs and expected results](scripts/editor-cases.ts), fallback and claim withdrawals, the illustrated comparison, Qwen grading and price estimates. The recheck compares every saved Claude attempt and final result with the current rules.
 
-The [review inputs](scripts/review-inputs.ts) include soft wraps, company swaps and ambiguous figures. The [generated tests](scripts/metamorphic.ts) edit each of 99 Claude attempts and insert 520 variants of a contact request into each. A [separate set of 50 invitations](scripts/invitations.ts), written after the rule was fixed, measures coverage. It caught 37 of 50. The tests print every miss separately. Unusual wording and other languages require a human reader.
+The [editor tests](scripts/review-inputs.ts) and [sentence tests](scripts/review-sentences.ts) cover soft wraps, quotes, citation placement and ambiguous figures. [Generated edits](scripts/metamorphic.ts) exercise 520 different invitations in every Claude attempt. [Negative controls](scripts/non-contact.ts) cross request frames with ordinary tasks and insert other companies around the sheet values. The tests compare the exact 849 highlights with a digest captured at `552fb3b`, then add words to each of the 227 marked sentences and require the highlights to disappear.
+
+The [contact rule](src/lib/meeting.ts) accepts a complete request or offer with a contact action and a compatible object. It caught 7 of the [50 separate invitations](scripts/invitations.ts). The test prints the 43 misses and checks that each stays marked as unverified. Ordinary English requests can slip through. A person still needs to read the draft.
 
 ## Evidence and limits
 
@@ -36,7 +38,9 @@ The [review inputs](scripts/review-inputs.ts) include soft wraps, company swaps 
 
 [Northwind Compute](data/vendor.json), the guide, customers, claims, size bands, buyer answers and approved template are mock. No buyer received an email. The model drafts, run times and Claude list-price estimates are recorded. Costs are projections, and timings include local machine and network overhead.
 
-The [runner](scripts/run.ts) prompts the model with the confirmed sheet and reader answers. A format gate and [six rules](src/lib/checks.ts) inspect the draft. The runner returns failed checks to the model for up to two more attempts. If all attempts fail, it checks [approved copy](src/lib/fallback.ts) before returning it. Browser edits skip generation and can preview the checked template directly. Neither the rules nor the [sentence strip](src/lib/ledger.ts) can establish the truth of arbitrary prose. The checker binds a figure to the company and field in the sentence, allowing clear continuations. A soft line break does not change a claim. A figure must equal the source rounded at the precision shown. Plain employee counts must match exactly. Estimates such as “nearly” remain unverified. Explicit bounds such as “over” are strict. Names in business relationships and direct denials can trigger a rule. Other prose still needs a reader.
+The [runner](scripts/run.ts) prompts the model with the confirmed sheet and reader answers. A format gate and [six rules](src/lib/checks.ts) inspect the draft. The runner returns failed checks to the model for up to two more attempts. If all attempts fail, it checks [approved copy](src/lib/fallback.ts) before returning it. Browser edits skip generation and can preview the checked template directly. Neither the rules nor the [sentence strip](src/lib/ledger.ts) can establish the truth of arbitrary prose. For new wording, the entire sentence must fit one company and its fields. A leftover word cancels all the underlines. An explicit subject can carry over to the next sentence in a list of facts. A soft line break does not change a claim. A figure must equal the source rounded at the precision shown. Plain employee counts must match exactly. Estimates such as “nearly” remain unverified. Explicit bounds such as “over” are strict. Names in business relationships and direct denials can trigger a rule. Other prose still needs a reader.
+
+Unchanged lines in the original recordings keep their [recorded annotations](data/recorded-values.json). These include mixed prose that the narrower grammar cannot parse. The checker rechecks each tagged value against the current sheet or reader answer and leaves the prose marked for review. Editing a line invalidates its annotations. No verdict is stored in the annotations.
 
 ## Recorded comparison
 

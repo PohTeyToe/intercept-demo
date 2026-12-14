@@ -1,36 +1,55 @@
-// Match a contact term and a compatible request or offer in one sentence.
-// In particular, "request volume" and "must meet a target" aren't invitations.
-const contact = /\b(?:meet(?! (?:the|a|our|your|these|those|its) (?:goals?|needs?|deadlines?|targets?|requirements?|standards?|criteria)\b)|meetings?|calls?|chats?|talks?|conversations?|discussions?|demos?|consultations?|time(?! (?:limit|zone|series|it takes))|minutes?|calendar|(?:get|getting) together|connect|sessions?|walkthroughs?|appointments?|catch up|speak|discuss|sync|reach out|get in touch)\b/i
-const frames = [
-  /\b(?:can|could|shall|should|would|will|may|might|do|did|are) (?:we|i|you)\b/i,
-  /\b(?:let(?:['’]?s| us)|please|how about|what about)\b/i,
-  /\b(?:i|we)(?:['’]d| would| can| could| will|['’]ll) (?:love|like|be happy|be glad|offer|arrange|set up|schedule|book|give)\b/i,
-  /\b(?:happy to|open to|available (?:to|for)|free (?:to|for))\b/i,
-  /\b(?:the |our )?next step\b.{0,48}?\b(?:is|would be|could be)\b/i,
-  /^(?:book|schedule|set up|arrange|request|reserve|attend|join|grab|hop on|jump on|make time for|set aside)\b/i,
-]
-const enclosed = [
-  [/\b(?:is|would|could)\b/i, /\b(?:possible|work|suit|help|feasible|available|convenient|useful)\b/i],
-  [/\bput\b/i, /\bon\b/i],
-]
-const imperative = /^(?:meet|talk|chat|connect|speak|call|e-?mail|phone|message|contact|ping|reply to|write to|text|reach out|get in touch)\b(?: (?:to|with))? (?:us|me|our|the team|northwind)\b/i
-const suggestion = /\b(?:would|could|should) be (?:our |the )?next step\b/i
+import { COUNTRIES } from './countries.ts'
+
+// An invitation needs a complete predicate. Event and time nouns can only
+// fill specific object positions. An unconsumed word invalidates the parse.
+const person =
+  /(?:me|us|you|(?:our|your|the) (?:technical |sales |product |solutions )?(?:team|specialist|lead|engineer|consultant)|northwind(?: experts)?)/
+    .source
+const event =
+  /(?:an? |the |our |your )?(?:(?:short|quick|free|brief|introductory|planning|live|informal|discovery|video|technical|private|personal|one-on-one|follow-up|small group) )?(?:meeting|call|chat|talk|conversation|discussion|demo|consultation|session|walkthrough|appointment|sync|catch-up|chance to (?:meet|get together))/
+    .source
+const slot =
+  /(?:(?:a few|five|ten|fifteen|twenty|thirty|sixty|\d{1,3}) (?:short )?minutes|(?:some |a short |a little )?time together|a (?:short )?calendar slot)/
+    .source
+const contact = /(?:meet|talk|speak|chat|connect|sync|catch up|get together|get in touch)/.source
+const when =
+  /(?:today|tomorrow(?: morning| afternoon)?|later|(?:this|next) (?:morning|afternoon|week|month)|(?:(?:on|next) )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:before|after) (?:lunch|the (?:event|workshop|panel)|you read this|reading chapter \d+))/
+    .source
+const where = '(?:in (?:' + Object.keys(COUNTRIES).join('|') + '|person)|at (?:your|our) office)'
+const purpose =
+  /(?:to (?:discuss|talk|meet|connect|compare notes|catch up)|about)(?: (?:your |these |the |our )?(?:needs|project|review|options|findings|access|budget|costs|next steps|timing|pilot|plan))?/
+    .source
+const timeOrPlace = '(?: ' + where + ')?(?: ' + when + ')?'
+const ending = timeOrPlace + '(?: ' + purpose + ')?(?: ' + when + ')?'
+const companion = '(?: (?:with|for) ' + person + ')?'
+const object = '(?:' + event + '|' + slot + ')' + companion + '(?: together)?'
+const action = [
+  contact + '(?: with ' + person + ')?',
+  '(?:meet|call)(?: ' + person + ')?',
+  '(?:talk|speak) to ' + person,
+  '(?:message|email|contact|ping|phone|reach out to) ' + person,
+  '(?:book|schedule|set up|arrange|reserve|join|attend|have|grab|hop on|jump on|make room for|set aside) ' + object,
+  '(?:book|schedule|set up|reserve|find) (?:some )?time' + timeOrPlace + ' ' + purpose,
+  'join ' + person + ' for ' + event,
+  'put (?:some time|' + object + ') on (?:my|our|your) calendar',
+].join('|')
+const request =
+  /(?:(?:can|could|shall|may|would|will|should|might|do) (?:we|i|you)|let(?:['’]s| us)|please|(?:i|we)(?: would| could| can| will|['’]d|['’]ll)(?: (?:love|like|be happy) to)?|(?:i['’]m )?happy to|(?:are|would) you (?:be )?(?:free|available|willing) to|would you like to|is it possible to)/
+    .source
+const proposal = /(?:(?:are|would) you (?:be )?(?:free for|available for|open to)|would you like|how about|what about)/
+  .source
+const patterns = [
+  '(?:' + request + ' )?(?:' + action + ')' + ending,
+  proposal + ' ' + object + ending,
+  '(?:is|would|could) ' + object + timeOrPlace + ' (?:possible|work|suit you|be helpful|be possible)' + timeOrPlace,
+  '(?:the |our )?next step' + timeOrPlace + ' is ' + object + ending,
+  object + ' (?:would|could|should) be (?:our |the )?next step',
+  'put ' + object + timeOrPlace + ' on the agenda',
+].map((grammar) => new RegExp('^(?:' + grammar + ')$', 'iu'))
 
 export function meetingAsk(sentence: string): string | undefined {
   const text = sentence.replace(/[.?!]+$/, '')
-  if (imperative.test(text)) return text
-  const word = text.match(contact)
-  if (!word) return
-  for (const pattern of frames) {
-    const frame = text.match(pattern)
-    if (frame && contact.test(text.slice(frame.index! + frame[0].length))) return text
-  }
-  if (suggestion.test(text.slice(word.index!))) return text
-  for (const [open, close] of enclosed) {
-    const start = text.match(open)
-    if (!start) continue
-    const rest = text.slice(start.index! + start[0].length)
-    const end = rest.match(close)
-    if (end && contact.test(rest.slice(0, end.index))) return text
-  }
+  // A trailing citation is checked separately by Claims.
+  const words = text.replace(/ \[N-\d{2}\]$/, '')
+  if (patterns.some((pattern) => pattern.test(words))) return text
 }

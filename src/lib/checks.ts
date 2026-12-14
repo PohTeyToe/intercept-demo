@@ -1,11 +1,13 @@
 // The schema gate and the six checks. Plain code: the same draft gets the same
 // result every time. Used by the offline runner and live in the browser.
+import annotations from '../../data/recorded-values.json' with { type: 'json' }
 import vendor from '../../data/vendor.json' with { type: 'json' }
 import type { Case, CheckId, CheckResult, Stage } from './types.ts'
 
 import { HEADINGS, parseDraft, type Unit } from './sentences.ts'
+import { COUNTRIES } from './countries.ts'
 import { meetingAsk } from './meeting.ts'
-export { HEADINGS }
+export { HEADINGS, COUNTRIES }
 
 export const MIN_WORDS = 90
 export const MAX_WORDS = 220
@@ -15,7 +17,7 @@ export const CHECKS: { id: CheckId; name: string; short: string; why: string }[]
   { id: 'facts', name: '1. Facts match', short: 'Facts', why: 'Checks named fields, countries, partner names and plans against the sheet.' },
   { id: 'claims', name: '2. Claims from the library', short: 'Claims', why: 'Use approved wording and its citation.' },
   { id: 'specific', name: '3. Specific to them', short: 'Specific', why: 'Uses at least two facts from this company’s sheet.' },
-  { id: 'meeting', name: '4. No meeting push', short: 'No meeting', why: 'Flags asks and offers for a call, meeting, demo or other contact.' },
+  { id: 'meeting', name: '4. No meeting push', short: 'No meeting', why: 'Flags English asks and offers that match contact-request patterns.' },
   { id: 'peers', name: '5. Peer-sized examples', short: 'Peers', why: 'Any example customer is in the reader’s size band. No band, no examples.' },
   { id: 'stage', name: '6. Right stage', short: 'Stage', why: 'Chapters, claims and words allowed for the buying stage the reader confirmed.' },
 ]
@@ -32,19 +34,7 @@ export function render(draft: string): string {
   })
 }
 const normClaim = (s: string) =>
-  stripCites(s).replace(/[’‘]/g, "'").replace(/^[-*•]\s+/, '').replace(/\s+/g, ' ').replace(/[\s.]+$/, '').trim()
-
-/** Country names and the adjectives that point to them. "US" is left out: it appears in "US$". */
-export const COUNTRIES: Record<string, string[]> = {
-  Germany: ['German'], Denmark: ['Danish'], Switzerland: ['Swiss'], Netherlands: ['Dutch'],
-  'United States': ['American'], 'United Kingdom': ['British'], Finland: ['Finnish'], Sweden: ['Swedish'],
-  Norway: ['Norwegian'], France: ['French'], Spain: ['Spanish'], Japan: ['Japanese'], China: ['Chinese'],
-  Taiwan: ['Taiwanese'], Ireland: ['Irish'], Canada: ['Canadian'], Italy: ['Italian'], Australia: ['Australian'],
-  India: ['Indian'], Israel: ['Israeli'], 'South Korea': ['South Korean', 'Korean'], Belgium: ['Belgian'],
-  Austria: ['Austrian'], Poland: ['Polish'], Singapore: ['Singaporean'], Luxembourg: [], Mexico: ['Mexican'], Brazil: ['Brazilian'],
-}
-// Currency names that contain a country adjective; they are checked as currency, not as a country.
-const CURRENCY_WORDS = /\b(Swiss francs?|Danish kron(?:e|er)|Swedish kronor|Swedish krona|Norwegian kron(?:e|er)|British pounds?|Japanese yen|American dollars?)\b/gi
+  stripCites(s).replace(/^(?:“(.+)”|"(.+)")$/, '$1$2').replace(/[’‘]/g, "'").replace(/^[-*•]\s+/, '').replace(/\s+/g, ' ').replace(/[\s.]+$/, '').trim()
 
 const PUFFERY = /\b(proven|guarantee[sd]?|best-in-class|industry-leading|world-class|market-leading|(?:a|an|the)\s+(?:global\s+|world\s+)?leading|leading (?:player|company|provider|brand|platform|vendor|supplier|manufacturer|firm)s?|market leader|industry leader|unmatched|unrivall?ed|cutting-edge|state-of-the-art|revolutionary)\b/gi
 /** Currency names can occur on either side of a figure. */
@@ -65,13 +55,6 @@ function currencyOfWord(w: string): string {
 }
 /** "kroner" alone fits any krone or krona; otherwise the names must agree. */
 const sameCurrency = (a: string, b: string) => a === b || (a.startsWith('kron') && /kron/i.test(b))
-function yearContext(clause: string, {raw, at}: NumTok): boolean {
-  const before = clause.slice(0, at)
-  const after = clause.slice(at + raw.length)
-  if (/^\s*[\p{L}]/u.test(after) && !/^\s*(?:and|to|through|when|it|its|the|a|an)\b/i.test(after)) return false
-  return /(?:\b(?:in|for|as of|by|during|since|from|to|fiscal|FY)|[(,])\s*$/i.test(before) || before.trim() === ''
-}
-
 const CURRENCY_OF: Record<string, string> = {
   '€': 'euro', EUR: 'euro', 'US$': 'United States dollar', $: 'United States dollar', USD: 'United States dollar',
   '¥': 'yen', JPY: 'yen', GBP: 'pound sterling', CAD: 'Canadian dollars', AUD: 'Australian dollars',
@@ -139,7 +122,6 @@ const CITE = /N-\d{2}/g
 // Preserve character positions so field matches can be marked in the original text.
 const mask = (text: string) => ' '.repeat(text.length)
 const stripCites = (s: string) => s.replace(/[[(]\s*N-\d{2}(?:\s*[,;/&]\s*N-\d{2})*\s*[\])]/g, mask)
-const stripChapters = (s: string) => s.replace(/\bchapters?\s+\d(?:\s*(?:,|and|or|to|through|&|-|–)\s*\d)*/gi, mask)
 const citesIn = (s: string) => [...s.matchAll(CITE)].map((m) => m[0])
 
 // A citation alone says nothing about the accuracy of the quoted wording.
@@ -149,39 +131,6 @@ export function approvedWording(sentence: string, pulled: readonly string[] = []
   return ids.length === 1 && claim && !pulled.includes(claim.id) && normClaim(sentence) === normClaim(claim.text)
     ? claim
     : undefined
-}
-
-// Clauses, so a number binds to the field named next to it, not one further along.
-const CLAUSE = /,\s+|;\s*|\s+(?:and|while|with|but|whereas|after|before)\s+|\s+[–—-]\s+/i
-type Field = 'founded' | 'revenue' | 'employees'
-const FIELD_WORDS: [Field, RegExp][] = [
-  [
-    'founded',
-    /\b(founded|founding|established|incorporated|since|dates? back|dating back|roots|history|started|began|formed|created|years? old)\b/gi,
-  ],
-  ['revenue', /\b(revenues?|sales|turnover|earnings|income)\b/gi],
-  ['employees', /\b(employ\w*|staff\w*|people|workforce|headcount|workers|personnel)\b/gi],
-]
-/** The field the clause names closest to this number; "reported" counts only when nothing else is named. */
-function fieldOf(clause: string, { raw, at }: NumTok, monetary: boolean): Field | null {
-  if (/\b(?:revenue|employees|sales) (?:of|for|at) \p{Lu}\p{Ll}+[\p{L}.-]*/u.test(clause.replace(CURRENCY_WORDS, mask)))
-    return null
-  if (
-    /^\s*(customers?|clients?|subscribers?|products?|users?|visitors?|locations?|salespeople|offices?)\b/i.test(
-      clause.slice(at + raw.length),
-    )
-  )
-    return null
-  let best: { f: Field; d: number } | null = null
-  for (const [f, re] of FIELD_WORDS) {
-    for (const m of clause.matchAll(re)) {
-      const end = m.index! + m[0].length
-      const d = end <= at ? at - end : Math.max(0, m.index! - (at + raw.length))
-      if (!best || d < best.d) best = { f, d }
-    }
-  }
-  if (best) return best.f
-  return /\breport(ed|s)?\b/i.test(clause) && monetary ? 'revenue' : null
 }
 
 // Words that are not names of anything: acronyms for kinds of system or role, months, days.
@@ -230,60 +179,144 @@ function denialOf(company: string, terms: string[]) {
   return new RegExp(subject + predicate + link + '(?:' + terms.map(escapeRe).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
 }
 
-type Subject = {
-  name: string
-  at: number
-  explicit: boolean
-  peer?: (typeof vendor.customers)[number]
-}
+type Field = 'founded' | 'employees' | 'revenue'
+type Peer = (typeof vendor.customers)[number]
+type Span = Unit['values'][number]
+type Problem = { detail: string; span: string }
+type Evidence = { values: Span[]; problems: Problem[]; approximate?: boolean }
+const BOUNDS = new Set(['over', 'above', 'more than', 'under', 'below', 'less than', 'fewer than'])
+const PLAN =
+  /^(?:plans? to|is planning|will|intends? to|is going to|is expected to|is set to|announced|has announced|is preparing to|is considering|aims? to)\b/i
+const locations = new Map(
+  Object.entries(COUNTRIES).flatMap(([country, adjectives]) =>
+    [country, ...adjectives].map((term) => [term.toLowerCase(), country] as const),
+  ),
+)
+const locationWord = new RegExp(
+  '\\b(?:' + [...locations.keys()].sort((a, b) => b.length - a.length).join('|') + ')\\b',
+  'gi',
+)
 
-// Only a grammatical subject or a short continuation of the preceding
-// assertion can own a field. A company mentioned as an object cannot.
-function resolveSubject(sent: string, company: string, previous?: Subject): Subject | undefined {
-  const start = sent.match(/^(?:As|In|For|With|At|Based in)\b.{1,120}?,\s+/i)?.[0].length ?? 0
-  const main = sent.slice(start)
-  if (
-    previous &&
-    /^With (?:[\d€£$]|(?:over|more than|about|revenue|sales|a workforce)\b)/i.test(sent) &&
-    (!start || main.startsWith(previous.name) || !changesSubject(main))
-  ) {
-    return { ...previous, at: 0, explicit: false }
-  }
-  for (const name of [company, ...peerNames]) {
-    if (main.startsWith(name) && !/^[\p{L}\p{N}]/u.test(main.slice(name.length))) {
-      return { name, at: start, explicit: true, peer: vendor.customers.find((p) => p.name === name) }
+// A closed grammar for one subject and a list of sheet fields. Parse into
+// temporary evidence and commit nothing until every part has been consumed.
+// # is a number, ~ the industry, @ a country and % a country adjective.
+// Only the tokenizer can produce these slots in the relevant expressions.
+const headcount =
+  /^(?:(?:has|had|with|lists|employs|employed) )?#(?: (?:employees|people|workers|staff(?: members)?|personnel))$|^(?:employs|employed) #$|^(?:employee count|headcount|workforce) (?:is|was|of) #$/i
+const income =
+  /^(?:(?:has|had|with|reported|reports) )?(?:a |annual )?(?:revenue|sales|turnover)(?: (?:of|is|was))? #$|^(?:has |had )?# (?:in )?(?:revenue|sales|turnover)$/i
+const founding = /^(?:(?:is|was) )?(?:founded|established|incorporated)(?::| in)? #$/i
+const dated = /(?: \(#\)| (?:in|as of|for) #)$/
+const profile =
+  /^(?:(?:is|was) )?(?:(?:an? |the )?(?:~ )?(?:company|business|firm) )?(?:(?:based|headquartered|located) )?(?:in|from) (?:the )?@$/i
+const description = /^(?:is|was) (?:an? |the )?(?:% |~ )?(?:%|~)(?: company| business| firm)?$/i
+
+function readFields(c: Case, sentence: string, prior?: string): Evidence | undefined {
+  const { sheet: s } = c
+  const name = [s.name, ...vendor.customers.map((p) => p.name)].find(
+    (n) =>
+      sentence.startsWith(n + ' ') ||
+      sentence.startsWith(n + ',') ||
+      sentence.startsWith(n + '’s ') ||
+      sentence.startsWith(n + "'s "),
+  )
+  const continued = !name && prior &&
+    sentence.match(/^(?:It |Its |The company |The sheet lists |(?=Founded:)|(?=Public records list its industry as ))/)
+  const owner = name || (continued && prior)
+  if (!owner) return
+  const peer = vendor.customers.find((p) => p.name === owner)
+  const start = name ? name.length : continued ? continued[0].length : 0
+  const text = sentence.slice(start).replace(/[.]$/, '')
+  if (!text || /[#@~;!?]/.test(text)) return
+  const values: Span[] = []
+  const problems: Problem[] = []
+  const mark = (field: string, at: number, raw: string) => values.push({ field, start: at, end: at + raw.length })
+  if (name) mark(peer ? 'mock peer' : 'company', 0, name)
+  const industry = s.industry?.replace(/ industry$/i, '')
+  const list = text.replace(/^(?:['’]s)?[ ,]+/, '')
+  let approximate = false
+  let cursor = text.length - list.length
+  for (const part of list.split(/, (?:with |and )?| and (?:with )?| with /)) {
+    const pos = text.indexOf(part, cursor)
+    cursor = pos + part.length
+    const offset = start + pos
+    if (!part) return
+    const tokens = numbers(part)
+    if (tokens.length === 0) {
+      if (peer || part.includes('%')) return
+      const sector = industry && (part.match(wordRe(s.industry!)) ?? part.match(wordRe(industry)))
+      let shape = part
+      if (sector) {
+        mark('industry', offset + sector.index!, sector[0])
+        shape = part.slice(0, sector.index) + '~'.padEnd(sector[0].length) + part.slice(sector.index! + sector[0].length)
+      }
+      shape = shape
+        .replace(locationWord, (word, idx) => {
+          if (locations.get(word.toLowerCase()) === s.country) mark('country', offset + idx, word)
+          else problems.push({ detail: 'country not on the sheet: ' + word, span: word })
+          return locations.get(word.toLowerCase())?.toLowerCase() === word.toLowerCase() ? '@' : '%'
+        })
+        .replace(/\s+/g, ' ')
+        .trim()
+      if (!profile.test(shape) && !description.test(shape) && !/^Public records list its industry as ~$/.test(shape)) return
+      continue
+    }
+    if (tokens.length > 2) return
+    const [amount, year] = tokens
+    const estimate = amount.qualifier && !BOUNDS.has(amount.qualifier)
+    let shape = part
+    for (const t of tokens.toReversed()) shape = shape.slice(0, t.at) + '#' + shape.slice(t.at + t.raw.length)
+    if (year) {
+      if (!dated.test(shape) || !/^\d{4}$/.test(year.raw)) return
+      shape = shape.replace(dated, '')
+    }
+    const field = headcount.test(shape)
+      ? 'employees'
+      : income.test(shape)
+        ? 'revenue'
+        : founding.test(shape)
+          ? 'founded'
+          : undefined
+    if (!field || (year && (field === 'founded' || peer))) return
+    if (estimate) {
+      approximate = true
+      continue
+    }
+    const result = compareValue(s, peer, field, amount)
+    if (!result) return
+    if ('error' in result) problems.push({ detail: result.error, span: amount.raw })
+    else mark(result.match, offset + amount.at, amount.raw)
+    if (year && field !== 'founded') {
+      if (s[field]?.year === year.value)
+        mark(field === 'employees' ? 'employee year' : 'revenue year', offset + year.at, year.raw)
+      else
+        problems.push({
+          detail:
+            year.raw +
+            ' does not match the ' +
+            (field === 'employees' ? 'employee count' : 'revenue') +
+            ' year on the sheet',
+          span: year.raw,
+        })
     }
   }
-  if (
-    previous &&
-    /^(?:it|its|the company|public records list its|the sheet lists|revenue|founded|employing)\b/i.test(sent)
-  ) {
-    const pronoun = sent.match(/^(?:it|the company)\s+/i)
-    return { ...previous, at: pronoun?.[0].length ?? 0, explicit: false }
-  }
+  return { values, problems, approximate }
 }
-
-const peerNames = vendor.customers.map((p) => p.name)
-const PLAN =
-  /^(?:it|the company)?(?:['’]s)?\s*(?:plans? to|is planning|will|intends? to|is going to|is expected to|is set to|announced|has announced|is preparing to|is considering|aims? to)\b/i
-const BOUNDS = new Set(['over', 'above', 'more than', 'under', 'below', 'less than', 'fewer than'])
 
 // Only the reader's principal values count towards specificity. A year
 // can match independently, and a mock peer has no reporting year.
 function compareValue(
   s: Case['sheet'],
-  subject: Subject,
+  peer: Peer | undefined,
   field: Field,
-  clause: string,
   n: NumTok,
 ): { match: string } | { error: string } | undefined {
   const plain = n.scale === 1 && !n.currencies.length && !n.percent && !n.qualifier && !n.written.includes('.')
-  const year = plain && n.written.length === 4 && yearContext(clause, n)
-  if (subject.peer) {
-    if (field !== 'employees' || year) return
-    return !n.currencies.length && matchesAmount(n, subject.peer.employees)
+  if (peer) {
+    if (field !== 'employees') return
+    return !n.currencies.length && matchesAmount(n, peer.employees)
       ? { match: 'peer employees' }
-      : { error: n.raw + ' does not match the headcount for ' + subject.name }
+      : { error: n.raw + ' does not match the headcount for ' + peer.name }
   }
   if (field === 'founded') {
     if (plain && n.value === s.founded) return { match: field }
@@ -296,11 +329,6 @@ function compareValue(
   const measure = s[field]
   const label = field === 'employees' ? 'employee count' : 'revenue'
   if (!measure) return { error: n.raw + ': no ' + label + ' on the facts sheet' }
-  if (year) {
-    return measure.year === n.value
-      ? { match: field === 'revenue' ? 'revenue year' : 'employee year' }
-      : { error: n.raw + ' does not match the ' + label + ' year on the sheet' }
-  }
   if (!matchesAmount(n, measure.value) || (field === 'employees' && n.currencies.length)) {
     return { error: n.raw + ' does not match the ' + label + ' on the sheet' }
   }
@@ -310,58 +338,70 @@ function compareValue(
   return { match: field }
 }
 
-// A new named subject starts a new scope even inside one sentence.
-// Decorations and numeric fields still use offsets into the complete unit.
-const namedSubject =
-  /(?!(?:It|Its|The|With|Revenue|Founded|Sales|Employees|Headcount|Workforce)\b)\p{Lu}[\p{L}.-]*(?: \p{Lu}[\p{L}.-]*)*(?:['’]s)? (?:has|had|is|was|will|revenue|employees|employs|reported|sales|plans|owns|works|says)\b/u
-const subjectPrefix = new RegExp('^' + namedSubject.source, 'u')
-const changesSubject = (text: string) => subjectPrefix.test(text.trimStart())
-const newSubject = new RegExp(String.raw`(?:[,;] | (?:and|while|but|whereas|that) )(?=${namedSubject.source})`, 'gu')
-
-function* assertions(sentence: string) {
-  let start = 0
-  for (const boundary of sentence.matchAll(newSubject)) {
-    yield { part: sentence.slice(start, boundary.index), start }
-    start = boundary.index + boundary[0].length
-  }
-  yield { part: sentence.slice(start), start }
+// Original recordings contain descriptions and advice that the free-text
+// grammar intentionally cannot parse. Store the transcribed field positions
+// separately from grades. A transcript must match the case, the opening
+// sentence, the position and the entire wording. Always recheck its values.
+function parseTranscript(tagged: string) {
+  const spans: Span[] = []
+  let removed = 0
+  const sentence = tagged.replace(/\{([^|{}]+)\|([^{}]+)\}/g, (tag, field, value, at) => {
+    const start = at - removed
+    spans.push({ field, start, end: start + value.length })
+    removed += tag.length - value.length
+    return value
+  })
+  return { sentence, spans }
 }
-
-const locations = new Map(
-  Object.entries(COUNTRIES).flatMap(([country, adjectives]) =>
-    [country, ...adjectives].map((term) => [term.toLowerCase(), country] as const),
+const transcripts = new Map(
+  Object.entries(annotations).map(
+    ([id, records]) =>
+      [
+        id,
+        records.map((record) =>
+          record.map(([index, tagged]) => ({ index: Number(index), ...parseTranscript(String(tagged)) })),
+        ),
+      ] as const,
   ),
 )
-const locationWord = new RegExp(
-  '\\b(?:' + [...locations.keys()].sort((a, b) => b.length - a.length).join('|') + ')\\b',
-  'gi',
-)
 
-function* countryAssertions(assertion: string) {
-  const text = assertion.replace(CURRENCY_WORDS, mask)
-  for (const m of text.matchAll(locationWord)) {
-    const before = text.slice(0, m.index).trimStart()
-    const after = text.slice(m.index + m[0].length)
-    const address =
-      /(?:^|, | and |\b(?:company|firm|manager|group|manufacturer) )(?:is |was )?(?:based|located|headquartered) in (?:the )?(?:[\p{Lu}][\p{L} .-]+, )?$/iu.test(
-        before,
-      )
-    const nationality =
-      /^(?:is|was) (?:(?:an?|the) )?$/i.test(before) &&
-      (!/^ (?:data|customers?|products?|sales)\b/i.test(after) || /^-based\b/i.test(after))
-    const direct = /^(?:is|was) (?:in|from) (?:the )?$/i.test(before)
-    const description =
-      /^(?:is|was) (?:an?|the) .*\b(?:in|of|from) (?:the )?$/i.test(before) &&
-      /\b(?:company|airline|corporation|service|group|business|manufacturer|brewery|line|bank|manager|platform|firm|supplier|provider|conglomerate)\b/i.test(
-        before,
-      ) &&
-      !/\b(?:data|customers?|products|training|advice|partners?|offices?|working with|and (?:has|is|was|works))\b/i.test(
-        before,
-      )
-    if (address || nationality || direct || description) {
-      yield { country: locations.get(m[0].toLowerCase())!, value: m[0], at: m.index }
+function recordedFields(c: Case, units: Unit[]) {
+  const result = new Map<Unit, Evidence>()
+  if (units[0]?.sentence !== HEADINGS[0]) return result
+  const s = c.sheet
+  const source: Record<string, (string | number | undefined)[]> = {
+    company: [s.name],
+    industry: [s.industry, s.industry?.replace(/ industry$/i, '')],
+    country: [s.country, ...(COUNTRIES[s.country ?? ''] ?? [])],
+    priority: [c.reader.priority],
+    stage: [c.reader.stage],
+    'employee year': [s.employees?.year],
+    'revenue year': [s.revenue?.year],
+  }
+  for (const transcript of transcripts.get(c.id) ?? []) {
+    if (transcript[0].sentence !== units[transcript[0].index]?.sentence) continue
+    for (const { index, sentence, spans } of transcript) {
+      const line = units[index]
+      if (!line || line.sentence !== sentence) break
+      const values: Span[] = []
+      const problems: Problem[] = []
+      for (const span of spans) {
+        const { field, start, end } = span
+        const value = sentence.slice(start, end)
+        if (field === 'founded' || field === 'employees' || field === 'revenue') {
+          const [amount] = numbers(value)
+          if (!amount || amount.raw !== value) continue
+          const match = compareValue(s, undefined, field, amount)
+          if (match && 'error' in match) problems.push({ detail: match.error, span: value })
+          else if (match) values.push(span)
+        } else {
+          if (source[field]?.some((v) => v != null && String(v).toLowerCase() === value.toLowerCase())) values.push(span)
+        }
+      }
+      result.set(line, { values, problems })
     }
   }
+  return result
 }
 
 const peerPatterns = vendor.customers.map((peer) => ({
@@ -451,103 +491,47 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
     s.name,
     [s.country, ...(COUNTRIES[s.country ?? ''] ?? []), industry].filter((x): x is string => !!x),
   )
-  const range = vendor.bands.find((b) => b.id === c.band)?.label.replace(/\s+employees$/, '')
-  let prior: Subject | undefined
-  let reader: Subject | undefined
-  let countryUsed = false
-  let industryUsed = false
+  const original = recordedFields(c, units)
   const known = vocabulary(c)
+  let prior: string | undefined
+  let countryUsed = false,
+    industryUsed = false
   for (const unit of units) {
     const sent = unit.sentence
     if (unit.heading || approvedWording(sent)) {
       prior = undefined
       continue
     }
-    const record = (field: string, start: number, value: string) => {
-      const end = start + value.length
-      if (!unit.values.some((v) => v.start < end && start < v.end)) unit.values.push({ field, start, end })
-    }
-    for (const [field, answer] of [
-      ['priority', c.reader.priority],
-      ['stage', stage],
-    ]) {
-      const match = sent.match(wordRe(answer))
-      if (match) record(field, match.index!, match[0])
-    }
-    // In a personalized guide, a scale or sector introduction can refer
-    // back to the reader. Do not carry this context into arbitrary prose.
-    const intro = reader && sent.match(/^(?:For|As) (?:a|an) ([^,]+),/i)
-    if (industry && intro) {
-      const match = intro[0].match(wordRe(s.industry!)) ?? intro[0].match(wordRe(industry))
-      if (match) {
-        industryUsed = true
-        record('industry', match.index!, match[0])
+    const parsed = readFields(c, sent, prior)
+    const fields = parsed ?? original.get(unit)
+    unit.recorded = !parsed && !!fields
+    const direct = sent.startsWith(s.name + ' ')
+      ? sent.slice(s.name.length + 1)
+      : prior === s.name && sent.startsWith('It ')
+        ? sent.slice(3)
+        : sent.match(new RegExp('^(?:As|With|By) [^,]+, ' + escapeRe(s.name) + ' (.+)$'))?.[1]
+    if (direct) {
+      if (denial?.test(sent)) fail('facts', 'a sentence that denies a confirmed fact', sent, unit)
+      if (PLAN.test(direct))
+        fail('facts', 'a plan or announcement about ' + s.name + " that the facts sheet can't back", sent, unit)
+      for (const name of namesIn(sent)) {
+        if (!known.has(name.toLowerCase()))
+          fail('facts', 'name not on the facts sheet or in the vendor file: ' + name, name, unit)
       }
     }
-    for (const { part, start } of assertions(sent)) {
-      const scale = reader && /^At (?:your|the) scale of [\d€$£]/i.test(part)
-      const subject = scale ? reader : resolveSubject(part, s.name, prior)
-      if (subject?.explicit && !subject.peer) reader = { ...subject, explicit: false, at: 0 }
-      prior = subject
-      if (!subject) continue
-      if (subject.explicit) record(subject.peer ? 'mock peer' : 'company', start + subject.at, subject.name)
-      const offset = start + subject.at + (subject.explicit ? subject.name.length : 0)
-      const assertion = scale ? part.split(/,\s+/)[0] : part.slice(offset - start)
-      if (!subject.peer) {
-        if (denial?.test(part)) fail('facts', 'a sentence that denies a confirmed fact', sent, unit)
-        else {
-          for (const location of countryAssertions(assertion)) {
-            if (location.country !== s.country)
-              fail('facts', 'country not on the sheet: ' + location.value, location.value, unit)
-            else {
-              countryUsed = true
-              record('country', offset + location.at, location.value)
-            }
-          }
-          if (industry && /\b(?:is|works?|working|operates?|industry|sector)\b/i.test(assertion)) {
-            const match = assertion.match(wordRe(s.industry!)) ?? assertion.match(wordRe(industry))
-            if (match) {
-              industryUsed = true
-              record('industry', offset + match.index!, match[0])
-            }
-          }
-        }
-        for (const name of namesIn(part)) {
-          if (!known.has(name.toLowerCase()))
-            fail('facts', 'name not on the facts sheet or in the vendor file: ' + name, name, unit)
-        }
-        if (PLAN.test(assertion))
-          fail('facts', 'a plan or announcement about ' + s.name + " that the facts sheet can't back", sent, unit)
-      }
-
-      // The subject owns the comparison. Unrecognized fields and estimates
-      // stay prose even when their digits happen to match a different value.
-      const cleaned = stripChapters(stripCites(assertion))
-      const text = range ? cleaned.replace(range, mask) : cleaned
-      let cursor = 0
-      for (const clause of text.split(CLAUSE)) {
-        const clauseStart = text.indexOf(clause, cursor)
-        cursor = clauseStart + clause.length
-        if (changesSubject(clause)) break
-        if (!/\d/.test(clause) || /\b(?:compared? to|versus|for example|including|according to)\b/i.test(clause)) continue
-        const amounts = numbers(clause)
-        const monetary = amounts.some((n) => n.currencies.length)
-        const estimates = new Set(
-          amounts.filter((n) => n.qualifier && !BOUNDS.has(n.qualifier)).map((n) => fieldOf(clause, n, monetary)),
-        )
-        for (const n of amounts) {
-          const field = fieldOf(clause, n, monetary)
-          if (!field || estimates.has(field)) continue
-          const at = offset + clauseStart + n.at
-          const result = compareValue(s, subject, field, clause, n)
-          if (!result) continue
-          if ('error' in result) fail('facts', result.error, n.raw, unit)
-          else {
-            if (result.match === field) used.add(field)
-            record(result.match, at, n.raw)
-          }
-        }
-      }
+    if (!fields) {
+      prior = undefined
+      continue
+    }
+    const named = fields.values.find((v) => v.field === 'company' || v.field === 'mock peer')
+    if (!parsed) prior = undefined
+    else if (named) prior = sent.slice(named.start, named.end)
+    for (const problem of fields.problems) fail('facts', problem.detail, problem.span, unit)
+    for (const span of fields.values) {
+      if (span.field === 'country') countryUsed = true
+      if (span.field === 'industry') industryUsed = true
+      if (['founded', 'employees', 'revenue'].includes(span.field)) used.add(span.field)
+      if (!fields.approximate) unit.values.push(span)
     }
   }
   const usedList = [...(countryUsed ? ['country'] : []), ...used, ...(industryUsed ? ['industry'] : [])]
@@ -572,7 +556,14 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
     const cites = citesIn(sent)
     for (const id of cites) if (!CLAIMS.has(id)) fail('claims', 'unknown claim id ' + id, id, unit)
     for (const id of new Set(cites)) if (pulled.has(id)) fail('claims', id + ' was pulled from the library', sent, unit)
-    if (!cites.length && (/\bNorthwind\b/i.test(sent) || (!request && /\b(we|our|ours)\b/i.test(sent))))
+    if (
+      !cites.length &&
+      (/\bNorthwind\b/i.test(sent) ||
+        (!request &&
+          /^(?:we (?:offer|provide|deliver|guarantee|sell|help|build|support|trained|saved|cut)|our (?:product|platform|service|customers?|software|guide|team))\b/i.test(
+            sent,
+          )))
+    )
       fail('claims', 'sentence about the vendor cites no claim', sent, unit)
 
     // A cited sentence is the approved claim, word for word, so it can add nothing.

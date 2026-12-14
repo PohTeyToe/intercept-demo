@@ -29,7 +29,8 @@ export function ReviewNote({ review }: { review: Ledger }) {
   return (
     <p className="review-note">
       {count} {count === 1 ? 'sentence contains' : 'sentences contain'} unverified prose.
-      {count > 0 && ' Underlines show matched values. A person must check the rest.'}
+      {count > 0 && ' Underlines show matched values. The code hasn’t verified the rest. A person must read it.'}
+      {review.lines.some((l) => l.recorded && l.values.length > 0) && ' Unchanged lines keep their original highlights.'}
     </p>
   )
 }

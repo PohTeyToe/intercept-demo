@@ -66,3 +66,9 @@ The first spread uses the Nestlé case in `cases.json`, both attempts in `runs/o
 I checked both Intercept pages on 2026-12-14. The production median and test counts in `amd.json` come from the case study. The figures in `watchtower.json` come from the Intelligent Content chart. Watchtower reported “Examples from companies far ahead”. Using headcount to compare companies is my interpretation.
 
 The editor and marked draft use the same sentence ledger. It treats single line breaks as spaces within a paragraph and keeps headings separate. A figure needs both a subject and a field. A mock customer's headcount is checked against its own record. Ambiguous country mentions and approximations stay unverified. The current checks compare figures at their written precision, look for names in business relationships and check specific denials. Only complete, active library claims clear the prose warning. The same saved Claude attempts still produce their original results.
+
+## Recorded annotations
+
+`recorded-values.json` contains the annotated sentences from the Claude attempts and the accepted Qwen pilot drafts. The Claude spans were captured by running the ledger at `552fb3b`. Each entry gives the sentence position including headings and the original wording with field tags. Qwen includes explicit bounds such as “over” so the comparison can reject equality. This file has no grades.
+
+Some of the original highlights occur in sentences that mix a sheet value with advice, or use a reader’s stage word in ordinary prose. They show a text match only. All such sentences stay unverified. A transcript requires the matching case, opening, position and complete normalized sentence. The checker compares tagged values to the current source again. A changed sentence must fit the whole field grammar to earn any underline.

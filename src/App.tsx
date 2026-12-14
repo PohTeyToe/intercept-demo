@@ -31,9 +31,9 @@ export default function App() {
       <header id="top">
         <Brand />
         <nav aria-label="Page">
-          <a href="#break">Break it</a>
-          <a href="#suite">All drafts</a>
-          <a href="#models">Model table</a>
+          <a href="#break">Editor</a>
+          <a href="#suite">Drafts</a>
+          <a href="#models">Models</a>
           <a href="#handoff">Handoff</a>
         </nav>
         <External className="code-link" href={REPO}>
