@@ -133,6 +133,7 @@ expect(
   unclear.lines.some(line => line.sentence.includes('workforce band') && line.unverified && !line.values.length && !line.flags.size),
 )
 for (const phrase of [
+  'Let’s connect with your team.',
   'Please attend a meeting with the team.',
   'Email me to discuss your project.',
   'Ping me.',
@@ -380,7 +381,6 @@ for (const invitation of [
   'Can we call tomorrow?',
   'Can we meet you on Thursday?',
   'May I speak to you?',
-  'Let’s connect with your team.',
   'Let us catch up.',
   'Can we hop on a quick call?',
   'Please sync up with our specialist.',

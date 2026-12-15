@@ -60,6 +60,8 @@ export const uncertainFigures = [
 ]
 
 const missingParticipant = [
+  'Could we chat with our advisor by phone?',
+  'Choose a slot on my calendar.',
   'Can we call Dr. Carter on Monday?',
   'Can we meet with Professor Perez tomorrow?',
   'Please share two dates for a call.',
@@ -74,8 +76,6 @@ export const appointments = [
   'Please call me on Tuesday.',
   'May I call your team tomorrow?',
   'Can we call on Monday at ten?',
-  'Could we chat with our advisor by phone?',
-  'Choose a slot on my calendar.',
   'Can we pencil in a short video call next Thursday?',
 ]
 

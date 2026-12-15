@@ -7,7 +7,8 @@ import { advice, contactProof, technical, missingParticipant } from './operation
 import { probes, expected } from './review-five.ts'
 import { controls } from './contact-controls.ts'
 import { innocent, requests, unsupported, nonInvitations } from './contact-coverage.ts'
-import { reviewEight, targeted, variants } from './review-eight.ts'
+import { review11Contact, review11Unverified, boundaryContact, boundaryUnverified } from './review-nine.ts'
+import { reviewEight, targeted, timeOnly, variants } from './review-eight.ts'
 import { frameChecks } from './frames.ts'
 import { solo, contradictions, outside, ambiguous, bookings, modifierCases } from './review-six.ts'
 
@@ -44,6 +45,10 @@ export function positiveProof(c: Case, expect: Expect) {
       expect('R178 unknown name only', failed[0]?.detail === 'name not on the facts sheet or in the vendor file: Acme')
   }
 
+  expect('all 44 disputed holds', new Set([...review11Contact, ...review11Unverified]).size === 44)
+  for (const text of [...review11Unverified, ...boundaryUnverified, ...timeOnly]) check(text, '')
+  for (const text of [...review11Contact, ...boundaryContact]) check(text, 'meeting')
+  console.log('44 review decisions and ' + (boundaryUnverified.length + boundaryContact.length) + ' boundary cases')
   for (const [text, rule] of reviewEight) check(text, rule)
   for (const text of targeted) check(text, 'meeting')
   for (const text of Object.values(variants).flat()) check(text, '')

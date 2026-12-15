@@ -23,8 +23,7 @@ const contacts = [
   'calendar',
   'get together',
 ]
-// Keep all 520 inputs. A duration is an invitation only with a date
-// and an inclusive request to schedule it.
+// Keep all 520 inputs. Even a dated duration alone cannot establish contact.
 const outside = ['meet', 'talk', 'get together', 'time', 'minutes', 'calendar']
 const frames = [
   'Can we arrange %?',
@@ -51,13 +50,15 @@ const trials = frames.flatMap((frame) =>
     [true, false].flatMap((adj) =>
       ['', ' next Tuesday'].map((when) => ({
         ask: frame.replace('%', contactPhrase(word, adj) + when),
-        // Invitations using "we" imply both participants. Feasibility
-        // questions need an event that denotes a meeting on its own.
+        // A discussion needs an appointment. Arranging a demo does too,
+        // unless a person or purpose is also specified.
         hold:
-          frame === 'Is % possible?'
+          !outside.includes(word) &&
+          (word !== 'discussion' || !!when) &&
+          (frame === 'Is % possible?'
             ? ['meeting', 'call', 'chat', 'conversation', 'discussion', 'demo'].includes(word)
-            : (frame === 'Could we schedule %?' && word === 'minutes' && !!when) ||
-              (/^(Can we|Could we|Shall we|Let's) /.test(frame) && !outside.includes(word)),
+            : /^(Can we|Could we|Shall we|Let's) /.test(frame) &&
+              (word !== 'demo' || !!when || frame.includes('have'))),
       })),
     ),
   ),
@@ -107,21 +108,22 @@ const contextualAsks = contactActions.flatMap((action) =>
     // A time or topic cannot supply a missing party. Unsupported
     // contexts are checked too, including the former one-off topics.
     hold:
-      !['Can we sync', 'Shall we grab coffee'].includes(action) &&
+      ![
+        'Can we sync',
+        'Shall we grab coffee',
+        'Would you have fifteen minutes',
+        'Could you spare half an hour',
+        'Can we book some time on my calendar',
+      ].includes(action) &&
       ![
         'when you have a moment',
         'by phone regarding the manuscript',
         'about changes to the bus timetable',
         'so we can finish the seating chart',
       ].includes(context) &&
-      !(action === 'Can we book some time on my calendar' && context.includes(' to ')) &&
-      (![
-        'Would you have fifteen minutes',
-        'Could you spare half an hour',
-        'Could you talk',
-        'Please get in touch',
-      ].includes(action) ||
-        context === 'next week with our team'),
+      (!['Could you talk', 'Please get in touch'].includes(action) || context === 'next week with our team') &&
+      (!['Let’s connect', 'Can we schedule a demo', 'Could we arrange a walkthrough'].includes(action) ||
+        context !== 'this afternoon over Zoom'),
   })),
 )
 

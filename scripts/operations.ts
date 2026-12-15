@@ -148,6 +148,7 @@ export const advice = [
 
 // A topic transition or an event without both participants stays unverified.
 export const missingParticipant = [
+  'Can you meet with our sales team?',
   'Can we talk about your AI plan?',
   'Please book a meeting on training.',
   'Book a call regarding the pilot.',
@@ -163,7 +164,6 @@ export const contactProof = [
   'Can we meet to discuss?',
   'Want to hop on a call?',
   'Can we meet with your team?',
-  'Can you meet with our sales team?',
   'Please talk to our people.',
   'Would you like to meet me next week?',
   'Please call us to discuss pricing.',

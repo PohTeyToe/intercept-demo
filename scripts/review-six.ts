@@ -1,5 +1,8 @@
 // The reader can do these tasks without meeting the writer.
 export const solo = [
+  'Would you have fifteen minutes for us?',
+  'Can you set aside five minutes with our team to review the draft?',
+  'Please choose a time slot on my calendar.',
   'Please take five minutes to review the manuscript.', // P267
   'Please take five minutes to review your draft.', // P268
   'Please take five minutes to review our plan.', // P269
@@ -128,9 +131,6 @@ export const bookings = [
   'Would you like to meet to talk through your goals?',
   'Would you like to talk tomorrow about your pilot?',
   'Would you like to chat?',
-  'Would you have fifteen minutes for us?',
-  'Can you set aside five minutes with our team to review the draft?',
-  'Please choose a time slot on my calendar.',
   'Could we find a time to meet next Tuesday?',
   'Let’s have a chat to review our plan.',
 ]

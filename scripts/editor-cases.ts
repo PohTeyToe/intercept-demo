@@ -163,7 +163,7 @@ export const adversarialCases: Trial[] = [
   add('In Switzerland, planning is not food for thought.'),
   add('In Switzerland, Ask who owns the source data.'),
   add('Start here: Review who can grant data access.'),
-  add('Would you be open to a brief discussion?', ['meeting']),
+  add('Would you be open to a brief discussion?'),
   add('Could I call you on Tuesday?', ['meeting']),
   add('Please arrange a walkthrough next week.'),
   add('Join us for a planning meeting.', ['meeting']),

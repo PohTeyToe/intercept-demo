@@ -154,7 +154,7 @@ export const thirdReview = edits.map((input, i) => {
 
 const alteredClaims = [25, 26, 105, 111, 116]
 // These have a complete request, a supported act and two participants.
-const invitations = [14, 22, 24, 123, 124, 125, 126]
+const invitations = [22, 24, 125]
 const plans = [41, 43, 44, 45, 46, 48, 53, 55]
 const offBand = [62, 63, 64, 65, 72, 74, 85, 129]
 const unmarked = [

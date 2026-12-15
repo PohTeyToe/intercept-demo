@@ -278,11 +278,11 @@ export const reviewEight: [string, '' | 'meeting' | 'claims'][] = [
   ['Would you like to take the call?', ''],
   ['Want to take the call?', ''],
   ['Do you want to join the call?', ''],
-  ['Would you like to join the meeting on Friday?', 'meeting'],
-  ['Do you want to set up a demo?', 'meeting'],
-  ['Would you like to set up a demo?', 'meeting'],
+  ['Would you like to join the meeting on Friday?', ''],
+  ['Do you want to set up a demo?', ''],
+  ['Would you like to set up a demo?', ''],
   ['Do you have 15 minutes for the call?', ''],
-  ['Are you free tomorrow for the meeting?', 'meeting'],
+  ['Are you free tomorrow for the meeting?', ''],
   ['Would the demo work?', ''],
   ['Would the call work?', ''],
   ['Would the chat work for you?', ''],
@@ -294,8 +294,8 @@ export const reviewEight: [string, '' | 'meeting' | 'claims'][] = [
   ['Is the meeting possible?', ''],
   ['Is a demo possible?', 'meeting'],
   ['Would a demo be helpful?', 'meeting'],
-  ['Does next week work for the meeting?', 'meeting'],
-  ['Would Tuesday work for the demo?', 'meeting'],
+  ['Does next week work for the meeting?', ''],
+  ['Would Tuesday work for the demo?', ''],
   ['Meet our team.', ''],
   ['Meet our people.', ''],
   ['Meet our product team.', ''],
@@ -313,7 +313,7 @@ export const reviewEight: [string, '' | 'meeting' | 'claims'][] = [
   ['Drop me a line.', 'meeting'],
   ['"Let\'s schedule a call."', 'meeting'],
   ["Let's sync later.", ''],
-  ["Let's connect.", 'meeting'],
+  ["Let's connect.", ''],
   ["Let's meet in Switzerland.", 'meeting'],
   ["Let's run a workshop with your team.", ''],
   ["Let's host a demo for your team.", ''],
@@ -348,7 +348,7 @@ export const reviewEight: [string, '' | 'meeting' | 'claims'][] = [
   ['So, should we talk about timing?', ''],
   ['Now, can we talk about costs?', ''],
   ['Could we talk about the results?', ''],
-  ['Should we book a demo?', 'meeting'],
+  ['Should we book a demo?', ''],
   ['Should we schedule a meeting?', 'meeting'],
   ['Should we have a call?', 'meeting'],
   ['Is a demo worth it? Is the demo possible?', ''],
@@ -378,19 +378,22 @@ export const reviewEight: [string, '' | 'meeting' | 'claims'][] = [
   ['Would you like to join the call?', ''],
   ['Want to join the meeting?', ''],
   ['Care to join the call?', ''],
-  ['Would you like to have the call now?', 'meeting'],
+  ['Would you like to have the call now?', ''],
 ]
 
 // These examples were specified as coverage goals after the review.
+// A duration or calendar alone no longer establishes contact.
+export const timeOnly = [
+  "Let's grab 15 minutes next week.",
+  'Please book a time on my calendar.',
+  'Can I book 20 minutes of your time?',
+]
 export const targeted = [
   'Contact us to schedule a demo.',
-  "Let's grab 15 minutes next week.",
   'Do you have time for a quick call this week?',
   'When are you free for a call?',
   'Could you spare 15 minutes for a call?',
   "Let me know when you're free for a call.",
-  'Please book a time on my calendar.',
-  'Can I book 20 minutes of your time?',
   'Would you be interested in a demo?',
 ]
 
