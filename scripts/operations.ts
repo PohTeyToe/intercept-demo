@@ -161,7 +161,6 @@ export const contactProof = [
   'Please send your availability for a demo.',
   'Please call us to discuss pricing.',
   'Can we talk about your AI plan?',
-  'Would you like to meet to talk through your goals?',
   'Could we meet to go over the timeline?',
   'Can we meet to review your project?',
   'Can we meet to walk through the proposal?',

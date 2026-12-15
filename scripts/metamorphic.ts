@@ -23,9 +23,9 @@ const contacts = [
   'calendar',
   'get together',
 ]
-// Keep every prior invitation. The older suite also used nouns outside
-// the closed list. Those should produce an unverified miss in every draft.
-const outside = ['talk', 'conversation', 'discussion', 'consultation', 'get together']
+// Keep all 520 inputs. Unsupported nouns and time requests without an
+// event or a booking with the writer must stay unverified in every draft.
+const outside = ['talk', 'conversation', 'discussion', 'consultation', 'get together', 'time', 'minutes', 'calendar']
 const frames = [
   'Can we arrange %?',
   'Could we schedule %?',
@@ -97,7 +97,12 @@ const contexts = [
 const contextualAsks = contactActions.flatMap((action) =>
   contexts.map((context) => ({
     ask: action + ' ' + context + '?',
-    hold: action !== 'Please get in touch' && !context.startsWith('so '),
+    // A purpose, time or medium cannot supply the missing participant.
+    hold:
+      action !== 'Please get in touch' &&
+      !context.startsWith('so ') &&
+      (!['Would you have fifteen minutes', 'Could you spare half an hour', 'Could you talk'].includes(action) ||
+        context === 'next week with our team'),
   })),
 )
 

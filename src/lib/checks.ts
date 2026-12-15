@@ -163,20 +163,20 @@ function vocabulary(c: Case): Set<string> {
   ])
 }
 // Capitalization alone is ambiguous. Look for the object of a named business relationship.
-function namesIn(sent: string) {
+function namesIn(predicate: string) {
   const relationship =
-    /\b(?:works? with|partners? with|partnered with|owned by|acquired by|makes? [^.!?]{1,50} with)\s*:?\s+(\p{L}[\p{L}\p{N}]*)/giu
-  return [...sent.matchAll(relationship)].map((m) => m[1]).filter((name) => /^\p{Lu}/u.test(name))
+    /^(?:also )?(?:(?:is|was) )?(?:works? with|partners? with|partnered with|owned by|acquired by|makes? [^.!?]{1,50} with)\s*:?\s+(\p{L}[\p{L}\p{N}]*)/giu
+  return [...predicate.matchAll(relationship)].map((m) => m[1]).filter((name) => /^\p{Lu}/u.test(name))
 }
 
 // Bind a denial directly to a sheet value. An unrelated "not" in the
 // sentence says nothing about the company's location or line of work.
-function denialOf(company: string, terms: string[]) {
+function denialOf(industry: string | undefined, terms: string[]) {
   if (!terms.length) return null
-  const subject = '(?:^|\\b)(?:' + escapeRe(company) + '|it|company)(?:, [^,]+,)?\\s+'
+  const profile = industry ? '(?:is a ' + escapeRe(industry) + '(?: industry)? company )?' : ''
   const predicate = String.raw`\b(?:is not|isn['’]t|not|does not (?:work|operate)|has no (?:operations|presence))\s+`
   const link = String.raw`(?:(?:based|located|headquartered|active)\s+)?(?:(?:in|from|part of)\s+)?(?:(?:the|a|an)\s+)?`
-  return new RegExp(subject + predicate + link + '(?:' + terms.map(escapeRe).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
+  return new RegExp('^' + profile + predicate + link + '(?:' + terms.map(escapeRe).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
 }
 
 type Field = 'founded' | 'employees' | 'revenue'
@@ -186,7 +186,7 @@ type Problem = { detail: string; span: string }
 type Evidence = { values: Span[]; problems: Problem[]; approximate?: boolean }
 const BOUNDS = new Set(['over', 'above', 'more than', 'under', 'below', 'less than', 'fewer than'])
 const PLAN =
-  /^(?:plans? to|is planning|will|intends? to|is going to|is expected to|is set to|announced|has announced|is preparing to|is considering|aims? to)\b/i
+  /^(?:plans? to|is planning|will|intends? to|is going to|is expected to|is set to|announced|has announced|is preparing to|is considering|aims? to)(?= \p{L})/iu
 const locations = new Map(
   Object.entries(COUNTRIES).flatMap(([country, adjectives]) =>
     [country, ...adjectives].map((term) => [term.toLowerCase(), country] as const),
@@ -321,16 +321,27 @@ function uncertain(s: Case['sheet'], peer: Peer | undefined, field: Field, n: Nu
 const adjunct = /(?:,? (?:while|because|although|which|where|so it|as it|(?:and|but) (?:it|the company|is|has|will|can|needs|continues|operates|invests|plans|expects|reports|remains|runs|employs)) |, (?:making|giving|reflecting|representing|exceeding|surpassing|putting|leaving|according to|up from|down from|compared with) ).+$/i
 const reportDate = / (?:in (?:its|the) (?:latest|annual|most recent) (?:report|filing|accounts)|(?:in|as of|for) \d{4}|\(\d{4}\))$/i
 
+// Consume one modifier at a predicate boundary. Deleting time words
+// anywhere in the sentence could turn a fragment into an assertion.
+const modifier = /^(?:now|still|currently|today|presently|already|also) /i
+const fieldSubject = /^((?:(?:annual|yearly) )?(?:employee count|headcount|workforce|staff|revenues?|sales|turnover) )(.*)$/i
+const measureVerb = /^(?:has|had|lists|employs|employed|reports|reported|records|recorded|posted|generates|generated|earned|earns|brings|brought|is|was|were|stands|stood|totals?|totalled|totaled|came|reached|amounted) /i
+
 function principal(shape: string, amount: NumTok) {
-  // Normalize only field modifiers. Never remove a company, owner or verb
-  // to make an otherwise unrecognised statement fit.
   const clause = shape
     .replace(adjunct, '')
     .replace(reportDate, '')
-    .replace(/\b(?:now|currently|today)\b/gi, '')
     .replace(/\b(?:total|global|worldwide) (?=workforce|headcount|employee count|staff|annual |sales|revenue|turnover)/gi, '')
     .replace(/\ba total of (?=#)/i, '')
-    .replace(/\s+/g, ' ').trim()
+    .trim()
+  // Keep the original time phrases on complete statements, but never
+  // remove a word from inside a number, field name or prepositional phrase.
+  const datedClause = clause.replace(/ (is|was|were) (?:now|currently|today) #$/i, ' $1 #')
+    .replace(/ (?:now|currently|today)$/i, '')
+  if (datedClause !== clause) return measure(datedClause, amount)
+  const [, subject = '', predicate = clause] = clause.match(fieldSubject) ?? []
+  const verb = predicate.replace(modifier, '')
+  if (verb !== predicate && measureVerb.test(verb)) return measure(subject + verb, amount)
   return measure(clause, amount)
 }
 
@@ -546,7 +557,7 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
   for (const name of c.confusables) if (wordRe(name).test(body)) fail('facts', 'names a different company: ' + name, name)
   const industry = s.industry?.replace(/\s+industry$/i, '')
   const denial = denialOf(
-    s.name,
+    industry,
     [s.country, ...(COUNTRIES[s.country ?? ''] ?? []), industry].filter((x): x is string => !!x),
   )
   const original = recordedFields(c, units)
@@ -569,10 +580,10 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
         ? sent.slice(3)
         : sent.match(new RegExp('^(?:As|With|By) [^,]+, ' + escapeRe(s.name) + ' (.+)$'))?.[1]
     if (direct) {
-      if (denial?.test(sent)) fail('facts', 'a sentence that denies a confirmed fact', sent, unit)
+      if (denial?.test(direct)) fail('facts', 'a sentence that denies a confirmed fact', sent, unit)
       if (PLAN.test(direct))
         fail('facts', 'a plan or announcement about ' + s.name + " that the facts sheet can't back", sent, unit)
-      for (const name of namesIn(sent)) {
+      for (const name of namesIn(direct)) {
         if (!known.has(name.toLowerCase()))
           fail('facts', 'name not on the facts sheet or in the vendor file: ' + name, name, unit)
       }

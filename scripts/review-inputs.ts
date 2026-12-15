@@ -55,7 +55,7 @@ const additions: Addition[] = [
   ['nestle', 'sonnet', 'Please arrange a meeting.', ['meeting'], 4, 8],
   ['nestle', 'opus', 'Would you be open to a short conversation?', [], 4, 10],
   ['nestle', 'sonnet', 'Is a brief discussion possible?', [], 4, 8],
-  ['nestle', 'opus', 'Please reserve time to discuss your needs.', ['meeting'], 4, 10],
+  ['nestle', 'opus', 'Please reserve time to discuss your needs.', [], 4, 10],
   ['nestle', 'sonnet', 'Let us talk next week.', ['meeting'], 4, 8],
   ['nestle', 'opus', 'Put some time on my calendar.', ['meeting'], 4, 10],
   ['nestle', 'sonnet', 'A conversation with our team would be the next step.', [], 4, 8],

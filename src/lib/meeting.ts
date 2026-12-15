@@ -9,13 +9,11 @@ const start = (...parts: string[]) => new RegExp('^' + either(...parts) + '(?= |
 const role =
   /(?:(?:technical|product|sales|solutions|security|support|engineering|reference) )?(?:team|people|colleagues?|specialist|lead|engineer|consultant|customer|manager|advisor|representative)/
     .source
-const writer = either(
-  'me|us|northwind(?: experts)?',
-  "(?:our|my|northwind[’']s) " + role,
-  'an? (?:engineer|specialist)',
-)
+const writer = either('me|us|northwind(?: experts)?', "(?:our|my|northwind[’']s) " + role)
 const other = either('you|(?:your|the) ' + role, /(?:dr|professor|ms|mrs|mr|mx)\.? \p{L}+(?:-\p{L}+)?/u.source)
-const person = either(writer, other)
+const unspecified = 'an? (?:engineer|specialist)'
+const person = either(writer, other, unspecified)
+const genericRole = start(unspecified)
 const fromWriter = start(writer)
 const partner = start('(?:with|for) ' + person)
 const subject = start(
@@ -26,7 +24,7 @@ const subject = start(
   /(?:when )?(?:can|could|shall|may|would|will|should|might|do) (?:we|i|our (?:team|engineer)|you|your team)/.source,
   /(?:take a look at|check) (?:my|our) (?:calendar|diary) and/.source,
 )
-const sender = /\b(?:we|i|us|our|my)\b|let['’]s/i
+const sender = /\b(?:we|i|us|our (?:team|engineer))\b|let['’]s/i
 
 const number = /(?:a few|five|ten|fifteen|twenty|thirty|sixty|\d{1,3})/.source
 const duration = either(number + ' (?:short )?minutes?', 'half an hour', 'an hour', 'a quarter of an hour')
@@ -44,31 +42,33 @@ const slot = either(
   '(?:some |a short |a little )?time (?:together|' + calendar + ')',
   'a (?:short )?(?:(?:calendar|meeting|time) )?slot|a spot ' + calendar,
 )
-const object = either(event, slot)
 const contact = '(?:meet|talk|speak|chat|connect|sync|catch up)'
 const booking =
   '(?:book|schedule|set up|arrange|reserve|join|attend|have|spare|take|grab|offer|host|make room for|set aside)'
-const availability = either(
+// An event can be an invitation by itself. Keep the time-only alternatives
+// separate, even when they share a booking verb or an availability frame.
+const choose = '(?:pick|select|choose) a (?:meeting |time )?slot'
+const eventAction = start(
   '(?:send|share|suggest|reply with) (?:me |us )?(?:your availability|a time|a date|(?:two|three|several|a few|[2-9]) (?:dates|times|slots))' +
-    '(?: that work)? for (?:' +
-    event +
-    '|us to ' +
-    contact +
-    ')',
-  '(?:send|share) (?:me |us )?your availability',
-  '(?:pick|select|choose) a (?:meeting |time )?slot(?: in (?:my|our) diary| ' + calendar + '| for ' + event + ')?',
-  'pencil (?:me|us|you) in(?: for ' + event + ')?|pencil in ' + event,
+    '(?: that work)? for ' +
+    either(event, 'us to ' + contact),
+  choose + ' for ' + event,
+  'pencil (?:me|us|you) in for ' + event + '|pencil in ' + event,
   'let me know when you can spare time for us to ' + contact,
-)
-const action = start(
-  availability,
   '(?:hop|jump) on (?:a |the )?(?:quick |video )?call',
   '(?:have )?a moment for ' + event,
-  'put (?:some time|' + object + ') ' + calendar,
-  booking + ' ' + object,
-  '(?:' + booking + '|find) (?:a |some |a little )?(?:time|date) to ' + contact,
-  '(?:reserve|schedule|book|set aside) (?:some )?time(?= to discuss )',
+  'put ' + event + ' ' + calendar,
+  booking + ' ' + event,
 )
+const timeAction = start(
+  '(?:send|share) (?:me |us )?your availability',
+  choose + '(?: in (?:my|our) diary| ' + calendar + ')?',
+  'pencil (?:me|us|you) in',
+  'put (?:some time|' + slot + ') ' + calendar,
+  booking + ' ' + slot,
+)
+const timeToContact = start('(?:' + booking + '|find) (?:a |some |a little )?(?:time|date) to (' + contact + ')')
+const writerBooking = /^pencil (?:me|us) in$| (?:on (?:my|our) calendar|in (?:my|our) diary)$/i
 const personal = start(
   '(?:meet|call|(?:talk|speak|chat) to) (' + person + ')(?: back)?',
   '(?:join|joining) (' + person + ') for ' + event,
@@ -81,7 +81,8 @@ const proposal = start(
   /would you be up for|fancy|any interest in|interested in|time for|when (?:would be|is) a good time for/.source,
   '(?:the |our )?next step(?: ' + either(country, 'for (?:your|our) (?:team|department)') + ')? is',
 )
-const invite = start(object)
+const invite = start(event)
+const timeOnly = start(slot)
 
 // Only known times, in-person settings and media can modify the act.
 // A recurrence is not a single appointment.
@@ -143,31 +144,49 @@ export function meetingAsk(sentence: string): string | undefined {
     return hit
   }
 
-  // Track parties only in parsed positions. A "we" in an unrelated
-  // clause or a "your" in the topic cannot decide who will attend.
   const proposed = take(proposal) ?? take(offer)
   const frame = !proposed && take(subject)
   const predicate = !proposed && !frame && take(question)
   const agenda = !proposed && !predicate && !frame && / on the agenda$/i.test(rest) && take(/^put /i)
+  const nominal = proposed || predicate || agenda || (!frame && raw.endsWith('?') && /^an? /i.test(rest))
+
+  // A frame can supply the subject of a contact verb, but never turn
+  // "can we take five minutes" into an appointment. Only an actual event
+  // can imply the sender when neither side is named ("Book a call").
   let writerPresent = !!frame && sender.test(frame[0])
   let anotherParty = !!frame && /\byour team$/i.test(frame[0])
-  const participant = (who: string) => {
-    if (fromWriter.test(who)) writerPresent = true
-    else anotherParty = true
-  }
-  const nominal = proposed || predicate || agenda || (!frame && raw.endsWith('?') && /^an? /i.test(rest))
+  let implicit = false
   let bare = ''
-  if (nominal) {
-    if (!take(invite)) return
+  let shortPurpose = false
+  function participant(who: string) {
+    if (fromWriter.test(who)) writerPresent = true
+    else if (!implicit || !genericRole.test(who)) anotherParty = true
+  }
+  const eventMatch = take(nominal ? invite : eventAction)
+  if (eventMatch) {
+    const act = eventMatch[0]
+    // A possessive attached to the event identifies its owner. "Your
+    // availability for a demo" does not identify an owner of the demo.
+    if (/\byour (?!availability\b|calendar\b)/i.test(act)) anotherParty = true
+    if (!nominal && /\bour\b|\b(?:me|us) (?:in|to)\b/i.test(act)) writerPresent = true
+    // Having or taking coffee can be a solo break.
+    implicit = !/^(?:have|take|grab) .*coffee$/i.test(act)
   } else {
-    const direct = take(personal)
-    if (direct) participant(direct[1] ?? direct[2])
-    else {
-      const eventAction = take(action)
-      if (eventAction) writerPresent ||= sender.test(eventAction[0])
+    const bookingMatch = take(nominal ? timeOnly : timeAction)
+    if (bookingMatch) {
+      // Only the booking itself or a later participant can supply evidence.
+      writerPresent = writerBooking.test(bookingMatch[0])
+    } else {
+      if (nominal) return
+      const direct = take(personal)
+      if (direct) participant(direct[1] ?? direct[2])
       else {
-        bare = take(verb)?.[0].toLowerCase() ?? ''
-        if (!bare || (bare === 'call' && !frame)) return
+        const scheduled = take(timeToContact)
+        const act = scheduled?.[1] ?? take(verb)?.[0]
+        if (!act) return
+        bare = act.toLowerCase()
+        if (bare === 'call' && !frame) return
+        shortPurpose = !scheduled && bare === 'meet'
       }
     }
   }
@@ -189,8 +208,8 @@ export function meetingAsk(sentence: string): string | undefined {
     // research). Only explicit participants or events license "on" as
     // a topic opener. Dates and media have already been consumed.
     if (bare && /^on /i.test(rest)) return
-    if (!purpose.test(rest) && !(bare === 'meet' && rest.toLowerCase() === 'to discuss')) return
+    if (!purpose.test(rest) && !(shortPurpose && rest.toLowerCase() === 'to discuss')) return
     rest = ''
   }
-  if (!needsEnding && (writerPresent || !anotherParty)) return text
+  if (!needsEnding && (writerPresent || (implicit && !anotherParty))) return text
 }

@@ -5,6 +5,8 @@ import { reference } from './editor-cases.ts'
 import { assignments, scope } from './assignments.ts'
 import { advice, contactProof, technical } from './operations.ts'
 import { probes, expected } from './review-five.ts'
+import { controls } from './contact-controls.ts'
+import { solo, invitations, contradictions, outside, ambiguous, bookings, modifierCases } from './review-six.ts'
 
 type Expect = (label: string, pass: boolean, details?: string) => void
 
@@ -12,7 +14,7 @@ export function positiveProof(c: Case, expect: Expect) {
   const [before, after] = reference.split(HEADINGS[2])
   const start = sentences(before).length
   const tail = sentences(after).length
-  function check(input: string, expected: string, verified = false) {
+  function check(input: string, expected: string, verified = false, fields = '') {
     const result = ledger(
       c,
       reference.replace(HEADINGS[2], () => input + '\n' + HEADINGS[2]),
@@ -24,7 +26,7 @@ export function positiveProof(c: Case, expect: Expect) {
       failed.map((r) => r.id).join() === expected &&
         lines.length > 0 &&
         (verified ? lines.every((l) => !l.unverified) : lines.some((l) => l.unverified)) &&
-        lines.every((l) => !l.values.some((v) => v.field === 'employees' || v.field === 'revenue')),
+        lines.flatMap((l) => l.values.map((v) => v.field)).join() === fields,
       failed.map((r) => r.detail).join(', '),
     )
     return failed
@@ -32,12 +34,32 @@ export function positiveProof(c: Case, expect: Expect) {
   let score = 0
   for (const [idx, input] of probes.entries()) {
     const n = idx + 1
-    const failed = check(input, expected(n), n >= 189 && n <= 193)
+    // These four have an independently matched subject and wrong revenue.
+    const fields = n >= 149 && n <= 152 ? 'company' : ''
+    const failed = check(input, expected(n), n >= 189 && n <= 193, fields)
     if (n === 178)
       expect('R178 unknown name only', failed[0]?.detail === 'name not on the facts sheet or in the vendor file: Acme')
     if (n >= 109 && n <= 148 && failed.some((r) => r.id === 'meeting')) score++
   }
   console.log('Fifth review invitations caught: ' + score + '/40')
+
+  // Complete controls also require a visible prose warning and no underlines.
+  const negatives = Object.values(controls).flat()
+  expect('distinct hand-written non-contact examples', new Set(negatives).size === negatives.length)
+  for (const input of [...solo, ...negatives, ...outside, ...ambiguous]) check(input, '')
+  for (const input of contradictions) check(input, 'facts')
+  for (const input of bookings) check(input, 'meeting')
+  for (const { wrong, controls: variations } of modifierCases) {
+    check(wrong, 'facts')
+    for (const input of variations) check(input, '')
+  }
+  // The last ten invitations use acts or topics beyond this grammar.
+  let caught = 0
+  for (const [idx, input] of invitations.entries()) {
+    if (check(input, idx < 30 ? 'meeting' : '').some((r) => r.id === 'meeting')) caught++
+  }
+  console.log('Sixth review invitations caught: ' + caught + '/' + invitations.length)
+  console.log(negatives.length + ' hand-written controls, ' + solo.length + ' individual and boundary tasks')
 
   expect('distinct technical controls', new Set(technical).size >= 400)
   expect('distinct internal advice', new Set(advice).size >= 60)
