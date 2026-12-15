@@ -65,23 +65,26 @@ export const review11Contact = [
 
 // Keep the intent of a phrase stable across frames. A writer talking
 // about their own people is still not a two-party invitation.
-const leads = [
-  "Let's", 'Let us', 'Can we', 'Could we', 'Shall we', 'Should we', 'How about we',
-  'Want to', 'Would you like to', 'Do you want to', 'Care to', 'Please', 'Can you',
-  'I will', "We'll", "We'd love to", 'Let me',
-]
+const inclusive = ["Let's", 'Let us', 'Can we', 'Could we', 'Shall we', 'Should we', 'How about we']
+const preference = ['Want to', 'Would you like to', 'Do you want to', 'Care to']
+const other = ['Please', 'Can you', 'I will', "We'll", "We'd love to", 'Let me']
+const leads = [...inclusive, ...preference, ...other]
+const bookExisting = (lead: string) => ['the meeting', 'the call'].map(event => `${lead} book ${event} tomorrow.`)
+const viaZoom = (lead: string) => `${lead} connect via Zoom tomorrow.`
 const unscheduled = ['now', 'later', 'soon', 'shortly', 'next', 'below', 'here']
 const scheduled = ['Thursday', 'on May 8', 'at 2 pm', 'tomorrow', 'next week', 'next month',
   'this week', 'this Thursday', 'in three days', 'in 2 weeks']
 
 export const boundaryUnverified = [
+  ...other.map(viaZoom),
+  ...[...inclusive, ...other].flatMap(bookExisting),
   ...leads.flatMap(lead => [
     ...['meet', 'see', 'visit'].flatMap(verb =>
       ['our team', 'our engineer', 'our product team'].map(role => `${lead} ${verb} ${role}.`)),
-    ...['the meeting', 'our demo', 'the call', 'your chat'].map(event => `${lead} book ${event} tomorrow.`),
+    ...['our demo', 'your chat'].map(event => `${lead} book ${event} tomorrow.`),
     ...['see', 'watch'].map(verb => `${lead} ${verb} a demo tomorrow.`),
     ...['set up', 'schedule', 'book', 'arrange'].map(verb => `${lead} ${verb} a demo.`),
-    ...['via Zoom', 'with Teams', 'to Slack'].map(tool => `${lead} connect ${tool} tomorrow.`),
+    ...['with Teams', 'to Slack'].map(tool => `${lead} connect ${tool} tomorrow.`),
   ]),
   ...unscheduled.flatMap(when => [
     `We'll walk you through the checklist ${when}.`,
@@ -96,16 +99,13 @@ export const boundaryUnverified = [
   'Can we talk to our specialist tomorrow?',
   "Let's meet our manager on Monday.",
   'Could we call our sales team on Friday?',
-  'Shall we connect tomorrow via Teams?',
   'Can we connect by phone?',
-  'Can you connect with us via Zoom tomorrow?',
   'Could we arrange our demo to discuss next steps?',
   'Can we set up a demo with our product team next week?',
   'Can we schedule a demo over Zoom?',
   'Want to set up a demo later?',
   'Let us know if you would like to connect via Teams.',
   'Can our team give you the call tomorrow?',
-  'Are you interested in the meeting tomorrow?',
   'Are you open to an intro next?',
   'Would you like a walkthrough via Teams?',
   'Should we connect?',
@@ -129,6 +129,11 @@ export const boundaryUnverified = [
 ]
 
 export const boundaryContact = [
+  ...[...inclusive, ...preference].map(viaZoom),
+  ...preference.flatMap(bookExisting),
+  'Shall we connect tomorrow via Teams?',
+  'Can you connect with us via Zoom tomorrow?',
+  'Are you interested in the meeting tomorrow?',
   ...scheduled.flatMap(when => [
     `I'll show you the dashboard ${when}.`,
     `Can we connect ${when}?`,

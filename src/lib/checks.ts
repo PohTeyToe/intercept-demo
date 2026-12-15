@@ -621,9 +621,10 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
 
   // Require wording and citation together. A contact request on its own
   // does not assert a vendor fact.
-  for (const unit of prose) {
+  for (const [index, unit] of units.entries()) {
+    if (unit.heading) continue
     const sent = unit.sentence
-    const request = meetingAsk(sent)
+    const request = meetingAsk(sent, units[index + 1]?.sentence)
     if (request) fail('meeting', 'asks for contact: "' + request + '"', request, unit)
     const cites = citesIn(sent)
     for (const id of cites) if (!CLAIMS.has(id)) fail('claims', 'unknown claim id ' + id, id, unit)

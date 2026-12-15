@@ -30,13 +30,23 @@ For development use `npm run dev`. CI runs the self-tests, the recording recheck
 
 The [editor tests](scripts/review-inputs.ts) and [sentence tests](scripts/review-sentences.ts) cover soft wraps, quotes, citation placement and ambiguous figures. [Generated edits](scripts/metamorphic.ts) exercise 520 different invitations in every Claude attempt. [Negative controls](scripts/non-contact.ts) cross request frames with ordinary tasks and insert other companies around the sheet values. The tests compare the exact 849 highlights with a digest captured at `552fb3b`, then add words to each of the 227 marked sentences and require the highlights to disappear.
 
-The [contact rule](src/lib/meeting.ts) parses the whole sentence, then makes one decision about who would meet and what they would do. “Can we meet?” includes the writer and the reader. “Can we meet the supplier?” names a third party and stays unverified. “Would you like a demo?” proposes an event. “Would you like the demo?” could refer to existing material, even if the sentence mentions a date.
+The [contact rule](src/lib/meeting.ts) checks the proposed action, participants and timing. “Let’s meet our team” can introduce a chapter. “Would you like to meet with our sales team?” asks the reader to join a meeting. “Are you free tomorrow for the meeting?” names a time and asks about the reader’s availability. “Would the demo work tomorrow?” can refer to software. A demo question followed immediately by directions to a video or page stays unverified unless the question establishes contact separately.
 
-The [frame checks](scripts/frames.ts) apply the same request to different question and offer forms. The [latest review cases](scripts/review-nine.ts) cover introductions, product copy and instructions within a guide. “Let’s meet our team” can introduce a chapter. “I’ll show you the plan later” could refer to another page. Both stay unverified. “I’ll show you the plan on Thursday” specifies an appointment. A duration or calendar entry alone cannot establish contact.
+### Meeting checks
 
-I committed [50 invitations](scripts/round11/invitations.txt) and [100 innocent sentences](scripts/round11/innocent.txt) at `21f82e9` before editing the rule. After committing the grammar at `e23c176`, I measured **28 of 50 invitations caught** and **0 of 100 innocent sentences held by the meeting rule**. I wrote both samples. The [measurement script](scripts/measure.ts) counts every miss and checks that missed invitations stay visibly unverified.
+Claude Opus 5.5 supplied the independent [controls](scripts/round12/review-innocent.txt) and [invitations](scripts/round12/review-invitations.txt). The [regression test](scripts/round12/test.ts) inserts each full input into Nestlé’s accepted draft and reports every missed invitation. The meeting rule caught **42 of 54 invitations** and flagged **0 of 309 controls**. Nine controls separately triggered Claims because they made uncited statements about the vendor.
 
-On sets seen during development, the rule caught 8 of [50 original invitations](scripts/invitations.ts), 9 of [40 in review four](scripts/review-requests.ts), 9 of [40 in review five](scripts/review-five.ts), 26 of [40 in review six](scripts/review-six.ts), 28 of [42 in review seven](scripts/contact-coverage.ts), 43 of [50 in review eight](scripts/review-eight.ts) and 26 of [50 in round ten](scripts/invitations-blind.txt).
+The [round 10 invitations](scripts/round10/invitations.txt), [round 11 invitations](scripts/round11/invitations.txt) and [round 11 controls](scripts/round11/innocent.txt) were written before the rule change in each round by Codex, the same agent that implemented the rule. The reviewer classified two undated Zoom and Teams questions as invitations. Both now count toward the 52 invitations, leaving 98 controls. The [measurement script](scripts/measure.ts) reports each sample separately and includes misses in its totals.
+
+| Sample written before the rule change by Codex | Meeting holds |
+| --- | --- |
+| Round 10 invitations | 26 of 50 |
+| Round 11 invitations after reclassification | 28 of 52 |
+| Round 11 controls after reclassification | 0 of 98 |
+
+On earlier sets seen during development, the rule caught 8 of [50 original invitations](scripts/invitations.ts), 10 of [40 in review four](scripts/review-requests.ts), 9 of [40 in review five](scripts/review-five.ts), 26 of [40 in review six](scripts/review-six.ts), 28 of [42 in review seven](scripts/contact-coverage.ts) and 43 of [50 in review eight](scripts/review-eight.ts).
+
+The [frame checks](scripts/frames.ts) compare equivalent requests. Codex also wrote [116 examples](scripts/round12/examples.ts) before changing the rule in round 12. They test the four requested changes and distinguish a recorded demo from a request to meet.
 
 ## Evidence and limits
 

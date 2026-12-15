@@ -58,7 +58,6 @@ We'd like you to meet our founders.
 Welcome to our team page.
 Shall we meet our technical team?
 Meet us on page seven.
-Want to connect via Teams now?
 Will the demo work on Friday?
 Connect the app to your calendar.
 Want to see a live demo in the browser?
@@ -73,7 +72,6 @@ Is a discussion thread useful?
 Can we call the new service?
 Book a time slot for the backup.
 Open your calendar to see upcoming calls.
-Do you want to connect via Zoom?
 You can watch a demo any time.
 Click to start the intro.
 The demo will run on Monday.

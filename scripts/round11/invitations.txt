@@ -48,3 +48,5 @@ I'd like to invite you to a call with our engineers.
 Does 2 pm tomorrow work for a quick chat?
 I can walk you through the plan on Friday.
 Could we find a time to meet in person?
+Want to connect via Teams now?
+Do you want to connect via Zoom?

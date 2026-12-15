@@ -14,6 +14,7 @@ const date = either(month + ' ' + day, day + ' (?:of )?' + month, /\d{4}-\d\d?-\
 // Only a calendar or clock reference can disambiguate a document from
 // an appointment. Relative words like "later" can describe the next page.
 const time = either(
+  'later (?:today|this (?:week|month))',
   '(?:tomorrow|(?:(?:on|next|this) )?' + weekday + ')(?: (?:morning|afternoon|evening))?',
   '(?:this|next) (?:week|month)',
   '(?:on )?' + date + '(?:,? [0-9]{4})?',
@@ -227,9 +228,13 @@ function parse(text: string): Request | undefined {
   return r
 }
 
+// A demo can be part of the guide. Accept only complete, adjacent
+// directions to recorded material, never a loose mention of a video.
+const playback = /^(?:watch|view|play|see) (?:it|the (?:video|recording|clip)) (?:here|above|below)[.!]?$/i
+const pageReference = /^(?:it|the demo|the demonstration) is on page (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[.!]?$/i
+
 // The only decision about participants and whether this is an invitation.
-// Only the object, partner or explicit reader availability can address the other party.
-function isInvitation(r: Request) {
+function isInvitation(r: Request, following: string) {
   const { frame, action, event, tail, timed, medium, partner } = r
   const companion = r.preposition === 'with' ? partner : undefined
   const withUs = companion === 'me' || companion === 'us'
@@ -238,7 +243,10 @@ function isInvitation(r: Request) {
   for (const object of [r.object, partner]) {
     if (!object) continue
     // In "should we call our manager?" the manager is a third party.
-    if (frame === 'inclusive' && object.startsWith('our ') && object !== 'our team') return false
+    // "Meet with" can name a vendor team as a participant, including
+    // a department. An individual role in an inclusive frame stays out.
+    const teamMeeting = action === 'meet' && object === companion && object.endsWith(' team')
+    if (frame === 'inclusive' && object.startsWith('our ') && object !== 'our team' && !teamMeeting) return false
     if (/^(?:me|us|northwind|(?:my|our) .+)$/.test(object)) writer = true
     else if (object === 'you' || object === 'your team' || object === 'you and your team') reader = true
     else return false
@@ -246,11 +254,17 @@ function isInvitation(r: Request) {
 
   if (event) {
     const { article, noun } = event
-    if (!/^(?:a|an|another|some)$/.test(article)) return false
+    const datedQuestion = article === 'the' && timed && (frame === 'availability' || frame === 'preference')
+    if (!datedQuestion && !/^(?:a|an|another|some)$/.test(article)) return false
+    const demo = noun === 'demo' || noun === 'demonstration'
+    if (
+      demo && frame === 'availability' && !timed && !medium && !partner && !tail &&
+      (playback.test(following) || pageReference.test(following))
+    ) return false
     const onCall = medium.endsWith(' call')
     if (/^(intro|walkthrough|discussion)$/.test(noun) && !timed && !withUs && !onCall) return false
     if (
-      /^(demo|demonstration)$/.test(noun) &&
+      demo &&
       /^(set up|schedule|book|arrange)$/.test(action) &&
       !timed &&
       !withUs &&
@@ -267,8 +281,9 @@ function isInvitation(r: Request) {
   }
 
   if (r.quantity && !event && !withUs) return false
-  if (action === 'connect' && (medium.startsWith('via ') || (!timed && !withUs))) return false
-  if (action === 'meet' && writer && !timed && !medium && !tail) return false
+  if (action === 'connect' && !timed && !withUs) return false
+  // A direct object can introduce the people in the next section.
+  if (action === 'meet' && writer && !companion && !timed && !medium && !tail) return false
   if ((action === 'show' || action === 'walk') && (frame !== 'offer' || (!timed && !medium && !event))) return false
   if ((action === 'give' || action === 'invite') && (frame !== 'offer' || !reader)) return false
   if (/^(talk|chat|speak|connect|meet)$/.test(action) && /^(?:about|regarding) /.test(tail) && !timed && !medium)
@@ -280,7 +295,7 @@ function isInvitation(r: Request) {
   return writer || frame === 'preference' || frame === 'availability' || frame === 'feasibility'
 }
 
-export function meetingAsk(sentence: string): string | undefined {
+export function meetingAsk(sentence: string, following = ''): string | undefined {
   const text = unquote(sentence).replace(/[.?!]+$/, '')
   const request = parse(
     text
@@ -288,5 +303,5 @@ export function meetingAsk(sentence: string): string | undefined {
       .replaceAll('’', "'")
       .toLowerCase(),
   )
-  if (request && isInvitation(request)) return text
+  if (request && isInvitation(request, following)) return text
 }
