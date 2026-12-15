@@ -3,7 +3,7 @@ import { ArrowRight, ChevronDown, Pause, Play, BookOpen, StepForward, ScanLine }
 import { cases, runFor, vendor, MODELS } from '../data.ts'
 import { compareAttempts, peerHeadline, testPeer, type Peer } from '../lib/peers.ts'
 import { AMD, TABLET, REPO, External, Dialog, Draft, checkInfo } from '../ui.tsx'
-import { HEADINGS } from '../lib/checks.ts'
+import { HEADINGS, UNCITED_VENDOR } from '../lib/checks.ts'
 import { ledger } from '../lib/ledger.ts'
 import { Book } from './Book.tsx'
 
@@ -23,7 +23,11 @@ function QuickCheck({ pause }: { pause: () => void }) {
   const draft = run.shown.replace(HEADINGS[2], () => input + '\n' + HEADINGS[2])
   const result = input ? ledger(nestle, draft) : null
   const issues = result?.checks.filter((ch) => !ch.pass) ?? []
-  const labels = issues.map((ch) => (ch.id === 'meeting' ? 'asks for contact' : checkInfo(ch.id).short))
+  const labels = issues.map((ch) => {
+    if (ch.id === 'meeting') return 'asks for contact'
+    if (ch.id === 'claims' && ch.detail === UNCITED_VENDOR) return 'Claims · ' + UNCITED_VENDOR
+    return checkInfo(ch.id).short
+  })
   const matched = result?.lines.some((l) => !l.unverified && l.sentence === input.replace(/\s+/g, ' '))
   return (
     <div className="quick">

@@ -9,6 +9,7 @@ import { COUNTRIES } from './countries.ts'
 import { meetingAsk } from './meeting.ts'
 export { HEADINGS, COUNTRIES }
 
+export const UNCITED_VENDOR = 'uncited vendor claim'
 export const MIN_WORDS = 90
 export const MAX_WORDS = 220
 
@@ -635,7 +636,7 @@ export function inspectDraft(c: Case, draft: string, rules: Rules = {}) {
             sent,
           )))
     )
-      fail('claims', 'sentence about the vendor cites no claim', sent, unit)
+      fail('claims', UNCITED_VENDOR, sent, unit)
 
     // A cited sentence is the approved claim, word for word, so it can add nothing.
     const known = [...new Set(cites)].filter((id) => CLAIMS.has(id))

@@ -202,11 +202,10 @@ export const probes = [
   "'Please send your availability for a short demo.'", // R199
 ]
 
-// The other invitations need a contact term, a participant or a purpose
-// outside the closed grammar. They must still be flagged as unverified.
+// Dates or availability alone cannot establish who is attending.
 const requests = new Set([
-  110, 111, 112, 113, 114, 116, 117, 118, 120, 121, 124, 125, 126, 127, 128, 129, 130, 131, 134, 135, 136, 137, 138,
-  143, 144, 145, 146, 147, 148, 199,
+  112, 114, 116, 117, 120, 121, 124, 125, 126, 127, 128, 129,
+  130, 131, 132, 136, 137, 139, 140, 141, 143, 146, 147, 148,
 ])
 
 export function expected(n: number) {

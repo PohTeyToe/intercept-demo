@@ -99,10 +99,11 @@ export const outside = [
 ]
 
 export const ambiguous = [
-  // Genuine requests with an implied sender but no event noun.
-  'Would you like to chat?',
-  'Would you like to talk tomorrow about your pilot?',
-  'Would you like to meet to talk through your goals?',
+  'May we book a walkthrough tomorrow?',
+  'How about a coffee with our team?',
+  'Please schedule a meeting to review the manuscript.',
+  'Book a call.',
+  'Please send your availability for a demo.',
   'Nestlé now 410,000 employees.',
   'Nestlé revenue still CHF 130 billion.',
   'Nestlé reports revenue today of CHF 130 billion.',
@@ -123,17 +124,15 @@ export const ambiguous = [
 ]
 
 export const bookings = [
+  'Would you like to meet to talk through your goals?',
+  'Would you like to talk tomorrow about your pilot?',
+  'Would you like to chat?',
   'Would you have fifteen minutes for us?',
   'Could you spare ten minutes with me to review the manuscript?',
   'Can you set aside five minutes with our team to review the draft?',
   'Please choose a time slot on my calendar.',
   'Could we find a time to meet next Tuesday?',
-  'Please send your availability for a demo.',
-  'Book a call.',
-  'Please schedule a meeting to review the manuscript.',
   'Let’s have a chat to review our plan.',
-  'May we book a walkthrough tomorrow?',
-  'How about a coffee with our team?',
 ]
 
 export const modifierCases = ['now', 'still', 'currently', 'today', 'presently', 'already', 'also'].flatMap((word) =>

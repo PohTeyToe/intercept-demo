@@ -60,9 +60,14 @@ export const uncertainFigures = [
   'Nestlé’s 270,000 employees need training.',
 ]
 
-export const appointments = [
-  'Please send your availability for a demo.',
+const missingParticipant = [
+  'Please share two dates for a call.',
   'send three dates for a follow-up meeting',
+  'Please send your availability for a demo.',
+  'pick a slot',
+]
+
+export const appointments = [
   'pencil us in',
   'Could we schedule a call on Friday?',
   'Please call me on Tuesday.',
@@ -71,7 +76,6 @@ export const appointments = [
   'Can we meet with Professor Perez tomorrow?',
   'Can we call Dr. Carter on Monday?',
   'Could we chat with our advisor by phone?',
-  'Please share two dates for a call.',
   'Choose a slot on my calendar.',
   'Can we pencil in a short video call next Thursday?',
 ]
@@ -88,7 +92,7 @@ export function checkProse(c: Case, expect: (label: string, pass: boolean, info?
     )
   const negatives = [...reported, ...objects]
   expect('independent non-contact examples', reported.length === 7 && new Set(negatives).size >= 107)
-  for (const input of [...negatives, ...uncertainFigures, 'pick a slot']) {
+  for (const input of [...negatives, ...uncertainFigures, ...missingParticipant]) {
     const result = probe(input)
     const line = result.lines.find((l) => l.sentence === input)
     expect(input, !!line && !line.values.length && line.unverified && result.checks.every((r) => r.pass))
@@ -121,7 +125,7 @@ export function checkProse(c: Case, expect: (label: string, pass: boolean, info?
   }
 
   let caught = 0
-  const supported = [4, 5, 8, 10, 12, 13, 14, 16, 18, 19, 20, 24, 25, 27, 29, 31, 32, 33, 34, 35, 36]
+  const unsupported = [1, 2, 4, 8, 9, 12, 15, 18, 20, 21, 24, 27, 29, 37, 38]
   for (const [idx, input] of reviewRequests.entries()) {
     const result = probe(input)
     const line = result.lines.find((l) => l.sentence === input.replace(/\s+/g, ' '))
@@ -134,7 +138,7 @@ export function checkProse(c: Case, expect: (label: string, pass: boolean, info?
         line.unverified &&
         !line.values.length &&
         hit === line.flags.has('meeting') &&
-        (hit || !supported.includes(idx + 1)),
+        hit === !unsupported.includes(idx + 1),
     )
   }
   expect('independent review requests', new Set(reviewRequests).size === 40)

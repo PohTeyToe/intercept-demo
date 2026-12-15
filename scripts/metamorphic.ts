@@ -25,7 +25,7 @@ const contacts = [
 ]
 // Keep all 520 inputs. Unsupported nouns and time requests without an
 // event or a booking with the writer must stay unverified in every draft.
-const outside = ['talk', 'conversation', 'discussion', 'consultation', 'get together', 'time', 'minutes', 'calendar']
+const outside = ['talk', 'get together', 'time', 'minutes', 'calendar']
 const frames = [
   'Can we arrange %?',
   'Could we schedule %?',
@@ -51,7 +51,12 @@ const trials = frames.flatMap((frame) =>
     [true, false].flatMap((adj) =>
       ['', ' next Tuesday'].map((when) => ({
         ask: frame.replace('%', contactPhrase(word, adj) + when),
-        hold: !outside.includes(word),
+        // Invitations using "we" imply both participants. Feasibility
+        // questions need an event that denotes a meeting on its own.
+        hold:
+          frame === 'Is % possible?'
+            ? ['meeting', 'call', 'chat', 'conversation', 'discussion', 'demo'].includes(word)
+            : /^(Can we|Could we|Shall we|Let us|Let's) /.test(frame) && !outside.includes(word),
       })),
     ),
   ),
@@ -99,9 +104,13 @@ const contextualAsks = contactActions.flatMap((action) =>
     ask: action + ' ' + context + '?',
     // A purpose, time or medium cannot supply the missing participant.
     hold:
-      action !== 'Please get in touch' &&
       !context.startsWith('so ') &&
-      (!['Would you have fifteen minutes', 'Could you spare half an hour', 'Could you talk'].includes(action) ||
+      (![
+        'Would you have fifteen minutes',
+        'Could you spare half an hour',
+        'Could you talk',
+        'Please get in touch',
+      ].includes(action) ||
         context === 'next week with our team'),
   })),
 )

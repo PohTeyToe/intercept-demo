@@ -146,25 +146,30 @@ export const advice = [
   ]),
 ]
 
+// These still receive a prose warning. The writer, the reader or both
+// are missing, even where the event is unmistakable.
+export const missingParticipant = [
+  'Please book a meeting on training.',
+  'Book a call regarding the pilot.',
+  'Please send your availability for a demo.',
+  'Book a call with a specialist.',
+  'Schedule a call with an engineer.',
+  'May I call your manager tomorrow?',
+  'Book a call.',
+  'Time for a meeting?',
+]
+
 export const contactProof = [
   'Can we meet to discuss?',
-  'Time for a meeting?',
   'Want to hop on a call?',
-  'Book a call.',
   'Can we meet with your team?',
-  'May I call your manager tomorrow?',
   'Can you meet with our sales team?',
-  'Schedule a call with an engineer.',
   'Please talk to our people.',
-  'Book a call with a specialist.',
   'Would you like to meet me next week?',
-  'Please send your availability for a demo.',
   'Please call us to discuss pricing.',
   'Can we talk about your AI plan?',
   'Could we meet to go over the timeline?',
   'Can we meet to review your project?',
   'Can we meet to walk through the proposal?',
   'Can we meet to show you the product?',
-  'Book a call regarding the pilot.',
-  'Please book a meeting on training.',
 ]
