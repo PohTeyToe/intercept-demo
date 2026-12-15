@@ -12,7 +12,11 @@ import { seenEight } from './review-eight.ts'
 
 // Measure every invitation without teaching the checker which numbered
 // examples it must catch. Separate labelled controls test rule boundaries.
-const heldOut = readFileSync('scripts/invitations-blind.txt', 'utf8').trim().split(/\r?\n/)
+function sample(file: string) {
+  return readFileSync('scripts/' + file + '.txt', 'utf8').trim().split(/\r?\n/)
+}
+const heldOut = sample('round11/invitations')
+const innocent = sample('round11/innocent')
 const seen: [string, string[], number][] = [
   ['Original', invitations, 50],
   ['Review four', reviewRequests, 40],
@@ -20,29 +24,33 @@ const seen: [string, string[], number][] = [
   ['Review six', sixth, 40],
   ['Review seven', salesAsks, 42],
   ['Review eight', seenEight, 50],
+  ['Round ten', sample('invitations-blind'), 50],
 ]
 
 export function scoreInvitations(c: Case, expect: (label: string, pass: boolean) => void) {
   const prior = new Set(seen.flatMap(([, inputs]) => inputs))
   expect('held-out examples are distinct from the seen lists', heldOut.every((ask) => !prior.has(ask)))
-  const fresh: [string, string[], number] = ['Round ten', heldOut, 50]
-  for (const [name, inputs, size] of [...seen, fresh]) {
+  const fresh: [string, string[], number] = ['Round eleven', heldOut, 50]
+  const controls: [string, string[], number] = ['Round eleven controls', innocent, 100]
+  expect('separate held-out controls', new Set([...heldOut, ...innocent]).size === 150)
+  for (const [name, inputs, size] of [...seen, fresh, controls]) {
     expect(name + ' sample size', inputs.length === size && new Set(inputs).size === size)
-    let caught = 0
-    for (const ask of inputs) {
-      const draft = reference.replace(HEADINGS[2], () => ask + '\n' + HEADINGS[2])
+    let held = 0
+    for (const text of inputs) {
+      const draft = reference.replace(HEADINGS[2], () => text + '\n' + HEADINGS[2])
       const result = ledger(c, draft)
-      const line = result.lines.find((l) => l.sentence === ask.replace(/\s+/g, ' '))
+      const line = result.lines.find((l) => l.sentence === text.replace(/\s+/g, ' '))
       const hit = result.checks.some((r) => r.id === 'meeting' && !r.pass)
-      if (hit) caught++
+      if (hit) held++
       expect(
-        name + ' marks the request or leaves it unverified: ' + ask,
+        name + ' shows the verdict and unverified prose for ' + text,
         !!line?.unverified &&
           !line.values.length &&
           line.flags.has('meeting') === hit &&
-          result.checks.every((r) => r.pass || r.id === 'meeting'),
+          (inputs === innocent || result.checks.every((r) => r.pass || r.id === 'meeting')),
       )
     }
-    console.log(name + (inputs === heldOut ? ' (held out): ' : ' (seen): ') + caught + '/' + size)
+    const label = inputs === heldOut || inputs === innocent ? ' (held out)' : ' (seen)'
+    console.log(name + label + ': ' + held + '/' + size + ' meeting holds')
   }
 }
