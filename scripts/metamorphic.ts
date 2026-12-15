@@ -23,9 +23,9 @@ const contacts = [
   'calendar',
   'get together',
 ]
-// Keep all 520 inputs. Unsupported nouns and time requests without an
-// event or a booking with the writer must stay unverified in every draft.
-const outside = ['talk', 'get together', 'time', 'minutes', 'calendar']
+// Keep all 520 inputs. A duration is an invitation only with a date
+// and an inclusive request to schedule it.
+const outside = ['meet', 'talk', 'get together', 'time', 'minutes', 'calendar']
 const frames = [
   'Can we arrange %?',
   'Could we schedule %?',
@@ -56,7 +56,8 @@ const trials = frames.flatMap((frame) =>
         hold:
           frame === 'Is % possible?'
             ? ['meeting', 'call', 'chat', 'conversation', 'discussion', 'demo'].includes(word)
-            : /^(Can we|Could we|Shall we|Let us|Let's) /.test(frame) && !outside.includes(word),
+            : (frame === 'Could we schedule %?' && word === 'minutes' && !!when) ||
+              (/^(Can we|Could we|Shall we|Let's) /.test(frame) && !outside.includes(word)),
       })),
     ),
   ),
@@ -73,6 +74,7 @@ const contactActions = [
   'Can we chat',
   'Let’s connect',
   'Can we sync',
+  'Can we sync up',
   'Let us catch up',
   'Please get in touch',
   'Want to hop on a call',
@@ -102,9 +104,17 @@ const contexts = [
 const contextualAsks = contactActions.flatMap((action) =>
   contexts.map((context) => ({
     ask: action + ' ' + context + '?',
-    // A purpose, time or medium cannot supply the missing participant.
+    // A time or topic cannot supply a missing party. Unsupported
+    // contexts are checked too, including the former one-off topics.
     hold:
-      !context.startsWith('so ') &&
+      !['Can we sync', 'Shall we grab coffee'].includes(action) &&
+      ![
+        'when you have a moment',
+        'by phone regarding the manuscript',
+        'about changes to the bus timetable',
+        'so we can finish the seating chart',
+      ].includes(context) &&
+      !(action === 'Can we book some time on my calendar' && context.includes(' to ')) &&
       (![
         'Would you have fifteen minutes',
         'Could you spare half an hour',

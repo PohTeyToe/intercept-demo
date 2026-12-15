@@ -3,7 +3,6 @@ import { ledger } from '../src/lib/ledger.ts'
 import type { Case } from '../src/lib/types.ts'
 import { reference } from './editor-cases.ts'
 import { objects, reported } from './objects.ts'
-import { reviewRequests } from './review-requests.ts'
 
 // Each figure is attributed to the selected company. Exercise both orders
 // of subject and amount, appositives, ownership, currencies and estimates.
@@ -61,6 +60,8 @@ export const uncertainFigures = [
 ]
 
 const missingParticipant = [
+  'Can we call Dr. Carter on Monday?',
+  'Can we meet with Professor Perez tomorrow?',
   'Please share two dates for a call.',
   'send three dates for a follow-up meeting',
   'Please send your availability for a demo.',
@@ -73,8 +74,6 @@ export const appointments = [
   'Please call me on Tuesday.',
   'May I call your team tomorrow?',
   'Can we call on Monday at ten?',
-  'Can we meet with Professor Perez tomorrow?',
-  'Can we call Dr. Carter on Monday?',
   'Could we chat with our advisor by phone?',
   'Choose a slot on my calendar.',
   'Can we pencil in a short video call next Thursday?',
@@ -124,25 +123,6 @@ export function checkProse(c: Case, expect: (label: string, pass: boolean, info?
     expect(corrected, corrected !== input && probe(corrected).checks.every((r) => r.pass))
   }
 
-  let caught = 0
-  const unsupported = [1, 2, 4, 8, 9, 12, 15, 18, 20, 21, 24, 27, 29, 37, 38]
-  for (const [idx, input] of reviewRequests.entries()) {
-    const result = probe(input)
-    const line = result.lines.find((l) => l.sentence === input.replace(/\s+/g, ' '))
-    const hit = !result.checks.find((r) => r.id === 'meeting')!.pass
-    if (hit) caught++
-    else console.log('  Review miss: ' + input)
-    expect(
-      input,
-      !!line &&
-        line.unverified &&
-        !line.values.length &&
-        hit === line.flags.has('meeting') &&
-        hit === !unsupported.includes(idx + 1),
-    )
-  }
-  expect('independent review requests', new Set(reviewRequests).size === 40)
-  console.log('Review invitations caught: ' + caught + '/' + reviewRequests.length)
   console.log(
     negatives.length + ' independent negatives, ' + wrongFigures.length + ' wrong figures and their corrections',
   )

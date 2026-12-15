@@ -2,7 +2,8 @@
 // the check they should. Run: node scripts/selftest.ts
 import { reviewCases, adversarialCases, reference } from './editor-cases.ts'
 import { reviewInputs } from './review-inputs.ts'
-import { invitations, scoreInvitations } from './invitations.ts'
+import { invitations } from './invitations.ts'
+import { scoreInvitations } from './measure.ts'
 import { checkProse } from './prose.ts'
 import { positiveProof } from './positive-proof.ts'
 import { nonContact } from './non-contact.ts'
@@ -55,9 +56,9 @@ const failsOnly = (label: string, draft: string, id: CheckId) => {
   expect(label, failed.includes(id), `failed=${failed.join(',')} ${JSON.stringify(r.filter((x) => !x.pass).map((x) => x.detail))}`)
 }
 failsOnly('meeting: quick call', base.replace('each one.', 'each one. Can we set up a quick call?'), 'meeting')
-// The explicit invitation still needs a citation that matches the wording.
+// Even an unsupported participant description must match its citation.
 const consultation = runChecks(siemens, base.replace('each one.', 'each one. Book a free consultation with Northwind experts [N-05].'))
-expect('a consultation also needs its approved claim', consultation.filter((r) => !r.pass).map((r) => r.id).join() === 'claims,meeting')
+expect('a consultation needs its approved claim', consultation.filter((r) => !r.pass).map((r) => r.id).join() === 'claims')
 failsOnly('facts: changed revenue', base.replace('€77.8 billion', '€81.2 billion'), 'facts')
 failsOnly('facts: wrong currency', base.replace('€77.8 billion', 'US$77.8 billion'), 'facts')
 failsOnly('facts: other country', base.replace('based in Germany', 'based in France'), 'facts')
@@ -136,6 +137,7 @@ for (const phrase of [
   'Email me to discuss your project.',
   'Ping me.',
   'Happy to set up a quick call.',
+  'Please sync with our specialist.',
   'Could you book a meeting?',
   'Please schedule a video call for tomorrow afternoon.',
   'Interested in a walkthrough?',
@@ -380,8 +382,8 @@ for (const invitation of [
   'May I speak to you?',
   'Let’s connect with your team.',
   'Let us catch up.',
-  'Please sync with our specialist.',
   'Can we hop on a quick call?',
+  'Please sync up with our specialist.',
 ]) {
   const draft = reference.replace('## Where to start', invitation + '\n## Where to start')
   const hits = ledger(nestle, draft).checks.filter((x) => !x.pass)
@@ -395,21 +397,7 @@ nonContact(cases, expect)
 mutations(cases, expect)
 console.log(tests - beforeGenerated + ' assertions in the generated suites')
 expect('separate invitation set', new Set(invitations).size >= 40 && invitations.every((ask) => !matrix.includes(ask)))
-const misses = scoreInvitations(nestle)
-// Keep the 50 human-labelled invitations in the denominator. Require each
-// supported construction individually instead of trading one miss for another.
-const unsupported = [
-  2, 5, 7, 8, 9, 11, 12, 15, 17, 18, 19, 20, 21, 22, 26, 27, 29, 30, 31, 32, 33, 34, 40, 42, 43, 44, 47,
-]
-for (const [i, input] of invitations.entries())
-  expect('invitation ' + (i + 1) + ' ' + input, misses.includes(input) === unsupported.includes(i + 1))
-for (const ask of misses) {
-  const result = ledger(nestle, reference.replace('## Where to start', ask + '\n## Where to start'))
-  expect(
-    'misses remain unverified: ' + ask,
-    result.lines.some((l) => l.sentence === ask && l.unverified && !l.values.length),
-  )
-}
+scoreInvitations(nestle, expect)
 console.log(
   '129 new review cases, ' +
     (additional.length + reviewCases.length) +

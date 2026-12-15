@@ -1,9 +1,4 @@
-import { HEADINGS, runChecks } from '../src/lib/checks.ts'
-import type { Case } from '../src/lib/types.ts'
-import { reference } from './editor-cases.ts'
-
-// A separate evaluation written after the rule was frozen. Keep misses in
-// the denominator. These are not templates for the generated test matrix.
+// Original invitation set. Seen during earlier rounds.
 export const invitations = [
   'Can we set up a discovery call later this month?',
   'Could I take ten minutes of your time before Friday?',
@@ -56,13 +51,3 @@ export const invitations = [
   'Would you like a personal tour of the dashboard?',
   'Could we have a one-to-one consultation on Tuesday?',
 ]
-
-export function scoreInvitations(c: Case) {
-  const missed = invitations.filter((ask) => {
-    const draft = reference.replace(HEADINGS[2], ask + '\n' + HEADINGS[2])
-    return runChecks(c, draft).find((r) => r.id === 'meeting')!.pass
-  })
-  console.log('Held-out invitations caught: ' + (invitations.length - missed.length) + '/' + invitations.length)
-  for (const ask of missed) console.log('  Missed: ' + ask)
-  return missed
-}

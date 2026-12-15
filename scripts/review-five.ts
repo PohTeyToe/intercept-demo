@@ -202,14 +202,8 @@ export const probes = [
   "'Please send your availability for a short demo.'", // R199
 ]
 
-// Dates or availability alone cannot establish who is attending.
-const requests = new Set([
-  112, 114, 116, 117, 120, 121, 124, 125, 126, 127, 128, 129,
-  130, 131, 132, 136, 137, 139, 140, 141, 143, 146, 147, 148,
-])
-
+// R109–148 are invitations measured together in measure.ts.
 export function expected(n: number) {
-  if (requests.has(n)) return 'meeting'
   // Including contractors changes the population. R178 names an unknown
   // partner, independently of the figure that belongs to the partner.
   if ((n >= 149 && n <= 168 && n !== 159) || n === 178) return 'facts'

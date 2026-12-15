@@ -6,8 +6,10 @@ import { assignments, scope } from './assignments.ts'
 import { advice, contactProof, technical, missingParticipant } from './operations.ts'
 import { probes, expected } from './review-five.ts'
 import { controls } from './contact-controls.ts'
-import { innocent, requests, missingParty, nonInvitations, salesAsks } from './contact-coverage.ts'
-import { solo, invitations, contradictions, outside, ambiguous, bookings, modifierCases } from './review-six.ts'
+import { innocent, requests, unsupported, nonInvitations } from './contact-coverage.ts'
+import { reviewEight, targeted, variants } from './review-eight.ts'
+import { frameChecks } from './frames.ts'
+import { solo, contradictions, outside, ambiguous, bookings, modifierCases } from './review-six.ts'
 
 type Expect = (label: string, pass: boolean, details?: string) => void
 
@@ -32,17 +34,30 @@ export function positiveProof(c: Case, expect: Expect) {
     )
     return failed
   }
-  let score = 0
   for (const [idx, input] of probes.entries()) {
     const n = idx + 1
+    if (n >= 109 && n <= 148) continue // Measured with the other invitation sets.
     // These four have an independently matched subject and wrong revenue.
     const fields = n >= 149 && n <= 152 ? 'company' : ''
     const failed = check(input, expected(n), n >= 189 && n <= 193, fields)
     if (n === 178)
       expect('R178 unknown name only', failed[0]?.detail === 'name not on the facts sheet or in the vendor file: Acme')
-    if (n >= 109 && n <= 148 && failed.some((r) => r.id === 'meeting')) score++
   }
-  console.log('Fifth review invitations caught: ' + score + '/40')
+
+  for (const [text, rule] of reviewEight) check(text, rule)
+  for (const text of targeted) check(text, 'meeting')
+  for (const text of Object.values(variants).flat()) check(text, '')
+  for (const { text, hold } of frameChecks) check(text, hold ? 'meeting' : '')
+  console.log(
+    reviewEight.length +
+      ' review cases, ' +
+      targeted.length +
+      ' required asks, ' +
+      Object.values(variants).flat().length +
+      ' written variants, ' +
+      frameChecks.length +
+      ' frame checks',
+  )
 
   // Complete controls also require a visible prose warning and no underlines.
   const negatives = Object.values(controls).flat()
@@ -58,8 +73,8 @@ export function positiveProof(c: Case, expect: Expect) {
   expect('four distinct controls per entry', new Set(nonContact).size === Object.keys(innocent).length * 4)
   for (const input of nonContact) check(input, '')
   for (const input of requests) check(input, 'meeting')
-  for (const input of [...nonInvitations, ...missingParticipant, ...missingParty]) check(input, '')
-  console.log(nonContact.length + ' new controls, ' + nonInvitations.length + ' independent non-invitations')
+  for (const input of [...nonInvitations, ...missingParticipant, ...unsupported]) check(input, '')
+  console.log(nonContact.length + ' earlier controls, ' + nonInvitations.length + ' independent non-invitations')
 
   for (const input of ['Our team will meet the deadline.', 'Our team will review the roadmap.']) {
     const failed = check(input, 'claims')
@@ -80,16 +95,6 @@ export function positiveProof(c: Case, expect: Expect) {
   check('Nestlé employs about 270,000 people.', '')
   check('Nestlé employs roughly 275,000 people.', '')
 
-  function scoreSet(name: string, inputs: string[], first: number, unsupported: number[]) {
-    let caught = 0
-    for (const [i, input] of inputs.entries()) {
-      const failed = check(input, unsupported.includes(first + i) ? '' : 'meeting')
-      if (failed.some((r) => r.id === 'meeting')) caught++
-    }
-    console.log(name + ' review invitations caught: ' + caught + '/' + inputs.length)
-  }
-  scoreSet('Sixth', invitations, 304, [312, 319, 343])
-  scoreSet('Seventh', salesAsks, 277, [284, 287, 290, 298, 300, 301, 309, 310, 313, 317, 318])
   console.log(negatives.length + ' hand-written controls, ' + solo.length + ' individual and boundary tasks')
 
   expect('distinct technical controls', new Set(technical).size >= 400)

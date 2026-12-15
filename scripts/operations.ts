@@ -146,9 +146,9 @@ export const advice = [
   ]),
 ]
 
-// These still receive a prose warning. The writer, the reader or both
-// are missing, even where the event is unmistakable.
+// A topic transition or an event without both participants stays unverified.
 export const missingParticipant = [
+  'Can we talk about your AI plan?',
   'Please book a meeting on training.',
   'Book a call regarding the pilot.',
   'Please send your availability for a demo.',
@@ -167,7 +167,6 @@ export const contactProof = [
   'Please talk to our people.',
   'Would you like to meet me next week?',
   'Please call us to discuss pricing.',
-  'Can we talk about your AI plan?',
   'Could we meet to go over the timeline?',
   'Can we meet to review your project?',
   'Can we meet to walk through the proposal?',

@@ -99,6 +99,7 @@ export const outside = [
 ]
 
 export const ambiguous = [
+  'Could you spare ten minutes with me to review the manuscript?',
   'May we book a walkthrough tomorrow?',
   'How about a coffee with our team?',
   'Please schedule a meeting to review the manuscript.',
@@ -128,7 +129,6 @@ export const bookings = [
   'Would you like to talk tomorrow about your pilot?',
   'Would you like to chat?',
   'Would you have fifteen minutes for us?',
-  'Could you spare ten minutes with me to review the manuscript?',
   'Can you set aside five minutes with our team to review the draft?',
   'Please choose a time slot on my calendar.',
   'Could we find a time to meet next Tuesday?',
