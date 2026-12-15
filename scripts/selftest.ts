@@ -3,6 +3,7 @@
 import { reviewCases, adversarialCases, reference } from './editor-cases.ts'
 import { reviewInputs } from './review-inputs.ts'
 import { invitations } from './invitations.ts'
+import { reviewTen } from './round12/test.ts'
 import { scoreInvitations } from './measure.ts'
 import { checkProse } from './prose.ts'
 import { positiveProof } from './positive-proof.ts'
@@ -392,6 +393,7 @@ for (const invitation of [
 reviewSentences(nestle, expect)
 checkProse(nestle, expect)
 positiveProof(nestle, expect)
+reviewTen(nestle, expect)
 const beforeGenerated = tests
 nonContact(cases, expect)
 mutations(cases, expect)

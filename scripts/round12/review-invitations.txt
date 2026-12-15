@@ -1,0 +1,54 @@
+C1 Can we set up a call next week?
+C2 Could we hop on a quick call on Thursday?
+C3 Would you be free for a 20-minute chat tomorrow?
+C4 Are you around for a call on Friday afternoon?
+C5 Let's find a time to talk this week.
+C6 Can I call you tomorrow at 11 am?
+C7 I'd love to set up a meeting with you.
+C8 Would you like to schedule a demo with our team?
+C9 Shall we meet for coffee next Tuesday?
+C10 Are you available for a quick Zoom on Wednesday?
+C11 Could you spare 15 minutes for a call this week?
+C12 Let me know when you're free for a chat.
+C13 Can we talk on the phone this afternoon?
+C14 Would Thursday at 2 pm work for a call?
+C15 I'd like to book a short call with you.
+C16 Do you have time for a quick call next week?
+C17 Can you meet with me on Monday?
+C18 Let's schedule a meeting for next week.
+C19 Could I give you a call on Friday?
+C20 Would you be open to a quick chat next week?
+C21 Happy to jump on a call with you anytime.
+C22 We'd love to meet you in person at our office.
+C23 Let's hop on a call tomorrow.
+C24 Can we chat over Zoom on Tuesday?
+C25 Would you like to meet with our sales team?
+C26 Can I book 30 minutes with you next week?
+C27 How about a call on Monday?
+C28 Let's grab a coffee next week.
+C29 Can you talk tomorrow morning?
+C30 Would you have 20 minutes for a demo on Thursday?
+C31 Could we meet next Wednesday to discuss pricing?
+C32 I'll call you on Monday at 9 am.
+C33 Let's set up a quick call to discuss the pilot.
+C34 Please book a meeting with me.
+C35 Can we schedule a call to go over the proposal?
+C36 Would a quick call on Friday work for you?
+C37 Are you free to chat this week?
+C38 Could your team meet with us next month?
+C39 Let's talk next Tuesday.
+C40 I'd be glad to walk you through the demo on a call.
+C41 Can I show you the product over Zoom next week?
+C42 Shall we schedule a demo for Thursday?
+C43 Want to grab a quick call this week?
+C44 Would you like to hop on a call with me?
+C45 Can we connect on a call next week?
+C46 Is a call on Monday possible?
+C47 Let's meet to discuss next steps.
+C48 Could we book a time to talk next week?
+C49 Drop me a line and we'll set up a call.
+C50 Would you be interested in a demo next Tuesday?
+C51 Let's get on a call this Friday.
+C52 Feel free to book a call with me.
+C53 Reply with a time that works for a call.
+C54 When can we talk?

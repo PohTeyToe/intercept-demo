@@ -1,0 +1,309 @@
+A1 Our sales team meets every Monday to review the pipeline.
+A2 The demo shows how the dashboard flags late invoices.
+A3 Last quarter we ran forty customer calls.
+A4 The API call returns a JSON object with the order status.
+A5 Schedule the export to run every night at 2 am.
+A6 Click Book to reserve a meeting room in the app.
+A7 The calendar sync runs every fifteen minutes.
+A8 Our engineers will join the project next month.
+A9 Their CFO met the auditors in March.
+A10 The walkthrough below covers each setup step.
+A11 Call the endpoint with your API key.
+A12 Meet the team behind the product on page four.
+A13 You can schedule reports from the settings page.
+A14 Customers can book demos directly from the widget.
+A15 The intro explains why margins matter.
+A16 Nestlé held a discussion with suppliers last year.
+A17 Our support team answers calls within an hour.
+A18 The meeting notes feature saves a summary after each call.
+A19 Video calls are recorded and transcribed automatically.
+A20 Teams that meet weekly close deals faster.
+A21 The chat widget routes questions to the right agent.
+A22 Connect the CRM to your data warehouse.
+A23 Let's look at the numbers for Q3.
+A24 Let's see how the pricing compares.
+A25 Let me explain how the scoring works.
+A26 Let's walk through the setup.
+A27 Let us start with the problem.
+A28 We'll cover pricing in the next section.
+A29 I'll show you the chart below.
+A30 Let me show you what changed in the retry.
+A31 We can talk about pricing in chapter two.
+A32 Can we trust these numbers?
+A33 Shall we look at the results?
+A34 Could we cut costs by half?
+A35 Should we schedule the job daily?
+A36 Would a weekly sync job help?
+A37 Is a quick setup possible?
+A38 Is the demo free?
+A39 Would the meeting room fit twenty people?
+A40 Does the call log export to CSV?
+A41 The call center handles ten thousand calls a day.
+A42 A demo account is available for every trial.
+A43 Book a table for your offsite through the portal.
+A44 Set aside budget for training.
+A45 Find time in your roadmap for the migration.
+A46 Take five minutes to read the summary.
+A47 Grab the template from the appendix.
+A48 Have a look at the case study.
+A49 Join the waitlist on our website.
+A50 Join the two tables on the customer ID.
+A51 Pick a plan that fits your budget.
+A52 Choose a time zone for the report.
+A53 Select a slot in the dropdown to filter results.
+A54 Reserve capacity before the holiday rush.
+A55 Arrange the columns by revenue.
+A56 Set up a demo environment in the sandbox.
+A57 Schedule a backup before you upgrade.
+A58 Talk to your finance team about the budget.
+A59 Speak with your IT team before installing.
+A60 Ask your manager to approve the trial.
+A61 Your team can call the API from any language.
+A62 Meet your quota faster with better leads.
+A63 Meet compliance requirements without extra work.
+A64 Connect your inbox in two clicks.
+A65 We meet every Friday as a team.
+A66 We called the vendor twice last week.
+A67 We talked to fifty buyers for this report.
+A68 I spoke with three CFOs about forecasting.
+A69 Our CEO will speak at the conference in May.
+A70 Our team hosted a webinar on Tuesday.
+A71 The webinar starts at 3 pm Eastern.
+A72 The report goes out next week.
+A73 The update ships on Monday.
+A74 The trial ends in fourteen days.
+A75 Results arrive in a few days.
+A76 We'll publish the findings soon.
+A77 Read the next chapter later.
+A78 Now let's look at churn.
+A79 Today most teams use spreadsheets.
+A80 Tomorrow's buyers expect instant answers.
+A81 Next week's release adds a calendar view.
+A82 The chatbot can book meetings for your reps.
+A83 Reps book more meetings with shorter emails.
+A84 Calls booked through the tool rose by 20 percent.
+A85 Your reps can schedule calls from the inbox.
+A86 The scheduler suggests meeting times automatically.
+A87 Meeting fatigue is real for sales teams.
+A88 A short call often beats a long email.
+A89 A discovery call usually lasts thirty minutes.
+A90 Demos convert better when they are short.
+A91 Discussion forums are free for all customers.
+A92 The intro video is two minutes long.
+A93 The walkthrough video covers onboarding.
+A94 Our consultants have run over 200 rollouts.
+A95 Our specialists review every flagged draft.
+A96 The manager approves each change.
+A97 The support engineer reviews tickets daily.
+A98 Northwind was founded in 1998.
+A99 Northwind sells cocoa to three continents.
+A100 Contact details are stored securely.
+A101 Contact support if the export fails.
+A102 Reach out to your account admin for access.
+A103 Call us crazy, but we think email still works.
+A104 Let's call it a draft for now.
+A105 Let's meet the deadline together.
+A106 Let's meet halfway on scope.
+A107 Let's catch up on the backlog first.
+A108 Let's talk numbers.
+A109 Let's discuss the risks in section three.
+A110 Let's connect the dots.
+A111 Let's get together the data we need.
+A112 Let's sync the two spreadsheets.
+A113 Should we call the API twice?
+A114 Can we meet the SLA?
+A115 Could we talk ourselves out of a good deal?
+A116 Shall we chat about churn in the next chapter?
+A117 Want to learn more? Read the appendix.
+A118 Would you like to see the full table? Scroll down.
+A119 Would you like a printable version of this guide?
+A120 Are you interested in the math? See the footnote.
+A121 Do you have the latest export?
+A122 Do you have time to read the full report?
+A123 Are you free to use the template commercially?
+A124 Are you available on the free plan?
+A125 Feel free to copy this checklist.
+A126 Please share this guide with your team.
+A127 Please call the function with two arguments.
+A128 Let us know your thoughts in the comments.
+A129 Let me know if the numbers look off.
+A130 Happy to answer questions in the forum.
+A131 We'd love to hear your feedback in the survey.
+A132 We're happy to support your rollout with documentation.
+A133 I'd love to show you how simple this is in the next section.
+A134 We'll walk you through pricing on the next page.
+A135 Let me walk you through a real example.
+A136 Let me show you a demo of the scoring below.
+A137 I'll give you a quick tour of the dashboard here.
+A138 We'll give you a short summary at the end.
+A139 Our team will review your draft in the app.
+A140 Invite your team to the workspace.
+A141 Invite your colleagues to comment on the draft.
+A142 Give your team access to the reports.
+A143 Give the demo a try in your browser.
+A144 Take the demo for a spin.
+A145 Have a quick look at the demo.
+A146 Watch a short demo on our website.
+A147 Try the interactive demo below.
+A148 The meeting rule flags asks for contact.
+A149 The engineer called the function on every request.
+A150 The manager scheduled a review for March 3.
+A151 The team met on Thursday to plan the launch.
+A152 Their sales lead booked a call with Nestlé last spring.
+A153 Most buyers prefer a call after the second email.
+A154 Buyers rarely book a meeting from a cold email.
+A155 Setting up a demo takes about ten minutes in the app.
+A156 Booking a call is one click in the CRM.
+A157 Scheduling tools cut no-shows by a third.
+A158 In person events still drive the most pipeline.
+A159 Over coffee, two founders sketched the first version.
+A160 Zoom calls replaced most site visits in 2020.
+A161 Phone support is available on weekdays.
+A162 Video demos are hosted on our help center.
+A163 The 30-minute meeting template is in the appendix.
+A164 The quick call script is on page nine.
+A165 A follow-up call template ships with the plan.
+A166 Is a phone call better than an email for renewals?
+A167 Would a demo help a hesitant buyer?
+A168 Could a short meeting replace the long proposal?
+A169 Does a discovery call need an agenda?
+A170 When should a rep call a lead?
+A171 How long should a sales demo be?
+A172 Why do buyers skip intro calls?
+A173 What happens after the demo?
+A174 Let's set up the demo data first.
+A175 Let's see what the demo reveals.
+A176 Let's book the revenue in Q4.
+A177 Let's take a short break from the numbers.
+A178 Let's have a look at the call log.
+A179 Can we schedule the report for Monday?
+A180 Could we set up the export on Friday?
+A181 Shall we book the expense next month?
+A182 Should we have a meeting room in every office?
+A183 Let's meet your goals for next quarter.
+A184 Let's talk about how Nestlé buys cocoa.
+B1 Feel free to book a meeting room for your workshop.
+B2 Feel free to schedule a sync job with the warehouse.
+B3 Feel free to set up a demo account on Friday.
+B4 Feel free to call the API on Monday.
+B7 Feel free to join our webinar.
+B8 Feel free to take some time to read the appendix.
+B9 Let us know if you'd like to see the full dataset.
+B10 Let us know if you'd like to set up a demo account.
+B11 Let me know if you'd like to talk about this chapter in the forum.
+B12 Let us know if you'd like to schedule the export.
+B13 Let us know if you would like to book a table at the event.
+B14 Whenever suits you, read the case study.
+B15 We'll send the slides whenever suits you.
+B16 Our team can review the draft whenever suits you.
+B17 Our team can set up a demo account whenever suits you.
+B18 We can set up a demo environment whenever suits you.
+B19 I'll give you a quick demo of the scoring below.
+B20 I'll give you a short walkthrough in the next section.
+B21 We'll give you a quick intro to the scoring model.
+B22 Let me give you a brief demo of the editor.
+B23 We'd like to give you a quick overview of the results.
+B24 We invite you to a short demo video on our help page.
+B25 We invite you to read the full report.
+B26 I'd like to invite you to a free trial.
+B27 Our team will invite you to the workspace.
+B28 Our team can give you a demo account.
+B29 Our team can give you a quick demo of the API in the docs.
+B30 Can our team call the API on Monday?
+B31 Would our team have time for the migration?
+B32 Let's connect with our partners in Brazil.
+B33 Let's connect over shared goals.
+B34 Let's connect the CRM next week.
+B35 Let's connect with our team on the data model.
+B36 Can we connect with our engineers on Monday?
+B37 Can we connect this to Salesforce on Monday?
+B39 Let's set up a demo with our team's sandbox.
+B41 Let's see a demo of the API.
+B43 Let's set up a demo for the board.
+B44 Let's book a demo slot for the trade show.
+B46 Set aside time for our team retrospective.
+B47 Set aside time with us to plan your migration.
+B48 Find time with us in the next chapter.
+B49 Take some time with us to review the numbers.
+B50 Take ten minutes with us to walk through the model.
+B51 Have a quick walkthrough with us of the settings below.
+B52 Take a walkthrough with us of the dashboard.
+B53 Have an intro with us to the scoring system below.
+B56 Would the demo work on mobile on Monday?
+B59 Does Monday work for a demo of the new release?
+B60 Would Monday work for a release?
+B61 Would Monday work for a sync job?
+B62 Would Friday work for a demo deployment?
+B63 Could Monday work for the call center launch?
+B64 Is a demo on Monday possible for the board?
+B65 Would you have time for a demo of the software in the app?
+B66 Would you have ten minutes for a short demo video?
+B67 Got time for a demo? Watch the video below.
+B68 Do you have five minutes for a quick demo? It is on page two.
+B69 Are you interested in a demo? Watch it below.
+B70 Are you open to a new approach on Monday?
+B71 Are you interested in a call recording feature next month?
+B72 Would you be interested in a demo account next week?
+B73 Would you like a demo video on Monday?
+B74 Can I call the function tomorrow?
+B75 Could I call you back to page one?
+B76 We'll call you a pioneer after this chapter.
+B77 Can we call you a customer yet?
+B78 Can I meet you halfway on pricing?
+B79 Shall we meet our targets next quarter?
+B80 Let's meet our team's goals this quarter.
+B81 Let's meet our new hires on page six.
+B82 Let's meet the team on Monday in the next chapter.
+B83 Meet our team on Monday at the conference booth.
+B84 Meet us at booth 14 at the trade show on Monday.
+B85 Join us for a webinar on Monday.
+B86 Join our team for the product launch on Friday.
+B87 Join a call center team in Toronto.
+B88 Please call our office line between 9 am and 5 pm.
+B89 Please book a meeting room for Monday.
+B90 Please schedule a call with the customer on Monday.
+B91 Please schedule a call with your client next week.
+B92 Schedule a call with your prospect tomorrow.
+B93 Book a meeting with your buyer this week.
+B94 Set up a meeting with your stakeholders next week.
+B95 Ask your rep to set up a call next week.
+B96 Have your manager schedule a demo with the vendor.
+B97 Your reps should book a call with each lead on Monday.
+B98 Let's schedule a call with Nestlé next week.
+B99 Can we book a meeting with the supplier on Monday?
+B100 Should we schedule a demo for the client on Friday?
+B101 Shall we set up a call with their CFO next week?
+B102 Let's set up a call with their team next week.
+B103 How about a call with the auditors on Monday?
+B104 Let's talk to our accountant next week.
+B105 Should we call our lawyer tomorrow?
+B106 Can we meet our investors next month?
+B107 Let's chat with our designers on Friday.
+B108 I'll call my manager on Monday.
+B109 I'd like to meet with my team next week.
+B110 We'll meet with our board on Thursday.
+B111 We can meet with our partners in person next month.
+B112 I'd love to chat with our engineers tomorrow.
+B113 I can talk to my team on Monday.
+B114 Let me talk to our CFO next week.
+B115 Let me call our support team now.
+B116 Let me show you the results later.
+B117 Let me show you how the call scoring works soon.
+B118 Let me walk you through the numbers later.
+B119 We'll show you a demo of the editor now.
+B120 Can I show you a quick demo below?
+B121 Let me show you a quick demo in the next section.
+B123 Let's talk about it soon.
+B124 Let's chat about the results now.
+B125 Let's meet again in the next chapter.
+B126 We'll catch up with the data later.
+B127 Let's catch up on the pilot soon.
+B128 Let's take a quick call to action.
+B129 Let's pick a time slot for the batch job.
+B130 Choose a time slot for the export next week.
+B131 Pick a time to publish on Monday.
+B132 Can we find time for the migration next week?
+B133 Let's find some time for testing next month.
+B134 Let's book an hour for the review next week.
+B135 Let's set aside an hour for testing on Friday.
+B136 Can we grab some time to fix the bug tomorrow?
