@@ -485,8 +485,9 @@ function customersIn(s: string) {
 
 function chaptersIn(draft: string): number[] {
   const found = new Set<number>()
-  for (const m of draft.matchAll(/\bchapters?\s+(\d(?:\s*(?:,|and|or|to|through|&|-|–)\s*\d)*)/gi)) {
-    for (const d of m[1].match(/\d/g) ?? []) found.add(Number(d))
+  // "Chapter 12" is a made-up chapter, but "the first chapter 30 minutes" is not a chapter number.
+  for (const m of draft.matchAll(/\b(?:(?:Chapters?|CHAPTERS?)\s+\d+|chapters?\s+\d\b)(?:\s*(?:,|and|or|to|through|&|-|–)\s*\d\b)*/g)) {
+    for (const d of m[0].match(/\d+/g) ?? []) found.add(Number(d))
   }
   for (const c of CHAPTERS) if (wordRe(c.title).test(draft)) found.add(c.n)
   return [...found]

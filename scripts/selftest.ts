@@ -102,6 +102,13 @@ failsOnly('claims: "a leading player"', base.replace('It was founded in 1847.', 
 failsOnly('schema: link', base.replace('the business case.', 'the business case. [Click here to access Chapter 1](#).'), 'schema')
 expect('"leading to" is not puffery', runChecks(siemens, base.replace('each one.', 'each one, leading to a shorter list.')).every((x) => x.pass))
 
+// A chapter number is read whole: Chapter 12 is not Chapter 1.
+for (const n of [12, 42]) {
+  const madeUp = runChecks(siemens, base.replace(/Chapter \d/, `Chapter ${n}`)).find((x) => x.id === 'stage')!
+  expect(`stage: made-up Chapter ${n}`, !madeUp.pass && madeUp.detail.includes(`no chapter ${n} in the guide`), madeUp.detail)
+}
+expect('stage: minutes are not a chapter number', runChecks(siemens, base.replace('each one.', 'each one. Give the first chapter 30 minutes.')).find((x) => x.id === 'stage')!.pass)
+
 // Review round 1 (2026-12-12): the reviewers' repros. Each failed before the fix.
 failsOnly('claims: a valid id on a made-up claim', base.replace("Across Northwind's customers, the most common first use case is document search and summarisation [N-13].", 'Northwind replaces every employee with robots [N-13].'), 'claims')
 failsOnly('claims: words added to a cited claim', base.replace('summarisation [N-13].', 'summarisation [N-13], so start there.'), 'claims')
